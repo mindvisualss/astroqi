@@ -250,10 +250,6 @@
           <span id="themeIcon">🌙</span>
         </button>
 
-        <button id="adminDbBtn" onclick="openAdminDbModal()" title="Rekap Data Cloud (Pembuat)" class="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-jade/40 text-jade bg-jade-soft/70 hover:bg-jade-soft transition flex items-center gap-1 whitespace-nowrap">
-          <span>🗄️</span><span class="hidden sm:inline">Data</span>
-        </button>
-
         <div class="inline-flex rounded-lg border border-gold/40 bg-ivory p-0.5 text-[11px] font-medium">
           <button id="modeDesktopBtn" onclick="setViewportMode('desktop')" class="px-2.5 py-1 rounded-md bg-jade text-ivory transition">Desktop</button>
           <button id="modeMobileBtn" onclick="setViewportMode('mobile')" class="px-2.5 py-1 rounded-md text-ink hover:bg-gold-soft/60 transition">HP</button>
@@ -607,13 +603,6 @@
             </select>
           </div>
 
-          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-jade-soft/50 border border-jade/25 cursor-pointer text-xs text-ink">
-            <input type="checkbox" id="inputConsentDb" checked class="mt-0.5 accent-jade rounded" />
-            <span>
-              <strong>Simpan ke Cloud Database AstroQi</strong> — Izinkan data ini tersimpan secara aman agar bisa diakses kembali dan membantu rekap statistik pembuat.
-            </span>
-          </label>
-
           <button
             type="submit"
             class="w-full py-3.5 rounded-xl bg-jade text-ivory font-semibold text-sm sm:text-base hover:bg-jade/90 active:scale-[0.99] transition shadow-md flex items-center justify-center gap-2"
@@ -715,6 +704,9 @@
           <button data-tab="yijing" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <span class="font-hanzi">易经</span> Harian &amp; Ze Ri
           </button>
+          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">总</span> Ringkasan
+          </button>
         </div>
       </nav>
 
@@ -727,13 +719,14 @@
         <div id="panel-taisui" class="tab-panel hidden fade-in"></div>
         <div id="panel-synthesis" class="tab-panel hidden fade-in"></div>
         <div id="panel-yijing" class="tab-panel hidden fade-in"></div>
+        <div id="panel-ringkasan" class="tab-panel hidden fade-in"></div>
       </div>
 
       <div class="no-print mt-6 flex items-center justify-between gap-3">
         <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-xs sm:text-sm font-medium text-ink hover:bg-gold-soft transition disabled:opacity-40 disabled:pointer-events-none">
           ← Sebelumnya
         </button>
-        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 8</div>
+        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 9</div>
         <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2.5 rounded-xl bg-jade text-ivory text-xs sm:text-sm font-medium hover:bg-jade/90 transition disabled:opacity-40 disabled:pointer-events-none shadow-sm">
           Berikutnya →
         </button>
@@ -768,209 +761,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Modal Rekap Database (Pembuat) -->
-  <div id="adminDbModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="zen-card rounded-3xl p-5 sm:p-6 max-w-2xl w-full max-h-[85vh] flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h3 class="font-serif text-lg font-bold text-ink">Rekap Database AstroQi</h3>
-          <p id="adminDbStatus" class="text-[11px] text-muted">Menghubungkan ke cloud database...</p>
-        </div>
-        <button onclick="closeAdminDbModal()" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-ink hover:bg-cinnabar-soft transition text-sm">✕</button>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2.5 text-center">
-        <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-          <div class="text-[10px] uppercase tracking-wider text-muted">Total Masuk</div>
-          <div id="dbTotalCount" class="font-serif text-xl font-bold text-jade mt-0.5">0</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-          <div class="text-[10px] uppercase tracking-wider text-muted">Shio Terbanyak</div>
-          <div id="dbTopShio" class="font-serif text-base font-bold text-ink mt-1">-</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-          <div class="text-[10px] uppercase tracking-wider text-muted">Yong Shen Umum</div>
-          <div id="dbTopYong" class="font-serif text-base font-bold text-cinnabar mt-1">-</div>
-        </div>
-      </div>
-
-      <div class="flex-1 overflow-y-auto pr-1 space-y-2" id="adminDbList">
-        <div class="text-xs text-muted text-center py-6">Memuat daftar data tersimpan...</div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gold/25">
-        <div id="adminDbUserId" class="text-[10px] text-muted font-mono truncate max-w-[220px]">UID: -</div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportDbCsv()" class="px-3.5 py-2 rounded-xl bg-jade text-ivory text-xs font-medium hover:bg-jade/90 transition">
-            Ekspor CSV
-          </button>
-          <button onclick="closeAdminDbModal()" class="px-3.5 py-2 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">
-            Tutup
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase Cloud Database Module -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'astroqi-default-app';
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let dbRecords = [];
-    let unsubscribeSnapshot = null;
-
-    async function initCloudDb() {
-      const statusEl = document.getElementById('adminDbStatus');
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          if (statusEl) statusEl.textContent = 'Mode lokal aktif (konfigurasi cloud belum tersedia).';
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-
-        const uidEl = document.getElementById('adminDbUserId');
-        if (uidEl && currentUser) uidEl.textContent = `UID: ${currentUser.uid}`;
-        if (statusEl) statusEl.textContent = 'Terhubung ke Cloud Database (Real-time).';
-
-        // RULE 1 & RULE 2: Strict path & simple collection query without orderBy/where
-        const pubCol = collection(db, 'artifacts', appId, 'public', 'data', 'astroqi_submissions');
-        unsubscribeSnapshot = onSnapshot(
-          pubCol,
-          (snapshot) => {
-            dbRecords = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            dbRecords.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-            window.renderAdminDbView();
-          },
-          (err) => {
-            console.error('Firestore snapshot error:', err);
-            if (statusEl) statusEl.textContent = 'Gagal memuat data cloud: ' + err.message;
-          }
-        );
-      } catch (err) {
-        console.error('Init Cloud DB error:', err);
-        if (statusEl) statusEl.textContent = 'Mode lokal aktif (koneksi cloud gagal).';
-      }
-    }
-
-    window.saveSubmissionToCloud = async function(data) {
-      if (!db || !currentUser) return false;
-      const consent = document.getElementById('inputConsentDb')?.checked;
-      if (!consent) return false;
-
-      const payload = {
-        uid: currentUser.uid,
-        nama: data.input.nama,
-        hanzi: data.input.hanzi || '',
-        tanggal: data.input.dateStr,
-        tempat: data.input.tempat,
-        tz: data.meta.resolved_city.tz,
-        shio: data.shio.yearPillar.branch.animal,
-        shioElement: data.shio.yearPillar.stem.element,
-        dominantElem: data.bazi.dominantElem,
-        yongShen: data.bazi.yongShen,
-        taiSuiYear: BASE_YEAR,
-        taiSuiRel: data.taisuiByYear[BASE_YEAR]?.relation?.type || '',
-        createdAtMs: Date.now(),
-        createdAt: serverTimestamp()
-      };
-
-      try {
-        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'astroqi_submissions'), payload);
-        await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'profiles'), payload);
-        if (typeof showToast === 'function') showToast('Data tersimpan ke Cloud Database!');
-        return true;
-      } catch (err) {
-        console.error('Save cloud error:', err);
-        return false;
-      }
-    };
-
-    window.renderAdminDbView = function() {
-      const totalEl = document.getElementById('dbTotalCount');
-      const topShioEl = document.getElementById('dbTopShio');
-      const topYongEl = document.getElementById('dbTopYong');
-      const listEl = document.getElementById('adminDbList');
-      if (!listEl) return;
-
-      if (totalEl) totalEl.textContent = String(dbRecords.length);
-
-      if (!dbRecords.length) {
-        if (topShioEl) topShioEl.textContent = '-';
-        if (topYongEl) topYongEl.textContent = '-';
-        listEl.innerHTML = '<div class="text-xs text-muted text-center py-6">Belum ada data profil yang dikirim ke cloud.</div>';
-        return;
-      }
-
-      const shioCount = {};
-      const yongCount = {};
-      dbRecords.forEach(r => {
-        if (r.shio) shioCount[r.shio] = (shioCount[r.shio] || 0) + 1;
-        if (r.yongShen) yongCount[r.yongShen] = (yongCount[r.yongShen] || 0) + 1;
-      });
-      const topShio = Object.entries(shioCount).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
-      const topYong = Object.entries(yongCount).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
-      if (topShioEl) topShioEl.textContent = topShio;
-      if (topYongEl) topYongEl.textContent = topYong;
-
-      listEl.innerHTML = dbRecords.map(r => {
-        const dt = r.createdAtMs ? new Date(r.createdAtMs).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
-        return `
-          <div class="p-3 rounded-xl bg-ivory border border-gold/30 text-xs flex flex-wrap items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-semibold text-ink">${r.nama} ${r.hanzi ? `<span class="font-hanzi text-jade">${r.hanzi}</span>` : ''}</div>
-              <div class="text-[11px] text-muted">${r.tanggal} • ${r.tempat} (${r.tz || '-'})</div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-[11px] font-medium text-jade">Shio ${r.shio} • Yong Shen ${r.yongShen}</div>
-              <div class="text-[10px] text-muted">${dt}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    };
-
-    window.exportDbCsv = function() {
-      if (!dbRecords.length) {
-        if (typeof showToast === 'function') showToast('Belum ada data untuk diekspor.');
-        return;
-      }
-      const headers = ['Nama', 'Hanzi', 'TanggalLahir', 'Tempat', 'Timezone', 'Shio', 'ElemenDominan', 'YongShen', 'TaiSui', 'WaktuInput'];
-      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const rows = dbRecords.map(r => [
-        esc(r.nama), esc(r.hanzi), esc(r.tanggal), esc(r.tempat), esc(r.tz),
-        esc(r.shio), esc(r.dominantElem), esc(r.yongShen), esc(r.taiSuiRel),
-        esc(r.createdAtMs ? new Date(r.createdAtMs).toISOString() : '')
-      ].join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `astroqi-database-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      if (typeof showToast === 'function') showToast('Database berhasil diekspor ke CSV!');
-    };
-
-    initCloudDb();
-  </script>
 
   <script>
     const LUNAR_PACK='14.0.251 u.8.4ia 1d.0.1g2 11.0.2w5 r.5.4ei 19.0.18r y.0.23f n.4.47q 16.0.12i v.0.28p l.2.4lu 13.0.1g2 s.6.5d1 1b.0.279 10.0.217 o.5.42z 17.0.j1 w.0.12j m.2.295 14.0.2p5 u.7.5ua 1d.0.2vm 12.0.2lh q.5.571 19.0.21i y.0.ja n.4.4ad 16.0.1ck v.0.2w9 l.2.61e 14.0.2vm s.6.2li 1a.0.10r z.0.21j p.5.3p2 18.0.28q x.0.1ck m.3.2x5 15.0.1ft u.7.4gj 1c.0.237 11.0.10r q.6.21n 19.0.23x y.0.12i n.4.5ed 17.0.2as w.0.289 k.2.58z 13.0.239 s.7.46l 1b.0.112 z.0.23x p.5.4a2 18.0.14i x.0.2p1 m.3.5sa 15.0.2mi u.8.239 1c.0.23b 11.0.11y q.6.245 19.0.251 z.0.1ci n.4.2w5 16.0.2w5 w.0.18q k.3.2hj 13.0.23f s.7.47u 1b.0.12i 10.0.295 q.5.4lu 18.0.28i x.0.279 m.4.4ej 15.0.217 t.8.42z 1c.0.j1 11.0.12l r.6.295 19.0.2p5 z.0.2oi o.4.5r9 17.0.2lh v.a.571 1e.0.21i 13.0.ja s.6.14l 1a.0.1cl 10.0.2w9 q.5.61e 19.0.2vm x.0.2li m.3.21i 14.0.21j u.8.446 1d.0.nu 11.0.1cl r.5.4i1 1a.0.1ft z.0.1ar n.4.46j 16.0.10r v.0.21n l.2.47u 13.0.12i s.7.5ed 1c.0.2as 11.0.289 p.5.58z 18.0.239 x.0.10t m.4.23x 14.0.245 u.9.4a2 1d.0.15e 12.0.2p1 r.6.5sa 1a.0.2mi z.0.2hh o.4.46m 16.0.11y v.0.245 l.2.4aa 14.0.1ci s.6.2w5 1b.0.1et 10.0.18r p.5.2hj 18.0.2i3 x.0.122 m.3.252 15.0.295 v.b.4lu 1d.0.28i 12.0.279 r.6.56z 1a.0.217 y.0.x7 n.5.123 16.0.14d w.0.296 l.2.5ea 14.0.2oi t.7.5r9 1c.0.2lh 10.0.21h p.5.431 18.0.xi x.0.14l m.3.2p6';
@@ -1793,6 +1583,7 @@
       renderTaiSuiPanel(data);
       renderSynthesisPanel(data);
       renderYijingPanel(data);
+      renderSheetPanel(data);
       saveProfileHistory(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1839,6 +1630,188 @@
       return { paragraf: p, langkah: LANGKAH_KECIL[b.yongShen], kalimat: dm.kalimat, tanya: dm.tanya };
     }
 
+    // ===== Lembar ringkasan 1 halaman (gambar siap dibagikan) =====
+    const TEN_SHORT = {
+      '比肩': ['Mandiri dan teguh pada caramu sendiri.', 'Minta tolong pada satu orang sebelum kamu benar-benar lelah.', 'Menutup diri saat merasa diatur.'],
+      '劫财': ['Setia kawan dan cepat turun tangan.', 'Tentukan batas waktu dan uang sebelum membantu.', 'Menghitung kebaikan diam-diam, lalu kecewa.'],
+      '食神': ['Hangat, santai, dan membuat suasana ringan.', 'Ceritakan yang sebenarnya kepada satu orang dekat.', 'Menutupi sedih dengan bercanda.'],
+      '伤官': ['Tajam, kreatif, dan jujur pada pikiranmu.', 'Tuangkan ide menjadi karya, bukan hanya kritik.', 'Bicara saat emosi masih panas.'],
+      '偏财': ['Luwes, murah hati, dan jeli melihat peluang.', 'Sisihkan untuk dirimu dulu sebelum berbagi.', 'Berkata ya pada semua ajakan.'],
+      '正财': ['Teliti, setia, dan menjaga yang kamu sayangi.', 'Ucapkan rasa sayangmu, jangan hanya dibuktikan.', 'Terlalu cemas soal cukup atau tidak cukup.'],
+      '七杀': ['Tenang di saat genting dan pantang mundur.', 'Jadwalkan istirahat seperti kamu menjadwalkan kerja.', 'Terus siaga padahal keadaan sudah aman.'],
+      '正官': ['Bertanggung jawab dan bisa dipegang janjinya.', 'Tanyakan apa yang kamu mau, bukan hanya yang seharusnya.', 'Mengulang-ulang satu teguran di kepala.'],
+      '偏印': ['Dalam, peka, dan punya sudut pandang sendiri.', 'Jelaskan bahwa kamu butuh waktu sendiri, bukan marah.', 'Menarik diri terlalu lama.'],
+      '正印': ['Pengayom yang mendengar dan memaklumi.', 'Berikan pengertian yang sama kepada dirimu sendiri.', 'Memaklumi sampai batasmu dilanggar.']
+    };
+    const ELEMENT_SHEET = {
+      Kayu: { warna: '#2E5E4E', lakukan: 'Tumbuhkan satu kebiasaan baru, sepuluh menit sehari.', hindari: 'Memulai terlalu banyak hal sekaligus.' },
+      Api: { warna: '#A63A32', lakukan: 'Luangkan waktu dengan orang yang menghangatkanmu.', hindari: 'Janji besar saat sedang bersemangat.' },
+      Tanah: { warna: '#86662F', lakukan: 'Rapikan rutinitas: makan, tidur, dan satu sudut rumah.', hindari: 'Memikul beban yang bukan milikmu.' },
+      Logam: { warna: '#4B5552', lakukan: 'Buat batas yang jelas dan lepaskan yang sudah selesai.', hindari: 'Terlalu keras pada diri sendiri.' },
+      Air: { warna: '#22394A', lakukan: 'Beri ruang hening dan cukup tidur sebelum memutuskan.', hindari: 'Tenggelam dalam pikiran sendirian.' }
+    };
+    const TAISUI_SHORT = {
+      'Tahun Perubahan': ['Pilih sendiri satu perubahan yang kamu mau.', 'Bertahan hanya karena takut.'],
+      'Tahun Cermin': ['Tinjau arah hidupmu dan jaga tidurmu.', 'Keputusan besar karena gelisah.'],
+      'Tahun Menjaga Batas': ['Baca ulang perjanjian sebelum setuju.', 'Menghukum diri atas hal yang lewat.'],
+      'Tahun Kejujuran Halus': ['Tanyakan langsung, lalu catat kesepakatannya.', 'Menebak isi hati orang lain.'],
+      'Tahun Menambal': ['Cek pengeluaran dan sapa teman yang menjauh.', 'Menunda hal kecil sampai besar.'],
+      'Tahun Ditemani': ['Terima ajakan bekerja sama.', 'Menolak bantuan karena terbiasa mandiri.'],
+      'Tahun Didukung': ['Mulai hal yang lama kamu tunda.', 'Terlena dan lupa kebiasaan baik.'],
+      'Tahun Merawat': ['Jaga satu kebiasaan baik sepanjang tahun.', 'Merasa tertinggal saat hidup tenang.']
+    };
+    const SITE_URL = 'https://astroqi.vercel.app/';
+    let sheetBlob = null, sheetUrl = '', sheetRun = 0;
+
+    function sheetContent(data) {
+      const b = data.bazi, [g1, g2] = b.tenGods.rank, tai = data.taisuiByYear[activeTaiSuiYear], chart = data.ziwei.chart;
+      const ming = chart && (chart.palaces[0].stars.length ? chart.palaces[0].stars : chart.palaces[0].borrowed);
+      const tahun = tai.relation.badge.split(' • ').pop();
+      return {
+        nama: data.input.nama, hanzi: b.dayPillar.stem.char, elemen: b.dayPillar.stem.element, citra: b.dayMaster.nama,
+        inti: b.dayMaster.inti, kalimat: b.dayMaster.kalimat, tahun: tai.year,
+        fakta: [
+          ['Shio', `${data.shio.yearPillar.branch.animal} ${data.shio.yearPillar.stem.element}`],
+          ['Elemen penyeimbang', b.yongShen],
+          ming ? ['Bintang pusat', ming.map(s => STAR_TEXT[s].id).join(' & ')] : ['Kekuatan diri', STRENGTH_TEXT[b.strength].label.replace('Energi diri ', '').replace(/^./, c => c.toUpperCase())],
+          [`Tahun ${tai.year}`, tahun]
+        ],
+        pct: b.pct,
+        sisi: [g1, g2].map(g => [TEN_GOD_TEXT[g].nama, TEN_SHORT[g][0]]),
+        lakukan: [TEN_SHORT[g1][1], ELEMENT_SHEET[b.yongShen].lakukan, TAISUI_SHORT[tahun][0]],
+        hindari: [TEN_SHORT[g1][2], ELEMENT_SHEET[b.dominantElem].hindari, TAISUI_SHORT[tahun][1]]
+      };
+    }
+
+    function drawSheet(ctx, c, H) {
+      const W = 1080, M = 72, ink = '#1F2421', soft = '#59615C', accent = ELEMENT_SHEET[c.elemen].warna;
+      const serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
+      const lines = (t, w) => { const out = []; let l = ''; String(t).split(' ').forEach(x => { const n = l ? l + ' ' + x : x; if (ctx.measureText(n).width > w && l) { out.push(l); l = x; } else l = n; }); if (l) out.push(l); return out; };
+      const text = (t, x, y, w, font, color, lh) => { ctx.font = font; ctx.fillStyle = color; lines(t, w).forEach(l => { ctx.fillText(l, x, y); y += lh; }); return y; };
+      const fit = (t, w, size, min, weight, fam) => { let s = size; do { ctx.font = `${weight} ${s}px ${fam}`; s -= 2; } while (ctx.measureText(t).width > w && s > min); };
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H);
+
+      // Kepala: warna elemen diri dan aksara Day Master
+      ctx.font = `500 34px ${serif}`;
+      const intiLines = lines(c.inti, 600), headH = 338 + intiLines.length * 47;
+      ctx.fillStyle = accent; ctx.fillRect(0, 0, W, headH);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, headH); ctx.clip();
+      ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.font = `700 300px ${han}`; ctx.fillText(c.hanzi, 865, headH / 2 + 125);
+      ctx.restore(); ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88);
+      fit(c.nama, 600, 46, 28, 500, sans); ctx.fillText(c.nama, M, 176);
+      fit(c.citra, 610, 88, 52, 700, serif); ctx.fillText(c.citra, M, 268);
+      let y = text(c.inti, M, 338, 600, `500 34px ${serif}`, '#FFFFFF', 47);
+
+      // Empat fakta
+      y = headH + 62;
+      const cw = (W - 2 * M - 48) / 2; let rowEnd = y;
+      c.fakta.forEach(([k, v], i) => {
+        const x = M + (i % 2) * (cw + 48), yy = y + Math.floor(i / 2) * 112;
+        ctx.font = `500 26px ${sans}`; ctx.fillStyle = soft; ctx.fillText(k, x, yy);
+        fit(v, cw, 42, 28, 700, serif); ctx.fillStyle = ink; ctx.fillText(v, x, yy + 52); rowEnd = yy + 52;
+      });
+
+      // Sebaran elemen
+      y = rowEnd + 46; let x = M; const full = W - 2 * M;
+      const ent = Object.entries(c.pct).filter(e => e[1] >= 0.005).sort((a, b) => b[1] - a[1]);
+      ent.forEach(([el, v]) => { const w = v * full; ctx.fillStyle = ELEMENT_SHEET[el].warna; ctx.fillRect(x, y, Math.max(2, w - 5), 30); x += w; });
+      y += 66; x = M;
+      ent.forEach(([el, v]) => { const t = `${el} ${Math.round(v * 100)}%`; ctx.fillStyle = ELEMENT_SHEET[el].warna; ctx.beginPath(); ctx.arc(x + 9, y - 9, 9, 0, 7); ctx.fill(); ctx.font = `500 24px ${sans}`; ctx.fillStyle = ink; ctx.fillText(t, x + 26, y); x += full / 5; });
+
+      // Dua sisi terkuat
+      y += 76;
+      const e1 = c.sisi.map(([n, t], i) => { const sx = M + i * (cw + 48); fit(n, cw, 38, 28, 700, serif); ctx.fillStyle = accent; ctx.fillText(n, sx, y); return text(t, sx, y + 48, cw, `400 30px ${sans}`, ink, 42); });
+      y = Math.max(...e1) + 6;
+
+      // Rekomendasi dan yang perlu dihindari
+      const pad = 30, colW = (W - 2 * M - 28) / 2, tw = colW - 2 * pad - 38;
+      ctx.font = `400 28px ${sans}`;
+      const hOf = arr => arr.reduce((s, t) => s + lines(t, tw).length * 38 + 16, 0);
+      const boxH = Math.max(hOf(c.lakukan), hOf(c.hindari)) + 104;
+      [[c.lakukan, 'Lakukan', '#DDE9E3', '#22503F', '✓'], [c.hindari, 'Hindari', '#F4DEDA', '#96322B', '✕']].forEach(([arr, ttl, bg, fg, mark], i) => {
+        const bx = M + i * (colW + 28);
+        ctx.fillStyle = bg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, y, colW, boxH, 24); else ctx.rect(bx, y, colW, boxH); ctx.fill();
+        ctx.fillStyle = fg; ctx.font = `700 38px ${serif}`; ctx.fillText(ttl, bx + pad, y + 58);
+        let ty = y + 108;
+        arr.forEach(t => { ctx.font = `700 28px ${sans}`; ctx.fillStyle = fg; ctx.fillText(mark, bx + pad, ty); ty = text(t, bx + pad + 38, ty, tw, `400 28px ${sans}`, ink, 38) + 16; });
+      });
+      y += boxH + 74;
+
+      // Penutup
+      ctx.textAlign = 'center';
+      y = text(`"${c.kalimat}"`, W / 2, y, W - 2 * M - 60, `italic 500 38px ${serif}`, accent, 52);
+      y += 10;
+      const fy = Math.max(y + 20, H - 84);
+      ctx.fillStyle = ink; ctx.font = `600 30px ${sans}`; ctx.fillText('Buat ringkasanmu di astroqi.vercel.app', W / 2, fy);
+      ctx.fillStyle = soft; ctx.font = `400 24px ${sans}`; ctx.fillText('Bagan ini membuka pintunya. Kisahnya, kamu yang menulis.', W / 2, fy + 38);
+      ctx.textAlign = 'left';
+      return y + 20 + 84;
+    }
+
+    async function renderSheetPanel(data) {
+      const run = ++sheetRun, c = sheetContent(data);
+      const canShare = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }));
+      const btn = 'px-5 py-3 rounded-xl text-sm font-semibold transition';
+      const primary = 'bg-jade text-ivory hover:bg-jade/90', second = 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft';
+      document.getElementById('panel-ringkasan').innerHTML = `
+        <div class="zen-card rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center lg:items-start justify-center">
+            <img id="sheetImg" alt="" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
+            <div class="no-print w-full lg:w-72 space-y-4">
+              <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ringkasanmu dalam 1 lembar</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">Yang tampil hanya namamu dan ringkasan bagan. Tanggal lahir dan isi suratmu tidak dicantumkan.</p></div>
+              <div class="flex flex-col gap-2.5">
+                ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary}">Bagikan</button>` : ''}
+                <button onclick="downloadSheet()" class="${btn} ${canShare ? second : primary}">Unduh gambar</button>
+                ${canShare ? '' : `<button onclick="shareWhatsApp()" class="${btn} ${second}">Kirim link lewat WhatsApp</button>`}
+                <button onclick="copySiteLink()" class="${btn} ${second}">Salin link website</button>
+              </div>
+              ${canShare ? '' : '<p class="text-xs text-muted leading-relaxed">Browser ini belum bisa mengirim gambar langsung. Unduh dulu, lalu lampirkan di WhatsApp atau Instagram.</p>'}
+            </div>
+          </div>
+        </div>`;
+      const img = document.getElementById('sheetImg');
+      img.alt = `Ringkasan ${c.nama}: ${c.citra}. ${c.fakta.map(f => f.join(' ')).join(', ')}. Lakukan: ${c.lakukan.join(' ')} Hindari: ${c.hindari.join(' ')}`;
+      try {
+        const all = JSON.stringify(c);
+        await Promise.race([Promise.all([
+          document.fonts.load('700 88px "Noto Serif"', all), document.fonts.load('500 34px "Noto Serif"', all), document.fonts.load('700 300px "Noto Serif SC"', c.hanzi),
+          document.fonts.load('400 29px "Inter"', all), document.fonts.load('500 26px "Inter"', all), document.fonts.load('600 30px "Inter"', all), document.fonts.load('700 28px "Inter"', '✓✕')
+        ]), new Promise(r => setTimeout(r, 4000))]);
+      } catch (_) {}
+      const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+      if (!ctx || run !== sheetRun) return;
+      cv.width = 1080; cv.height = 1920;
+      const H = Math.max(1920, Math.ceil(drawSheet(ctx, c, 1920)));
+      if (H !== 1920) { cv.height = H; drawSheet(ctx, c, H); }
+      cv.toBlob(blob => {
+        if (!blob || run !== sheetRun) return;
+        sheetBlob = blob;
+        if (sheetUrl) URL.revokeObjectURL(sheetUrl);
+        sheetUrl = URL.createObjectURL(blob);
+        img.style.aspectRatio = `1080/${H}`; img.src = sheetUrl;
+      }, 'image/png');
+    }
+
+    const sheetName = () => `astroqi-${currentData.input.nama.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ringkasan'}.png`;
+    const shareText = () => `Aku ${currentData.bazi.dayMaster.nama} di AstroQi. Kamu apa?`;
+    async function shareSheet() {
+      if (!sheetBlob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      try { await navigator.share({ files: [new File([sheetBlob], sheetName(), { type: 'image/png' })], text: `${shareText()} ${SITE_URL}` }); }
+      catch (e) { if (e.name !== 'AbortError') downloadSheet(); }
+    }
+    function downloadSheet() {
+      if (!sheetBlob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      const a = document.createElement('a'); a.href = sheetUrl; a.download = sheetName(); a.click();
+      showToast('Gambar diunduh.');
+    }
+    function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText()} ${SITE_URL}`)}`, '_blank', 'noopener'); }
+    async function copySiteLink() {
+      try { await navigator.clipboard.writeText(SITE_URL); showToast('Link disalin.'); } catch (_) { showToast(SITE_URL); }
+    }
+
     function renderLetterPanel(data) {
       const L = composeLetter(data);
       const lelah = data.input.topik === 'lelah' || data.input.topik === 'hati' || data.input.topik === 'keluarga';
@@ -1857,7 +1830,8 @@
               <div class="flex flex-wrap gap-2 mt-3">${[['ya', 'Sangat mirip'], ['sebagian', 'Sebagian'], ['tidak', 'Kurang pas']].map(([k, t]) => `<button onclick="answerLetter('${k}')" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-ink hover:bg-gold-soft transition">${t}</button>`).join('')}</div>
               <div id="letterReply" class="text-sm text-ink leading-relaxed mt-4" aria-live="polite"></div>
             </div>
-            <p class="text-xs text-muted leading-relaxed">Surat ini disusun dari baganmu sebagai bahan refleksi, bukan ramalan yang pasti atau diagnosis. Kamu yang paling mengenal dirimu.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
+            <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="no-print w-full sm:w-auto px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Lihat ringkasan 1 lembar dan bagikan</button>
+            <p class="text-xs text-muted leading-relaxed">Surat ini lahir dari baganmu, untuk menemanimu merenung. Simpan bagian yang memelukmu, lepaskan yang tidak. Kisah selanjutnya tetap kamu yang menulis.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
           </div>
         </div>`;
     }
@@ -2033,6 +2007,7 @@
       renderLetterPanel(currentData);
       renderTaiSuiPanel(currentData);
       renderSynthesisPanel(currentData);
+      renderSheetPanel(currentData);
     }
 
     function renderSynthesisPanel(data) {
@@ -2278,7 +2253,7 @@
       localStorage.removeItem(HISTORY_KEY); renderProfileHistory(); showToast('Riwayat profil dihapus.');
     }
 
-    const TAB_ORDER = ['surat', 'shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'synthesis', 'yijing'];
+    const TAB_ORDER = ['surat', 'shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'synthesis', 'yijing', 'ringkasan'];
     let currentTabIndex = 0;
 
     function activateTab(tabKey) {
@@ -2442,15 +2417,6 @@
       document.getElementById('storyModal').classList.add('hidden');
     }
 
-    function openAdminDbModal() {
-      document.getElementById('adminDbModal').classList.remove('hidden');
-      if (typeof window.renderAdminDbView === 'function') window.renderAdminDbView();
-    }
-
-    function closeAdminDbModal() {
-      document.getElementById('adminDbModal').classList.add('hidden');
-    }
-
     function downloadStoryCard() {
       const canvas = document.getElementById('storyCanvas');
       if (!canvas || !currentData) return;
@@ -2479,9 +2445,6 @@
       const result = computeAstroQi(nama, hanzi, tanggal, tempat, document.getElementById('inputJam').value, document.getElementById('inputTopik').value, document.getElementById('inputGender').value);
       renderDashboard(result);
       activateTab('surat');
-      if (typeof window.saveSubmissionToCloud === 'function') {
-        window.saveSubmissionToCloud(result);
-      }
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {

@@ -6,41 +6,26 @@
   <meta name="google-site-verification" content="sRpV2-fTLyUVswehTsgu2ya5u51qHVroP-E8IPy6GIM" />
      <meta name="google-site-verification" content="wL6o6h5L2zL-Z09X79p9j2rH0Y36j1r1W9i9B2r1a4w" />
   <title>AstroQi: Hitung Bazi, Shio &amp; Zi Wei Online</title>
-  <meta name="description" content="AstroQi: hitung Shio, Bazi, Zi Wei Dou Shu, Wu Ge, dan Tai Sui dari tanggal lahir Anda, dalam bahasa Indonesia." />
+  <meta name="description" content="AstroQi: hitung Shio, Bazi, Zi Wei Dou Shu, Wu Ge, dan Tai Sui dari tanggal lahirmu, lalu cek kecocokan dan peruntungan 2027. Gratis, dalam bahasa Indonesia." />
   <link rel="canonical" href="https://astroqi.vercel.app/" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AstroQi" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://astroqi.vercel.app/" />
+  <meta property="og:title" content="AstroQi: Peta Diri Tionghoa" />
+  <meta property="og:description" content="Pahami dirimu, sebelum memahami semua orang. Gratis, mulai dari tanggal lahirmu." />
+  <meta property="og:image" content="https://astroqi.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AstroQi, Peta Diri Tionghoa" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FBF9F5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <!-- Google Fonts: Inter, Noto Serif, & Noto Serif SC (Hanzi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            parchment: '#F4EFE6',
-            ivory: '#FBF9F5',
-            ink: '#1F2421',
-            muted: '#5E6661',
-            jade: '#2E5E4E',
-            'jade-soft': '#E3ECE8',
-            cinnabar: '#A63A32',
-            'cinnabar-light': '#BE4B42',
-            'cinnabar-soft': '#F5E4E2',
-            gold: '#B69154',
-            'gold-soft': '#F1E8D7',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Noto Serif', 'Georgia', 'serif'],
-            hanzi: ['Noto Serif SC', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
     body {
@@ -116,64 +101,6 @@
       .tab-panel { display: block !important; margin-bottom: 20px; }
     }
 
-    /* Mode Simulasi Rasio HP (390px) */
-    #appFrame {
-      transition: max-width 0.35s ease, margin 0.35s ease, border-radius 0.35s ease, box-shadow 0.35s ease;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    body.mobile-preview {
-      background-color: #141A18;
-      background-image: radial-gradient(at 50% 0%, rgba(212, 175, 106, 0.14) 0px, transparent 60%);
-    }
-    body.mobile-preview #appFrame {
-      max-width: 390px;
-      min-height: 100vh;
-      margin-top: 16px;
-      margin-bottom: 24px;
-      border-radius: 32px;
-      border: 6px solid #2A322F;
-      background-color: #F4EFE6;
-      background-image:
-        radial-gradient(at 10% 10%, rgba(182, 145, 84, 0.12) 0px, transparent 50%),
-        radial-gradient(at 90% 90%, rgba(46, 94, 78, 0.10) 0px, transparent 50%);
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
-      overflow-x: hidden;
-    }
-    body.mobile-preview #appFrame header {
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-    }
-    body.mobile-preview .sticky-tabs {
-      top: 64px;
-    }
-    /* Paksa layout 1 kolom & cegah teks/kartu terpotong di Mode Pratinjau HP (390px) */
-    body.mobile-preview #appFrame * {
-      box-sizing: border-box;
-      min-width: 0;
-    }
-    body.mobile-preview #appFrame .sm\:grid-cols-2,
-    body.mobile-preview #appFrame .md\:grid-cols-2,
-    body.mobile-preview #appFrame .md\:grid-cols-3,
-    body.mobile-preview #appFrame .lg\:grid-cols-3,
-    body.mobile-preview #appFrame .lg\:grid-cols-4 {
-      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-    }
-    body.mobile-preview #appFrame .md\:flex-row {
-      flex-direction: column !important;
-      align-items: stretch !important;
-    }
-    body.mobile-preview #appFrame .zen-card {
-      padding: 1.25rem !important;
-      overflow-wrap: break-word;
-    }
-    body.mobile-preview #appFrame main {
-      padding-left: 1rem !important;
-      padding-right: 1rem !important;
-    }
-    body.mobile-preview #appFrame .sm\:col-span-2 {
-      grid-column: span 1 / span 1 !important;
-    }
     .gold-emblem {
       background: linear-gradient(145deg, #1A221F 0%, #101513 100%);
       color: #D4AF6A;
@@ -200,6 +127,9 @@
     }
     body.night-zen .text-ink { color: #F1ECE1; }
     body.night-zen .text-muted { color: #A6AEA9; }
+    body.night-zen .text-jade { color: #8FCDB4; }
+    body.night-zen .text-cinnabar { color: #EDA199; }
+    body.night-zen .tab-btn.active { background-color: #2E5E4E; border-color: #2E5E4E; color: #FBF9F5; }
     body.night-zen .bg-ivory { background-color: #1E2724; }
     body.night-zen .bg-parchment { background-color: #171E1B; }
     body.night-zen .bg-gold-soft { background-color: rgba(212, 175, 106, 0.16); }
@@ -213,17 +143,11 @@
     body.night-zen .sticky-tabs {
       background: linear-gradient(to bottom, rgba(20, 26, 24, 0.96) 75%, rgba(20, 26, 24, 0));
     }
-    body.night-zen.mobile-preview #appFrame {
-      background-color: #141A18;
-      background-image:
-        radial-gradient(at 15% 10%, rgba(212, 175, 106, 0.10) 0px, transparent 50%),
-        radial-gradient(at 85% 90%, rgba(46, 94, 78, 0.18) 0px, transparent 50%);
-      border-color: #3A4641;
-    }
     @media (max-width: 639px) {
       header > div > div:last-child, #headerActions { flex-wrap: wrap; }
     }
   </style>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-4{row-gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cinnabar\/25{border-color:rgba(166,58,50,.25)}.border-cinnabar\/30{border-color:rgba(166,58,50,.3)}.border-gold\/20{border-color:rgba(182,145,84,.2)}.border-gold\/25{border-color:rgba(182,145,84,.25)}.border-gold\/30{border-color:rgba(182,145,84,.3)}.border-gold\/35{border-color:rgba(182,145,84,.35)}.border-gold\/40{border-color:rgba(182,145,84,.4)}.border-gold\/50{border-color:rgba(182,145,84,.5)}.border-jade\/25{border-color:rgba(46,94,78,.25)}.border-jade\/30{border-color:rgba(46,94,78,.3)}.border-jade\/40{border-color:rgba(46,94,78,.4)}.bg-cinnabar{--tw-bg-opacity:1;background-color:rgb(166 58 50/var(--tw-bg-opacity,1))}.bg-cinnabar-soft{--tw-bg-opacity:1;background-color:rgb(245 228 226/var(--tw-bg-opacity,1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(182 145 84/var(--tw-bg-opacity,1))}.bg-gold-soft{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(31 36 33/var(--tw-bg-opacity,1))}.bg-ink\/70{background-color:rgba(31,36,33,.7)}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/85{background-color:hsla(40,43%,97%,.85)}.bg-jade{--tw-bg-opacity:1;background-color:rgb(46 94 78/var(--tw-bg-opacity,1))}.bg-jade-soft{--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-hanzi{font-family:Noto Serif SC,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:Noto Serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-cinnabar{--tw-text-opacity:1;color:rgb(166 58 50/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(182 145 84/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.text-ivory{--tw-text-opacity:1;color:rgb(251 249 245/var(--tw-text-opacity,1))}.text-jade{--tw-text-opacity:1;color:rgb(46 94 78/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(94 102 97/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-jade{accent-color:#2e5e4e}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-jade\/20 ::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20 ::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:bg-jade\/20::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.placeholder\:font-sans::-moz-placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:font-sans::placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:text-sm::-moz-placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-sm::placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-muted\/60::-moz-placeholder{color:rgba(94,102,97,.6)}.placeholder\:text-muted\/60::placeholder{color:rgba(94,102,97,.6)}.first\:border-0:first-child{border-width:0}.hover\:bg-gold-soft:hover{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.hover\:bg-gold-soft\/60:hover{background-color:hsla(39,48%,89%,.6)}.hover\:bg-gold-soft\/80:hover{background-color:hsla(39,48%,89%,.8)}.hover\:bg-jade\/90:hover{background-color:rgba(46,94,78,.9)}.hover\:bg-parchment:hover{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.focus\:border-jade:focus{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-jade\/40:focus{--tw-ring-color:rgba(46,94,78,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:mt-0{margin-top:0}.sm\:mt-16{margin-top:4rem}.sm\:mt-20{margin-top:5rem}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:grid{display:grid}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-jade/20 selection:text-ink">
 
@@ -241,7 +165,7 @@
         </div>
         <div>
           <h1 class="font-serif text-lg sm:text-xl font-bold text-ink leading-tight">AstroQi</h1>
-          <p class="text-[11px] sm:text-xs text-muted tracking-wide">东方命理 • Metafisika Tionghoa</p>
+          <p class="text-[11px] sm:text-xs text-muted tracking-wide">Peta Diri Tionghoa</p>
         </div>
       </div>
 
@@ -250,27 +174,10 @@
           <span id="themeIcon">🌙</span>
         </button>
 
-        <div class="inline-flex rounded-lg border border-gold/40 bg-ivory p-0.5 text-[11px] font-medium">
-          <button id="modeDesktopBtn" onclick="setViewportMode('desktop')" class="px-2.5 py-1 rounded-md bg-jade text-ivory transition">Desktop</button>
-          <button id="modeMobileBtn" onclick="setViewportMode('mobile')" class="px-2.5 py-1 rounded-md text-ink hover:bg-gold-soft/60 transition">HP</button>
-        </div>
-
-        <div id="headerActions" class="hidden flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full">
-          <button onclick="openStoryCardModal()" title="Buat Kartu Bagikan 9:16" class="px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border border-gold/50 text-ink bg-gold-soft/80 hover:bg-gold-soft transition flex items-center gap-1 whitespace-nowrap">
-            <span>✨</span><span class="hidden sm:inline">Story</span>
-          </button>
-          <button onclick="copySummaryText()" title="Salin Ringkasan" class="px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border border-jade/40 text-ink bg-ivory hover:bg-jade-soft transition flex items-center gap-1 whitespace-nowrap">
-            <span>📋</span><span class="hidden sm:inline">Salin</span>
-          </button>
-          <button onclick="exportResultJson()" title="Unduh JSON" class="px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border border-jade/40 text-jade bg-jade-soft/70 hover:bg-jade-soft transition flex items-center gap-1 whitespace-nowrap">
-            <span>{ }</span><span class="hidden sm:inline">JSON</span>
-          </button>
-          <button onclick="window.print()" title="Cetak PDF" class="px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border border-gold/50 text-ink hover:bg-gold-soft transition flex items-center gap-1 whitespace-nowrap">
-            <span>🖨️</span><span class="hidden sm:inline">Cetak</span>
-          </button>
-          <button onclick="resetToForm()" title="Ganti Data" class="px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg bg-cinnabar text-ivory hover:bg-cinnabar-light transition flex items-center gap-1 shadow-sm whitespace-nowrap">
-            <span>↺</span><span class="hidden sm:inline">Ganti</span>
-          </button>
+        <div id="headerActions" class="hidden flex items-center gap-2">
+          <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap bg-jade text-ivory hover:bg-jade/90">Bagikan</button>
+          <button onclick="window.print()" class="hidden sm:inline-block px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Cetak</button>
+          <button onclick="resetToForm()" class="px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Ganti data</button>
         </div>
       </div>
     </div>
@@ -279,36 +186,48 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
     <!-- STEP 1: INTRO VIEW -->
-    <section id="introView" class="max-w-3xl mx-auto fade-in">
-      <div class="text-center mb-8">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
-          Kenali Ritme Diri Melalui<br class="hidden sm:inline" /> 5 Metode Metafisika Tionghoa
-        </h2>
-        <p class="text-sm sm:text-base text-muted mt-3 max-w-xl mx-auto leading-relaxed">
-          <strong>AstroQi</strong> memadukan kosmologi klasik Timur dan psikologi reflektif modern untuk membantu Anda memahami karakter dasar, keseimbangan emosi, dan strategi tahunan.
-        </p>
+    <section id="introView" class="fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center lg:py-6">
+        <div class="lg:col-span-7">
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink" style="line-height:1.16;letter-spacing:-0.02em;text-wrap:balance">
+            Pahami dirimu, sebelum memahami semua orang.
+          </h2>
+          <p class="text-base sm:text-lg text-ink mt-6 max-w-xl" style="line-height:1.75;text-wrap:pretty">
+            Mulailah dari hari kamu lahir. AstroQi membacanya lewat lima tradisi Tionghoa, lalu menyusunnya menjadi peta dirimu: kekuatanmu, hal yang diam-diam kamu pikul, dan satu langkah kecil untuk hari ini.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <button onclick="goToFormStep()" class="px-8 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition shadow-md">Buka peta diriku</button>
+            <button onclick="runQuickSampleUser()" class="px-6 py-4 rounded-xl border border-gold/50 bg-ivory text-ink font-semibold text-base hover:bg-gold-soft transition">Lihat contohnya</button>
+          </div>
+          <p class="text-sm text-muted mt-5 leading-relaxed">Gratis dan tanpa daftar. Datamu hanya dikirim jika kamu mengizinkan.</p>
+        </div>
+        <figure class="lg:col-span-5 w-full mx-auto" style="max-width:360px">
+          <div class="rounded-2xl overflow-hidden border border-gold/40" style="aspect-ratio:1080/1505;background:#22394A;box-shadow:0 24px 48px -24px rgba(31,36,33,0.45)">
+            <img id="heroSheet" alt="Contoh lembar ringkasan AstroQi" class="w-full block" style="opacity:0;transition:opacity .4s ease" />
+          </div>
+          <figcaption class="text-sm text-muted text-center mt-3">Contoh lembar ringkasan yang bisa kamu simpan</figcaption>
+        </figure>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-        <div class="zen-card zen-hover rounded-2xl p-5 flex gap-4 items-start">
-          <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <div class="mt-16 sm:mt-20">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink" style="text-wrap:balance">Lima tradisi, satu gambaran tentangmu</h2>
+        <ul class="mt-7 border-b border-gold/30">
+          <li class="flex gap-4 sm:gap-5 py-5 sm:items-center border-t border-gold/30">
+            <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.55" />
               <circle cx="16" cy="16" r="9.5" stroke-dasharray="1.5 3.4" opacity="0.8" />
               <text x="16" y="20.5" text-anchor="middle" font-size="11.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text>
             </svg>
-          </div>
-          <div>
-            <h3 class="font-serif text-base font-bold text-ink">1. Shio</h3>
-            <p class="text-xs text-muted mt-1 leading-relaxed">
-              Karakter dasar, kebutuhan utama, dan pola saat tertekan.
-            </p>
-          </div>
-        </div>
-
-        <div class="zen-card zen-hover rounded-2xl p-5 flex gap-4 items-start">
-          <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            </div>
+            <div class="sm:grid sm:grid-cols-5 sm:gap-6 flex-1">
+              <h3 class="sm:col-span-2 leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Shio</span><span class="block text-sm font-medium text-jade mt-0.5">Zodiak Tionghoa</span></h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Karakter dasarmu, hal yang membuatmu merasa aman, dan caramu melindungi diri saat tertekan.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 sm:gap-5 py-5 sm:items-center border-t border-gold/30">
+            <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <line x1="9" y1="8.5" x2="9" y2="23.5" opacity="0.7" />
               <line x1="12.5" y1="7" x2="12.5" y2="25" opacity="0.7" />
@@ -317,18 +236,15 @@
               <circle cx="16" cy="16" r="4.5" fill="#141A18" stroke="currentColor" />
               <path d="M16 11.5a2.25 2.25 0 0 1 0 4.5 2.25 2.25 0 0 0 0 4.5" />
             </svg>
-          </div>
-          <div>
-            <h3 class="font-serif text-base font-bold text-ink">2. Bazi (4 Pilar)</h3>
-            <p class="text-xs text-muted mt-1 leading-relaxed">
-              Keseimbangan 5 elemen, emosi, &amp; penyeimbang (<em>Yong Shen</em>).
-            </p>
-          </div>
-        </div>
-
-        <div class="zen-card zen-hover rounded-2xl p-5 flex gap-4 items-start">
-          <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            </div>
+            <div class="sm:grid sm:grid-cols-5 sm:gap-6 flex-1">
+              <h3 class="sm:col-span-2 leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Bazi</span><span class="block text-sm font-medium text-jade mt-0.5">Empat Pilar Kelahiran</span></h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Inti dirimu dari tahun, bulan, hari, dan jam lahir, beserta elemen yang menyeimbangkanmu.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 sm:gap-5 py-5 sm:items-center border-t border-gold/30">
+            <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <circle cx="16" cy="16" r="9.2" opacity="0.35" />
               <line x1="16" y1="3" x2="16" y2="6.8" />
@@ -337,18 +253,15 @@
               <line x1="25.2" y1="16" x2="29" y2="16" />
               <path d="M16 10.5l1.3 4.2 4.2 1.3-4.2 1.3-1.3 4.2-1.3-4.2-4.2-1.3 4.2-1.3z" />
             </svg>
-          </div>
-          <div>
-            <h3 class="font-serif text-base font-bold text-ink">3. Zi Wei Dou Shu</h3>
-            <p class="text-xs text-muted mt-1 leading-relaxed">
-              Peta 12 Istana &amp; 4 transformasi jiwa (<em>Si Hua</em>).
-            </p>
-          </div>
-        </div>
-
-        <div class="zen-card zen-hover rounded-2xl p-5 flex gap-4 items-start">
-          <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            </div>
+            <div class="sm:grid sm:grid-cols-5 sm:gap-6 flex-1">
+              <h3 class="sm:col-span-2 leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Zi Wei Dou Shu</span><span class="block text-sm font-medium text-jade mt-0.5">Peta Bintang Kelahiran</span></h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Peta dua belas wilayah hidup: cinta, karya, rumah, sampai ketenangan batinmu.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 sm:gap-5 py-5 sm:items-center border-t border-gold/30">
+            <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.5" />
               <line x1="6.5" y1="11.5" x2="25.5" y2="11.5" opacity="0.35" />
               <line x1="6.5" y1="20.5" x2="25.5" y2="20.5" opacity="0.35" />
@@ -356,52 +269,39 @@
               <line x1="20.5" y1="6.5" x2="20.5" y2="25.5" opacity="0.35" />
               <text x="16" y="21" text-anchor="middle" font-size="13" fill="currentColor" stroke="none" class="font-hanzi font-bold">名</text>
             </svg>
-          </div>
-          <div>
-            <h3 class="font-serif text-base font-bold text-ink">4. Wu Ge (Opsional)</h3>
-            <p class="text-xs text-muted mt-1 leading-relaxed">
-              Resonansi guratan nama Hanzi &amp; harmoni <em>San Cai</em>.
-            </p>
-          </div>
-        </div>
-
-        <div class="zen-card zen-hover rounded-2xl p-5 flex gap-4 items-start sm:col-span-2">
-          <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            </div>
+            <div class="sm:grid sm:grid-cols-5 sm:gap-6 flex-1">
+              <h3 class="sm:col-span-2 leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Wu Ge</span><span class="block text-sm font-medium text-jade mt-0.5">Analisis Nama</span></h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Makna yang tersimpan dalam guratan nama Hanzi. Lewati saja kalau tidak punya.</p>
+            </div>
+          </li>
+          <li class="flex gap-4 sm:gap-5 py-5 sm:items-center border-t border-gold/30">
+            <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <circle cx="16" cy="16" r="5" />
               <ellipse cx="16" cy="16" rx="10.5" ry="4.2" transform="rotate(-24 16 16)" />
               <circle cx="24" cy="12" r="1.4" fill="currentColor" stroke="none" />
             </svg>
-          </div>
-          <div>
-            <h3 class="font-serif text-base font-bold text-ink">5. Tai Sui / Liu Nian</h3>
-            <p class="text-xs text-muted mt-1 leading-relaxed">
-              Interaksi energi tahun berjalan &amp; strategi adaptifnya.
-            </p>
-          </div>
-        </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-5 sm:gap-6 flex-1">
+              <h3 class="sm:col-span-2 leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Tai Sui</span><span class="block text-sm font-medium text-jade mt-0.5">Peruntungan Tahunan</span></h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Hubunganmu dengan tahun ini dan tahun depan, serta apa yang perlu dijaga.</p>
+            </div>
+          </li>
+        </ul>
       </div>
 
-      <div class="text-center flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button
-          onclick="goToFormStep()"
-          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-jade text-ivory font-semibold text-sm sm:text-base hover:bg-jade/90 active:scale-[0.99] transition shadow-md inline-flex items-center justify-center gap-2"
-        >
-          <span>Lanjut Isi Data</span>
-          <span class="font-hanzi">→</span>
-        </button>
-        <button
-          onclick="runQuickSampleUser()"
-          class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-gold/50 bg-gold-soft/80 text-ink font-semibold text-sm hover:bg-gold-soft transition inline-flex items-center justify-center gap-2"
-        >
-          <span>✨</span>
-          <span>Lihat Contoh Hasil User</span>
-        </button>
+      <div class="mt-14 sm:mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="max-w-xl"><h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Kamu dan dia</h2>
+        <p class="text-base text-muted mt-2 leading-relaxed">Cek kecocokan dengan pasangan, teman, keluarga, atau rekan kerja: apa yang mendekatkan, dan apa yang perlu dijaga.</p></div>
+        <button onclick="openBond()" class="shrink-0 px-6 py-4 rounded-xl border border-gold/50 bg-ivory text-ink font-semibold text-base hover:bg-gold-soft transition">Cek kecocokan</button>
       </div>
-      <p class="text-[11px] text-muted text-center mt-3">
-        100% lokal di perangkat Anda • Privasi terjaga
-      </p>
+
+      <div class="mt-14 sm:mt-16 rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6" style="background:#2E5E4E">
+        <p class="font-serif text-xl sm:text-2xl font-bold max-w-xl" style="color:#FBF9F5;line-height:1.45">Kamu sudah lama berusaha memahami orang lain. Sekarang giliranmu.</p>
+        <button onclick="goToFormStep()" class="shrink-0 px-7 py-4 rounded-xl font-semibold text-base transition hover:opacity-90" style="background:#FBF9F5;color:#1F4538">Mulai dari tanggal lahirku</button>
+      </div>
     </section>
 
     <!-- STEP 2: FORM VIEW -->
@@ -412,25 +312,22 @@
           onclick="goToIntroStep()"
           class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink transition"
         >
-          <span>←</span> Kembali ke Penjelasan
+          <span>←</span> Kembali
         </button>
         <button
           type="button"
           onclick="runQuickSampleUser()"
           class="inline-flex items-center gap-1 text-[11px] font-medium px-3 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 hover:bg-gold-soft/80 transition"
         >
-          <span>✨</span> Uji Contoh Cepat
+          Lihat contoh
         </button>
       </div>
       <div class="text-center mb-8">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 text-xs font-medium mb-4">
-          <span class="font-hanzi text-cinnabar">五行</span> 5 Metode Klasik
-        </span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-          Peta Karakter &amp; Keseimbangan Batin
+          Ceritakan sedikit tentangmu
         </h2>
         <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
-          Masukkan data diri Anda di bawah untuk membuka pembacaan lengkap.
+          Nama, tanggal, dan tempat lahir sudah cukup. Semakin lengkap, semakin dalam hasilnya.
         </p>
       </div>
 
@@ -438,7 +335,7 @@
         <form id="astroForm" class="space-y-5">
           <div>
             <label for="inputNama" class="block text-sm font-medium text-ink mb-1.5">
-              1. Nama Lengkap / Panggilan <span class="text-cinnabar">*</span>
+              Nama Lengkap / Panggilan <span class="text-cinnabar">*</span>
             </label>
             <input
               type="text"
@@ -451,21 +348,8 @@
           </div>
 
           <div>
-            <label for="inputHanzi" class="block text-sm font-medium text-ink mb-1.5">
-              2. Nama Hanzi <span class="text-xs font-normal text-muted">(Opsional — mengaktifkan Wu Ge)</span>
-            </label>
-            <input
-              type="text"
-              id="inputHanzi"
-              name="hanzi"
-              placeholder="Contoh: 陳明華 atau 林志偉"
-              class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink font-hanzi text-lg placeholder:font-sans placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
-            />
-          </div>
-
-          <div>
             <label for="inputTanggal" class="block text-sm font-medium text-ink mb-1.5">
-              3. Tanggal Lahir <span class="text-cinnabar">*</span>
+              Tanggal Lahir <span class="text-cinnabar">*</span>
             </label>
             <input
               type="date"
@@ -479,7 +363,7 @@
 
           <div>
             <label for="inputJam" class="block text-sm font-medium text-ink mb-1.5">
-              4. Jam Lahir <span class="text-xs font-normal text-muted">(Opsional, tetapi membuka pilar ke-4 dan 12 istana Zi Wei)</span>
+              Jam Lahir <span class="text-xs font-normal text-muted">(kalau tahu, hasilnya jauh lebih lengkap)</span>
             </label>
             <input
               type="time"
@@ -487,12 +371,12 @@
               name="jam"
               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
             />
-            <p class="text-xs text-muted mt-1.5">Cek di akta lahir atau tanyakan kepada orang tua. Kosongkan jika tidak tahu.</p>
+            <p class="text-xs text-muted mt-1.5">Biasanya ada di buku KIA atau catatan rumah sakit. Kosongkan jika tidak tahu.</p>
           </div>
 
           <div>
             <label for="inputTempat" class="block text-sm font-medium text-ink mb-1.5">
-              5. Tempat Lahir (Kota/Kabupaten) <span class="text-cinnabar">*</span>
+              Tempat Lahir (Kota/Kabupaten) <span class="text-cinnabar">*</span>
             </label>
             <input
               type="text"
@@ -578,19 +462,8 @@
           </div>
 
           <div>
-            <label for="inputGender" class="block text-sm font-medium text-ink mb-1.5">
-              6. Jenis Kelamin <span class="text-xs font-normal text-muted">(Opsional, menentukan arah siklus 10 tahun Zi Wei)</span>
-            </label>
-            <select id="inputGender" name="gender" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
-              <option value="">Lewati</option>
-              <option value="wanita">Perempuan</option>
-              <option value="pria">Laki-laki</option>
-            </select>
-          </div>
-
-          <div>
             <label for="inputTopik" class="block text-sm font-medium text-ink mb-1.5">
-              7. Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(Opsional, tidak disimpan)</span>
+              Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(opsional, tidak disimpan)</span>
             </label>
             <select id="inputTopik" name="topik" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
               <option value="">Tidak ada yang khusus</option>
@@ -603,6 +476,43 @@
             </select>
           </div>
 
+          <details class="rounded-xl border border-gold/40 bg-ivory">
+            <summary class="px-4 py-3.5 text-sm font-semibold text-jade cursor-pointer">Tambah detail (opsional)</summary>
+            <div class="px-4 pb-5 pt-2 space-y-5">
+          <div>
+            <label for="inputHanzi" class="block text-sm font-medium text-ink mb-1.5">
+              Nama Hanzi <span class="text-xs font-normal text-muted">(untuk membuka analisis nama)</span>
+            </label>
+            <input
+              type="text"
+              id="inputHanzi"
+              name="hanzi"
+              placeholder="Contoh: 陳明華 atau 林志偉"
+              class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink font-hanzi text-lg placeholder:font-sans placeholder:text-sm placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
+            />
+          </div>
+
+          <div>
+            <label for="inputGender" class="block text-sm font-medium text-ink mb-1.5">
+              Jenis Kelamin <span class="text-xs font-normal text-muted">(untuk membaca fase 10 tahunmu)</span>
+            </label>
+            <select id="inputGender" name="gender" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
+              <option value="">Lewati</option>
+              <option value="wanita">Perempuan</option>
+              <option value="pria">Laki-laki</option>
+            </select>
+          </div>
+
+            </div>
+          </details>
+
+          <label class="flex items-start gap-3 p-4 rounded-xl bg-jade-soft border border-jade/25 cursor-pointer text-sm text-ink leading-relaxed">
+            <input type="checkbox" id="inputSetuju" class="mt-1 accent-jade" />
+            <span>
+              <strong>Boleh kami simpan ringkasanmu?</strong> (Opsional) Yang disimpan: nama, tahun lahir, kota, shio, elemen, dan lambang diri, untuk statistik pembuat AstroQi. Tanggal lengkap, jam lahir, dan perasaanmu tidak ikut. Tanpa centang pun hasilmu tetap lengkap.
+            </span>
+          </label>
+
           <button
             type="submit"
             class="w-full py-3.5 rounded-xl bg-jade text-ivory font-semibold text-sm sm:text-base hover:bg-jade/90 active:scale-[0.99] transition shadow-md flex items-center justify-center gap-2"
@@ -613,31 +523,39 @@
         </form>
 
         <p class="text-[11px] text-muted text-center mt-5 leading-relaxed">
-          Semua perhitungan berjalan 100% lokal di perangkat Anda. Tanpa jam lahir, Bazi dihitung dari tiga pilar dan bagan Zi Wei tidak ditampilkan.
+          Semua perhitungan berjalan di perangkatmu. Data hanya dikirim jika kamu mencentang persetujuan di atas. Tanpa jam lahir, Bazi dihitung dari tiga pilar dan bagan Zi Wei tidak ditampilkan.
         </p>
       </div>
 
-      <section class="mt-6 zen-card rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="font-serif text-sm font-bold text-ink">Riwayat Profil Lokal</h3>
-          <button onclick="clearProfileHistory()" class="text-[11px] px-2.5 py-1 rounded-lg border border-cinnabar/35 text-cinnabar hover:bg-cinnabar-soft transition">
-            Hapus Semua
-          </button>
-        </div>
-        <div id="historyList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+    </section>
 
-        <div id="compareSection" class="hidden pt-4 border-t border-gold/25 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-serif text-xs font-bold text-jade uppercase tracking-wide">Bandingkan 2 Profil Tersimpan</h4>
-            <span class="text-[10px] text-muted">Ringkasan Kecocokan</span>
+    <!-- KECOCOKAN -->
+    <section id="bondView" class="hidden fade-in">
+      <div class="max-w-3xl mx-auto">
+        <button type="button" onclick="showView(currentData ? 'dashboardView' : 'introView')" class="text-sm font-medium text-muted hover:text-ink transition">← Kembali</button>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-5" style="letter-spacing:-0.02em;text-wrap:balance">Kamu dan dia</h2>
+        <p class="text-base text-muted mt-3 leading-relaxed">Lihat apa yang mendekatkan kalian dan apa yang perlu dijaga. Data kalian berdua tidak dikirim ke mana pun.</p>
+        <form id="bondForm" class="zen-card rounded-3xl p-6 sm:p-8 mt-7 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <fieldset class="space-y-4">
+              <legend class="font-serif text-lg font-bold text-ink">Kamu</legend>
+              <div><label for="bNamaA" class="block text-sm font-medium text-ink mb-1.5">Nama</label><input id="bNamaA" type="text" required maxlength="60" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+              <div><label for="bTglA" class="block text-sm font-medium text-ink mb-1.5">Tanggal lahir</label><input id="bTglA" type="date" required min="1901-01-01" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+              <div><label for="bJamA" class="block text-sm font-medium text-ink mb-1.5">Jam lahir <span class="font-normal text-muted">(kalau tahu)</span></label><input id="bJamA" type="time" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+            </fieldset>
+            <fieldset class="space-y-4">
+              <legend class="font-serif text-lg font-bold text-ink">Dia</legend>
+              <div><label for="bNamaB" class="block text-sm font-medium text-ink mb-1.5">Nama</label><input id="bNamaB" type="text" required maxlength="60" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+              <div><label for="bTglB" class="block text-sm font-medium text-ink mb-1.5">Tanggal lahir</label><input id="bTglB" type="date" required min="1901-01-01" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+              <div><label for="bJamB" class="block text-sm font-medium text-ink mb-1.5">Jam lahir <span class="font-normal text-muted">(kalau tahu)</span></label><input id="bJamB" type="time" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition" /></div>
+            </fieldset>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select id="compareA" onchange="renderComparison()" class="px-3 py-2 rounded-xl bg-ivory border border-gold/40 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-jade/30"></select>
-            <select id="compareB" onchange="renderComparison()" class="px-3 py-2 rounded-xl bg-ivory border border-gold/40 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-jade/30"></select>
-          </div>
-          <div id="compareResult" class="p-3.5 rounded-xl bg-ivory border border-gold/30 text-xs leading-relaxed text-ink"></div>
-        </div>
-      </section>
+          <div><label for="bJenis" class="block text-sm font-medium text-ink mb-1.5">Hubungan kalian</label>
+            <select id="bJenis" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"><option value="pasangan">Pasangan</option><option value="teman">Teman</option><option value="keluarga">Keluarga</option><option value="rekan">Rekan kerja</option></select></div>
+          <button type="submit" class="w-full py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 transition shadow-md">Lihat kecocokan</button>
+        </form>
+      </div>
+      <div id="bondResult" class="mt-8" style="scroll-margin-top:90px"></div>
     </section>
 
     <!-- DASHBOARD VIEW -->
@@ -646,8 +564,8 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span id="bannerCityBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-jade-soft text-jade border border-jade/25 font-medium"></span>
-              <span id="bannerBoundaryBadge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">Transisi Imlek / Li Chun</span>
+              <span id="bannerCityBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium"></span>
+              <span id="bannerBoundaryBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">Transisi Imlek / Li Chun</span>
             </div>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
               <span id="bannerNama">-</span>
@@ -658,15 +576,15 @@
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
             <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-[10px] uppercase tracking-wider text-muted">Shio</div>
+              <div class="text-xs text-muted">Shio</div>
               <div id="bannerShio" class="font-serif text-sm sm:text-base font-bold text-ink mt-0.5">-</div>
             </div>
             <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-[10px] uppercase tracking-wider text-muted">Yong Shen</div>
+              <div class="text-xs text-muted">Penyeimbang</div>
               <div id="bannerYongShen" class="font-serif text-sm sm:text-base font-bold text-jade mt-0.5">-</div>
             </div>
             <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-[10px] uppercase tracking-wider text-muted">Tai Sui</div>
+              <div class="text-xs text-muted">Tahun ini</div>
               <div id="bannerTaiSui" class="font-serif text-sm sm:text-base font-bold text-cinnabar mt-0.5">-</div>
             </div>
           </div>
@@ -675,36 +593,30 @@
 
       <nav class="no-print sticky-tabs mb-4 overflow-x-auto no-scrollbar">
         <div class="inline-flex sm:flex flex-nowrap gap-2 min-w-full sm:min-w-0">
-          <button data-tab="surat" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">心</span> Surat Untukmu
+          <button data-tab="surat" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">心</span> Tentangmu
           </button>
-          <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
             Shio
           </button>
-          <button data-tab="bazi" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="bazi" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><line x1="8" y1="6.5" x2="8" y2="17.5"/><line x1="16" y1="6.5" x2="16" y2="17.5"/><circle cx="12" cy="12" r="2.5"/></svg>
             Bazi
           </button>
-          <button data-tab="ziwei" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="ziwei" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="M12 6.5l1.2 4.3 4.3 1.2-4.3 1.2-1.2 4.3-1.2-4.3-4.3-1.2 4.3-1.2z"/></svg>
             Zi Wei Dou Shu
           </button>
-          <button data-tab="wuge" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="wuge" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             Wu Ge
           </button>
-          <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
             Tai Sui
           </button>
-          <button data-tab="synthesis" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">合参</span> Sintesis
-          </button>
-          <button data-tab="yijing" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">易经</span> Harian &amp; Ze Ri
-          </button>
-          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <span class="font-hanzi">总</span> Ringkasan
           </button>
         </div>
@@ -717,16 +629,16 @@
         <div id="panel-ziwei" class="tab-panel hidden fade-in"></div>
         <div id="panel-wuge" class="tab-panel hidden fade-in"></div>
         <div id="panel-taisui" class="tab-panel hidden fade-in"></div>
-        <div id="panel-synthesis" class="tab-panel hidden fade-in"></div>
-        <div id="panel-yijing" class="tab-panel hidden fade-in"></div>
         <div id="panel-ringkasan" class="tab-panel hidden fade-in"></div>
       </div>
+
+      <p id="storageNote" class="no-print text-sm text-muted leading-relaxed mt-4"></p>
 
       <div class="no-print mt-6 flex items-center justify-between gap-3">
         <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-xs sm:text-sm font-medium text-ink hover:bg-gold-soft transition disabled:opacity-40 disabled:pointer-events-none">
           ← Sebelumnya
         </button>
-        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 9</div>
+        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 7</div>
         <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2.5 rounded-xl bg-jade text-ivory text-xs sm:text-sm font-medium hover:bg-jade/90 transition disabled:opacity-40 disabled:pointer-events-none shadow-sm">
           Berikutnya →
         </button>
@@ -737,30 +649,6 @@
   </div>
 
   <div id="astroqiToast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-ink text-ivory text-xs font-medium shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none no-print"></div>
-
-  <!-- Modal Shareable Story Card (9:16) -->
-  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="zen-card rounded-3xl p-5 max-w-sm w-full space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-serif text-base font-bold text-ink">Kartu Bagikan (9:16)</h3>
-          <p class="text-[11px] text-muted">Siap diunduh untuk Story Instagram / WhatsApp</p>
-        </div>
-        <button onclick="closeStoryCardModal()" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-ink hover:bg-cinnabar-soft transition text-sm">✕</button>
-      </div>
-      <div class="rounded-2xl overflow-hidden border border-gold/40 bg-[#141A18] mx-auto" style="max-height: 55vh; aspect-ratio: 9/16;">
-        <canvas id="storyCanvas" class="w-full h-full block"></canvas>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="downloadStoryCard()" class="flex-1 py-2.5 rounded-xl bg-jade text-ivory text-xs font-semibold hover:bg-jade/90 transition shadow-sm">
-          Unduh Gambar PNG
-        </button>
-        <button onclick="closeStoryCardModal()" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
     const LUNAR_PACK='14.0.251 u.8.4ia 1d.0.1g2 11.0.2w5 r.5.4ei 19.0.18r y.0.23f n.4.47q 16.0.12i v.0.28p l.2.4lu 13.0.1g2 s.6.5d1 1b.0.279 10.0.217 o.5.42z 17.0.j1 w.0.12j m.2.295 14.0.2p5 u.7.5ua 1d.0.2vm 12.0.2lh q.5.571 19.0.21i y.0.ja n.4.4ad 16.0.1ck v.0.2w9 l.2.61e 14.0.2vm s.6.2li 1a.0.10r z.0.21j p.5.3p2 18.0.28q x.0.1ck m.3.2x5 15.0.1ft u.7.4gj 1c.0.237 11.0.10r q.6.21n 19.0.23x y.0.12i n.4.5ed 17.0.2as w.0.289 k.2.58z 13.0.239 s.7.46l 1b.0.112 z.0.23x p.5.4a2 18.0.14i x.0.2p1 m.3.5sa 15.0.2mi u.8.239 1c.0.23b 11.0.11y q.6.245 19.0.251 z.0.1ci n.4.2w5 16.0.2w5 w.0.18q k.3.2hj 13.0.23f s.7.47u 1b.0.12i 10.0.295 q.5.4lu 18.0.28i x.0.279 m.4.4ej 15.0.217 t.8.42z 1c.0.j1 11.0.12l r.6.295 19.0.2p5 z.0.2oi o.4.5r9 17.0.2lh v.a.571 1e.0.21i 13.0.ja s.6.14l 1a.0.1cl 10.0.2w9 q.5.61e 19.0.2vm x.0.2li m.3.21i 14.0.21j u.8.446 1d.0.nu 11.0.1cl r.5.4i1 1a.0.1ft z.0.1ar n.4.46j 16.0.10r v.0.21n l.2.47u 13.0.12i s.7.5ed 1c.0.2as 11.0.289 p.5.58z 18.0.239 x.0.10t m.4.23x 14.0.245 u.9.4a2 1d.0.15e 12.0.2p1 r.6.5sa 1a.0.2mi z.0.2hh o.4.46m 16.0.11y v.0.245 l.2.4aa 14.0.1ci s.6.2w5 1b.0.1et 10.0.18r p.5.2hj 18.0.2i3 x.0.122 m.3.252 15.0.295 v.b.4lu 1d.0.28i 12.0.279 r.6.56z 1a.0.217 y.0.x7 n.5.123 16.0.14d w.0.296 l.2.5ea 14.0.2oi t.7.5r9 1c.0.2lh 10.0.21h p.5.431 18.0.xi x.0.14l m.3.2p6';
@@ -990,78 +878,7 @@
       Babi: { archetype: 'Pemberi yang Hangat & Murah Hati', coreNeed: 'Keharmonisan, kenyamanan fisik-batin, dan penerimaan tanpa syarat.', shadow: 'Sulit berkata tidak atau mencari pelarian kenyamanan saat kewalahan.', reparenting: 'Berkata tidak dengan lembut adalah bentuk rasa hormat pada diriku.' }
     };
 
-    const ELEMENT_META = {
-      Kayu: {
-        color: 'bg-jade', soft: 'bg-jade-soft text-jade', wuzhi: 'Kemarahan / Frustrasi (怒)', organ: 'Hati (肝)',
-        tips: 'Berjalan di alam terbuka, menulis jurnal, peregangan bahu, dan menyalurkan visi menjadi langkah kecil.',
-        doList: [
-          'Susun target bertumbuh jangka menengah (3–6 bulan) dan pecah menjadi langkah mingguan.',
-          'Luangkan waktu 15 menit setiap pagi di ruang terbuka atau dekat tanaman hijau untuk memulihkan aliran Qi Hati.',
-          'Salurkan energi kreatif melalui proyek baru, tulisan, atau diskusi kolaboratif yang konstruktif.'
-        ],
-        avoidList: [
-          'Memendam rasa frustrasi terlalu lama tanpa komunikasi yang jernih — memicu ketegangan batin.',
-          'Mengambil keputusan saat emosi sedang memuncak; beri jeda minimal 24 jam sebelum merespons.',
-          'Menjadwalkan terlalu banyak proyek paralel hingga energi pertumbuhan tersebar tipis.'
-        ]
-      },
-      Api: {
-        color: 'bg-cinnabar', soft: 'bg-cinnabar-soft text-cinnabar', wuzhi: 'Kegembiraan Berlebih / Gelisah (喜)', organ: 'Jantung (心)',
-        tips: 'Kurangi stimulasi layar sebelum tidur, latihan napas 4-7-8, dan jaga ritme kerja yang tenang.',
-        doList: [
-          'Manfaatkan momentum kehangatan sosial untuk presentasi, membangun jaringan, dan memimpin inisiatif.',
-          'Terapkan teknik pernapasan 4-7-8 sebelum tidur agar ritme Jantung dan pikiran kembali tenang.',
-          'Jaga hidrasi cukup dan imbangi aktivitas padat dengan jeda hening di siang hari.'
-        ],
-        avoidList: [
-          'Terbawa euforia atau janji berlebihan saat antusiasme sedang memuncak (risiko kelelahan mendadak).',
-          'Paparan layar berlebih menjelang tidur yang mempercepat kegelisahan dan menurunkan kualitas pulih.',
-          'Berdebat reaktif pada hal-hal kecil yang tidak berdampak pada tujuan jangka panjang.'
-        ]
-      },
-      Tanah: {
-        color: 'bg-gold', soft: 'bg-gold-soft text-ink', wuzhi: 'Cemas / Terlalu Banyak Berpikir (思)', organ: 'Limpa (脾)',
-        tips: 'Makan teratur dengan makanan hangat, merapikan meja kerja, dan membatasi overthinking.',
-        doList: [
-          'Bangun rutinitas makan hangat dan jam tidur teratur untuk menguatkan fondasi Limpa dan stabilitas batin.',
-          'Fokus pada perapihan sistem kerja, pengarsipan dokumen, dan penyelesaian komitmen yang sudah ada.',
-          'Ubah kekhawatiran menjadi daftar langkah nyata; kerjakan satu prioritas utama hingga tuntas.'
-        ],
-        avoidList: [
-          'Overthinking berulang terhadap skenario terburuk yang belum tentu terjadi.',
-          'Memikul beban emosional atau tanggung jawab orang lain melebihi kapasitas pribadi.',
-          'Menunda keputusan penting terlalu lama hanya demi menunggu kepastian mutlak.'
-        ]
-      },
-      Logam: {
-        color: 'bg-ink/70', soft: 'bg-parchment text-ink', wuzhi: 'Duka / Keterikatan (悲)', organ: 'Paru-paru (肺)',
-        tips: 'Latihan pernapasan dalam, melepaskan barang/ekspektasi lama, dan memberi batas waktu tegas.',
-        doList: [
-          'Terapkan batas waktu (*time-blocking*) dan standar kualitas yang jelas agar produktivitas tetap tajam.',
-          'Lakukan *decluttering* ruang kerja dan evaluasi ulang komitmen lama yang tidak lagi relevan.',
-          'Latih pernapasan diafragma dalam setiap sore untuk melepaskan beban pikiran (Qi Paru-paru).'
-        ],
-        avoidList: [
-          'Bersikap terlalu kaku atau perfeksionis terhadap diri sendiri maupun orang terdekat.',
-          'Terjebak nostalgia atau penyesalan masa lalu yang menghambat ruang gerak baru.',
-          'Menyampaikan kritik tajam tanpa menyeimbangkannya dengan empati dan konteks.'
-        ]
-      },
-      Air: {
-        color: 'bg-ink', soft: 'bg-parchment text-ink', wuzhi: 'Takut / Kewalahan (恐)', organ: 'Ginjal (肾)',
-        tips: 'Perbanyak minum air hangat, tidur cukup, dan fokus pada satu prioritas terdekat hari ini.',
-        doList: [
-          'Prioritaskan tidur berkualitas dan asupan cairan hangat untuk mengisi ulang cadangan energi Ginjal.',
-          'Gunakan intuisi dan analisis mendalam untuk meriset sebelum mengambil langkah strategis.',
-          'Pecah pekerjaan besar menjadi blok-blok kecil agar pikiran tidak merasa kewalahan.'
-        ],
-        avoidList: [
-          'Membuat keputusan finansial atau karier saat sedang diliputi rasa cemas dan kelelahan.',
-          'Menarik diri terlalu lama dari orang yang terpercaya ketika membutuhkan sudut pandang baru.',
-          'Memaksakan kecepatan kerja tinggi saat tubuh memberi sinyal jelas untuk memulihkan diri.'
-        ]
-      }
-    };
+    const ELEMENT_META = { Kayu: { color: 'bg-jade' }, Api: { color: 'bg-cinnabar' }, Tanah: { color: 'bg-gold' }, Logam: { color: 'bg-ink/70' }, Air: { color: 'bg-ink' } };
 
     const TWELVE_PALACES = [
       { hanzi: '命宫', name: 'Ming Gong', theme: 'Diri & Karakter Inti' },
@@ -1113,8 +930,6 @@
       'hong kong': { label: 'Hong Kong', tz: 'HKT (UTC+8)', lon: 114.17, region: 'Asia Timur', confidence: 'Terverifikasi Kota/Kabupaten' },
       'tokyo': { label: 'Tokyo', tz: 'JST (UTC+9)', lon: 139.69, region: 'Asia Timur', confidence: 'Terverifikasi Kota/Kabupaten' }
     };
-
-
 
     const SHULI_TABLE = {
       1: ['Sangat Baik', 'Awal baru, kemandirian, dan daya pelopor yang kuat.'],
@@ -1213,7 +1028,6 @@
       9: { lu: 'Po Jun (破军)', quan: 'Ju Men (巨门)', ke: 'Tai Yin (太阴)', ji: 'Tan Lang (贪狼)' }
     };
 
-
     const MORE_CITIES = 'palangkaraya|Palangka Raya|WIB|113.92;samarinda|Samarinda|WITA|117.15;mataram|Mataram|WITA|116.12;kupang|Kupang|WITA|123.58;ambon|Ambon|WIT|128.18;jayapura|Jayapura|WIT|140.72;sorong|Sorong|WIT|131.25;manokwari|Manokwari|WIT|134.06;ternate|Ternate|WIT|127.38;banda aceh|Banda Aceh|WIB|95.32;jambi|Jambi|WIB|103.61;bengkulu|Bengkulu|WIB|102.27;bandar lampung|Bandar Lampung|WIB|105.27;pangkal pinang|Pangkal Pinang|WIB|106.11;tanjung pinang|Tanjung Pinang|WIB|104.45;serang|Serang|WIB|106.15;cilegon|Cilegon|WIB|106.05;cirebon|Cirebon|WIB|108.55;tasikmalaya|Tasikmalaya|WIB|108.22;sukabumi|Sukabumi|WIB|106.93;karawang|Karawang|WIB|107.30;tegal|Tegal|WIB|109.13;pekalongan|Pekalongan|WIB|109.68;purwokerto|Purwokerto|WIB|109.24;magelang|Magelang|WIB|110.22;kediri|Kediri|WIB|112.02;madiun|Madiun|WIB|111.52;jember|Jember|WIB|113.70;banyuwangi|Banyuwangi|WIB|114.37;sidoarjo|Sidoarjo|WIB|112.72;gresik|Gresik|WIB|112.65;singkawang|Singkawang|WIB|108.98;pematangsiantar|Pematangsiantar|WIB|99.07;binjai|Binjai|WIB|98.49;kendari|Kendari|WITA|122.51;palu|Palu|WITA|119.87;gorontalo|Gorontalo|WITA|123.06;tarakan|Tarakan|WITA|117.63';
     const TZ_OF = { WIB: 'WIB (UTC+7)', WITA: 'WITA (UTC+8)', WIT: 'WIT (UTC+9)' };
     const REGION_OF = { WIB: 'Indonesia Barat', WITA: 'Indonesia Tengah', WIT: 'Indonesia Timur' };
@@ -1288,7 +1102,7 @@
       kerja: { label: 'Pekerjaan / karya', istana: 8, buka: 'Kamu bilang pikiranmu sedang di pekerjaan. Semoga ada yang sudah mengatakannya: usahamu tetap berarti, juga ketika hasilnya belum terlihat.' },
       uang: { label: 'Keuangan / rasa aman', istana: 4, buka: 'Kamu bilang yang sedang mengganjal adalah keuangan. Cemas soal itu bukan tanda kamu gagal. Itu tanda kamu sedang menjaga sesuatu yang penting.' },
       keluarga: { label: 'Keluarga / rumah', istana: 9, buka: 'Kamu bilang yang sedang kamu bawa adalah soal keluarga. Kita bisa menyayangi mereka dan tetap merasa lelah. Keduanya boleh benar bersamaan.' },
-      lelah: { label: 'Lelah / butuh jeda', istana: 10, buka: 'Kamu bilang kamu sedang lelah. Terima kasih sudah jujur. Surat ini tidak akan menyuruhmu lebih kuat.' }
+      lelah: { label: 'Lelah / butuh jeda', istana: 10, buka: 'Kamu bilang kamu sedang lelah. Terima kasih sudah jujur. Di sini tidak ada yang menyuruhmu lebih kuat.' }
     };
 
     const RENGE_TEXT = {
@@ -1417,7 +1231,7 @@
       const p1 = checkPair(tian, ren);
       const p2 = checkPair(ren, di);
       if (p1 === 'ke' || p2 === 'ke') {
-        return { label: 'Perlu Penyeimbang (Ke / 相克)', cls: 'bg-cinnabar-soft text-cinnabar border-cinnabar/25', note: 'Terdapat dinamika saling menekan di antara elemen nama; selaraskan dengan ritme tenang dan dukungan Yong Shen.' };
+        return { label: 'Perlu Penyeimbang (Ke / 相克)', cls: 'bg-cinnabar-soft text-cinnabar border-cinnabar/25', note: 'Terdapat dinamika saling menekan di antara elemen nama; anggap sebagai pengingat untuk memberi dirimu jeda.' };
       }
       if (p1 === 'sheng' && p2 === 'sheng') {
         return { label: 'Saling Menghidupi (Sheng / 相生)', cls: 'bg-jade-soft text-jade border-jade/25', note: 'Aliran energi Langit, Manusia, dan Bumi saling mendukung dengan harmonis.' };
@@ -1436,13 +1250,9 @@
       return { raw: rawPlace, ...c, isFallback, zone: zoneOf(c.tz, c.label, year) };
     }
 
-
-
-
     function getSeasonName(branchId) {
       return ['musim dingin', 'akhir musim dingin', 'awal musim semi', 'musim semi', 'akhir musim semi', 'awal musim panas', 'musim panas', 'akhir musim panas', 'awal musim gugur', 'musim gugur', 'akhir musim gugur', 'awal musim dingin'][branchId];
     }
-
 
     function numToElement(n) {
       const d = Math.abs(n) % 10;
@@ -1525,18 +1335,6 @@
       taisuiByYear[NEXT_YEAR] = getTaiSuiForYear(shioPillar.branch.id, NEXT_YEAR);
 
       const today = new Date();
-      const seedStr = `${nama}-${dateStr}-${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-      let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) % 997;
-      const hexagrams = [
-        { name: 'Qian (乾 — Kreativitas)', action: 'Mulai satu langkah konkret pada proyek yang tertunda.', caution: 'Hindari tergesa-gesa tanpa mengecek detail.' },
-        { name: 'Kun (坤 — Penerimaan)', action: 'Dengarkan masukan dan rapikan fondasi sebelum berekspansi.', caution: 'Jangan memaksakan hasil di luar kendali.' },
-        { name: 'Tai (泰 — Harmoni)', action: 'Sangat baik untuk diskusi tim, kolaborasi, dan merapikan relasi.', caution: 'Tetap jaga disiplin jadwal agar energi tidak tersebar.' },
-        { name: 'Jian (渐 — Bertahap)', action: 'Fokus pada kemajuan kecil yang konsisten hari ini.', caution: 'Hindari mengambil jalan pintas yang berisiko.' },
-        { name: 'Heng (恒 — Keteguhan)', action: 'Lanjutkan kebiasaan baik yang sudah terbukti memberi ketenangan.', caution: 'Waspadai sikap kaku saat perlu penyesuaian kecil.' },
-        { name: 'Fu (复 — Pemulihan)', action: 'Beri ruang istirahat, rapikan meja kerja, dan reset prioritas.', caution: 'Jangan menambah komitmen baru bila energi sedang menipis.' }
-      ];
-      const daily = hexagrams[seed % hexagrams.length];
 
       const chart = bm.hasHour ? computeZiWei(lunar, bm.hourIdx) : null;
       return {
@@ -1546,34 +1344,35 @@
         bazi: { yearPillar, monthPillar, dayPillar, hourPillar, weightedElems: an.weights, pct: an.pct, support: an.support, strength: an.strength, yongReason: an.reason, yongStem: an.yongStem, tenGods, seasonName: getSeasonName(monthPillar.branch.id), dominantElem: an.dominant, yongShen: an.yong, dayMaster: DAY_MASTER[dayPillar.stem.char] },
         ziwei: { siHua: SI_HUA_YEAR[shioPillar.stem.id], chart, decade: chart ? currentDecade(chart, lunar.year, gender) : null },
         wuGe, taisuiByYear,
-        daily: { ...daily, dateLabel: today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }
+        daily: { dateLabel: today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }
       };
     }
 
     let currentData = null;
     let activeTaiSuiYear = BASE_YEAR;
-    const HISTORY_KEY = 'astroqi_profiles_v2';
+    // Riwayat profil sudah ditiadakan; bersihkan sisa dari versi lama
+    try { localStorage.removeItem('astroqi_profiles_v2'); } catch (_) {}
 
     function renderDashboard(data) {
+      document.getElementById('storageNote').textContent = '';
       currentData = data;
       activeTaiSuiYear = BASE_YEAR;
-      document.getElementById('introView').classList.add('hidden');
-      document.getElementById('formView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.remove('hidden');
-      document.getElementById('headerActions').classList.remove('hidden');
+      showView('dashboardView');
 
       const city = data.meta.resolved_city;
       document.getElementById('bannerNama').textContent = data.input.nama;
       document.getElementById('bannerHanzi').textContent = data.input.hanzi || '';
       document.getElementById('bannerSub').textContent = `Lahir ${data.input.dateStr}${data.input.jam ? ' pukul ' + data.input.jam.replace(':', '.') : ''} • ${city.label} (${city.tz})`;
-      document.getElementById('bannerCityBadge').textContent = city.confidence;
+      const cBadge = document.getElementById('bannerCityBadge');
+      cBadge.textContent = 'Kota belum dikenal, zona waktu diperkirakan';
+      cBadge.classList.toggle('hidden', !city.isFallback);
       const bBadge = document.getElementById('bannerBoundaryBadge');
       bBadge.textContent = data.meta.boundaryLabel;
       bBadge.classList.toggle('hidden', !data.meta.transboundary_notice);
 
       document.getElementById('bannerShio').textContent = `${data.shio.yearPillar.branch.animal} ${data.shio.yearPillar.stem.element}`;
       document.getElementById('bannerYongShen').textContent = data.bazi.yongShen;
-      document.getElementById('bannerTaiSui').textContent = data.taisuiByYear[activeTaiSuiYear].relation.type.split(' (')[0];
+      paintTaiSui(data.taisuiByYear[activeTaiSuiYear]);
 
       renderLetterPanel(data);
       renderShioPanel(data);
@@ -1581,10 +1380,7 @@
       renderZiWeiPanel(data);
       renderWuGePanel(data);
       renderTaiSuiPanel(data);
-      renderSynthesisPanel(data);
-      renderYijingPanel(data);
       renderSheetPanel(data);
-      saveProfileHistory(data);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1598,17 +1394,291 @@
       document.getElementById('inputTempat').value = sample.tempat;
       renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender));
       activateTab('surat');
-      showToast('Menampilkan contoh hasil user: Budi Santoso (陳明華).');
+      showToast('Ini contoh hasil untuk Budi Santoso.');
     }
 
     const starLabel = s => `${STAR_TEXT[s].id} (${s})`;
     const starNames = arr => arr.map(starLabel).join(' & ');
 
+    // ===== Pesan harian: 64 heksagram Yijing =====
+    // Urutan trigram 1–8 (先天数): 乾 兑 离 震 巽 坎 艮 坤; garis dibaca dari bawah ke atas
+    const TRIGRAM = ['111', '110', '101', '100', '011', '010', '001', '000'];
+    const KING_WEN = [[1, 43, 14, 34, 9, 5, 26, 11], [10, 58, 38, 54, 61, 60, 41, 19], [13, 49, 30, 55, 37, 63, 22, 36], [25, 17, 21, 51, 42, 3, 27, 24], [44, 28, 50, 32, 57, 48, 18, 46], [6, 47, 64, 40, 59, 29, 4, 7], [33, 31, 56, 62, 53, 39, 52, 15], [12, 45, 35, 16, 20, 8, 23, 2]];
+    const HEXAGRAMS = `乾|Daya Cipta|Tenagamu sedang penuh. Arahkan ke satu hal saja.|Mulai pekerjaan yang paling penting lebih dulu.
+坤|Penerimaan|Tidak semua hal perlu didorong. Sebagian cukup disambut.|Dengarkan seseorang sampai selesai tanpa menyela.
+屯|Awal yang Sulit|Permulaan memang berantakan. Itu bukan tanda kamu salah jalan.|Pecah satu hal besar menjadi langkah pertama saja.
+蒙|Belajar Lagi|Tidak tahu itu bukan aib. Bertanya adalah keberanian.|Tanyakan satu hal yang selama ini kamu pura-pura paham.
+需|Menunggu|Yang kamu tunggu sedang disiapkan. Jagalah tenagamu.|Makan dengan tenang dan jangan mengecek kabar terus-menerus.
+讼|Perselisihan|Menang berdebat belum tentu membuatmu tenang.|Tunda balasan yang ditulis saat kesal.
+师|Memimpin Diri|Kamu lebih kuat saat ada aturan yang kamu hormati sendiri.|Tetapkan satu batas waktu dan patuhi.
+比|Kebersamaan|Ada orang yang ingin dekat, hanya menunggu diajak.|Kirim pesan kepada teman yang lama tidak kamu sapa.
+小畜|Menabung Sedikit|Hasilnya belum besar, tetapi arahnya benar.|Sisihkan sedikit, entah uang atau waktu, untuk nanti.
+履|Melangkah Hati-hati|Kamu bisa jujur tanpa melukai.|Pikirkan nada bicaramu sebelum isi bicaramu.
+泰|Kelapangan|Hari yang ringan juga layak dirayakan.|Ucapkan terima kasih kepada satu orang.
+否|Kebuntuan|Pintu yang tertutup tidak selalu tentang dirimu.|Berhenti mendorong, lalu kerjakan hal lain dulu.
+同人|Sehati|Kamu tidak harus sepakat untuk bisa berjalan bersama.|Cari satu kesamaan dengan orang yang sulit bagimu.
+大有|Kelimpahan|Kamu sudah punya lebih banyak daripada yang kamu ingat.|Tulis tiga hal yang kamu miliki hari ini.
+谦|Rendah Hati|Yang tenang sering paling didengar.|Beri ruang bagi orang lain untuk bersinar.
+豫|Semangat|Kegembiraan kecil bisa menarik banyak hal baik.|Putar lagu yang membuatmu ingin bergerak.
+随|Mengikuti Arus|Mengalah pada waktu bukan berarti kalah.|Ubah satu rencana tanpa merasa bersalah.
+蛊|Memperbaiki|Yang lama terbengkalai masih bisa dibenahi.|Bereskan satu hal yang sudah lama kamu hindari.
+临|Mendekat|Kehadiranmu lebih berarti daripada nasihatmu.|Temani seseorang tanpa memperbaiki apa pun.
+观|Mengamati|Mundur selangkah membuat semuanya lebih jelas.|Amati dulu, baru putuskan besok.
+噬嗑|Menuntaskan|Ada yang mengganjal dan perlu diselesaikan.|Bicarakan satu hal yang selama ini ditelan.
+贲|Keindahan|Hal yang indah juga menyembuhkan.|Percantik satu sudut di dekatmu.
+剥|Meluruhkan|Yang runtuh memberi tempat bagi yang baru.|Lepaskan satu barang atau kebiasaan yang sudah selesai.
+复|Kembali|Kamu boleh memulai lagi, sesering yang kamu perlu.|Ulangi satu kebiasaan baik yang sempat berhenti.
+无妄|Apa Adanya|Hari ini cukup jujur, tanpa siasat.|Jawab "belum tahu" kalau memang belum tahu.
+大畜|Menyimpan Daya|Kekuatanmu sedang dikumpulkan, bukan hilang.|Pelajari sesuatu tanpa harus langsung memakainya.
+颐|Merawat|Perhatikan apa yang masuk ke tubuh dan pikiranmu.|Pilih bacaan dan makanan yang membuatmu tenang.
+大过|Beban Berlebih|Kalau terasa berat, mungkin memang terlalu berat.|Titipkan satu tugas kepada orang lain.
+坎|Melewati Air Dalam|Ketakutanmu wajar. Kamu pernah melewati yang lebih sulit.|Fokus pada satu langkah berikutnya saja.
+离|Terang|Kejelasan datang saat kamu berhenti berpura-pura.|Katakan apa yang sebenarnya kamu lihat.
+咸|Tersentuh|Hatimu sedang peka. Itu bukan kelemahan.|Sampaikan rasa sayang tanpa menunggu momen.
+恒|Bertahan|Yang pelan dan rutin akan mengalahkan yang cepat.|Lakukan hal kecil yang sama seperti kemarin.
+遁|Mundur Sejenak|Pergi sebentar juga cara menjaga diri.|Tinggalkan percakapan yang menguras tenagamu.
+大壮|Kekuatan Besar|Kuat itu juga tahu kapan menahan diri.|Turunkan suara saat kamu merasa paling benar.
+晋|Kemajuan|Kamu sudah bergerak lebih jauh daripada yang kamu kira.|Lihat lagi posisimu setahun yang lalu.
+明夷|Cahaya Tersembunyi|Tidak semua orang perlu tahu rencanamu.|Simpan idemu sampai waktunya tepat.
+家人|Rumah|Hal besar sering dimulai dari meja makan.|Tanyakan kabar orang rumah, lalu dengarkan.
+睽|Berbeda Arah|Berbeda bukan berarti bermusuhan.|Hargai satu pendapat yang tidak kamu setujui.
+蹇|Jalan Terjal|Memutar juga sampai.|Minta petunjuk kepada yang pernah melewatinya.
+解|Kelegaan|Ada yang bisa kamu lepaskan hari ini.|Maafkan satu hal kecil, termasuk pada dirimu.
+损|Mengurangi|Lebih sedikit bisa terasa lebih utuh.|Batalkan satu hal yang tidak perlu.
+益|Bertambah|Kebaikan yang kamu beri sedang berputar kembali.|Bantu seseorang tanpa memberitahu siapa pun.
+夬|Keputusan|Menunda juga sebuah keputusan.|Pilih, lalu berhenti membandingkan.
+姤|Pertemuan|Yang datang tiba-tiba tidak harus langsung diterima.|Beri waktu sehari sebelum berkata ya.
+萃|Berkumpul|Kamu lebih ringan ketika tidak sendirian.|Ajak dua orang bertemu, meski sebentar.
+升|Bertumbuh Naik|Akar dulu, baru tinggi.|Rapikan dasarnya sebelum menambah yang baru.
+困|Terhimpit|Lelahmu nyata. Kamu tidak sedang mengada-ada.|Kurangi satu tuntutan kepada dirimu hari ini.
+井|Sumur|Sumbermu tidak kering, hanya jarang ditimba.|Lakukan lagi hal yang dulu membuatmu hidup.
+革|Pembaruan|Kamu sudah berubah. Cara lamamu boleh ikut berubah.|Ganti satu kebiasaan yang tidak lagi cocok.
+鼎|Mengolah|Pengalaman pahit pun bisa menjadi bekal.|Ceritakan satu pelajaran kepada orang yang butuh.
+震|Kejutan|Kaget itu wajar. Napasmu akan kembali.|Tarik napas pelan sebelum bereaksi.
+艮|Diam|Tidak melakukan apa-apa juga sebuah pilihan.|Duduk sepuluh menit tanpa layar.
+渐|Bertahap|Tidak terlambat. Kamu hanya sedang di tengah jalan.|Kerjakan bagian kecil berikutnya.
+归妹|Menyesuaikan|Jangan masuk ke tempat yang membuatmu mengecil.|Periksa lagi apa yang sebenarnya kamu setujui.
+丰|Puncak|Nikmati saat ini tanpa takut kehilangannya.|Abadikan satu momen baik hari ini.
+旅|Pengembara|Merasa asing kadang bagian dari bertumbuh.|Bersikap ramah kepada dirimu di tempat baru.
+巽|Angin Lembut|Pengaruhmu bekerja pelan, tetapi masuk.|Ulangi pesan baikmu dengan sabar.
+兑|Kegembiraan|Tawa juga bentuk istirahat.|Habiskan waktu dengan orang yang membuatmu tertawa.
+涣|Mencairkan|Yang membeku di dalam mulai mencair.|Menulislah tanpa menyunting selama lima menit.
+节|Batas|Batas bukan tembok, melainkan pagar.|Selesaikan hari pada jam yang kamu tentukan.
+中孚|Ketulusan|Orang merasakan niatmu sebelum kata-katamu.|Tepati satu janji kecil.
+小过|Hal Kecil|Hari ini bukan untuk langkah besar.|Rapikan detail yang sempat terlewat.
+既济|Selesai|Sesuatu telah rampung. Akuilah dulu.|Rayakan sebelum mencari pekerjaan berikutnya.
+未济|Belum Selesai|Belum selesai bukan berarti gagal.|Tinggalkan catatan kecil untuk dirimu besok.`.split('\n').map(l => l.split('|'));
+
+    function dailyHexagram(dayPillar) {
+      const t = new Date(), l = solarToLunar(t.getFullYear(), t.getMonth() + 1, t.getDate());
+      let cyc = 0;
+      while (cyc % 10 !== dayPillar.stem.id || cyc % 12 !== dayPillar.branch.id) cyc++;
+      // Mei Hua Yi Shu: cabang tahun + bulan + hari lunar; trigram bawah ditambah urutan hari lahir
+      const base = mod(l.year - 4, 12) + 1 + l.month + l.day;
+      const up = mod(base - 1, 8), low = mod(base + cyc, 8);
+      const no = KING_WEN[low][up], [hanzi, nama, pesan, langkah] = HEXAGRAMS[no - 1];
+      return { no, hanzi, nama, pesan, langkah, garis: TRIGRAM[low] + TRIGRAM[up] };
+    }
+
+    function dailyCard(data) {
+      const h = dailyHexagram(data.bazi.dayPillar);
+      const lines = [...h.garis].reverse().map(b => b === '1' ? '<div style="height:5px;background:currentColor;border-radius:1px"></div>' : '<div style="height:5px;display:flex;gap:10px"><i style="flex:1;background:currentColor;border-radius:1px"></i><i style="flex:1;background:currentColor;border-radius:1px"></i></div>').join('');
+      return `<div class="zen-card rounded-3xl p-6 sm:p-9 mt-6"><div class="max-w-2xl mx-auto flex gap-5 sm:gap-8 items-start">
+        <div class="shrink-0 text-jade" style="width:56px;display:grid;gap:6px;padding-top:6px" role="img" aria-label="Heksagram ${h.no}">${lines}</div>
+        <div><h3 class="font-serif text-xl font-bold text-ink">Pesan hari ini: ${h.nama}</h3>
+        <p class="text-sm text-muted mt-1">${data.daily.dateLabel} • Yijing ke-${h.no} <span class="font-hanzi">${h.hanzi}</span></p>
+        <p class="font-serif text-lg text-ink mt-3" style="line-height:1.6">${h.pesan}</p>
+        <p class="text-sm text-ink mt-2 leading-relaxed"><strong class="text-jade">Coba hari ini:</strong> ${h.langkah}</p>
+        <p class="text-xs text-muted mt-3">Pesannya berganti setiap hari. Kembalilah besok.</p></div></div></div>`;
+    }
+
+    // ===== Bacaan tahun =====
+    const YEAR_THEME = [
+      ['Tahun kawan seperjalanan', 'Tahun ini banyak mempertemukanmu dengan orang yang setara: rekan, sahabat, juga pesaing. Kamu akan belajar siapa yang berjalan bersamamu, dan siapa yang hanya kebetulan searah.', 'Bagi tugas dan biaya dengan jelas sejak awal.'],
+      ['Tahun mengungkapkan diri', 'Ada yang ingin keluar darimu: ide, karya, atau kejujuran yang lama ditahan. Tahun ini kamu lebih mudah didengar, selama kamu tidak menunggu semuanya sempurna.', 'Terbitkan, kirim, atau ucapkan satu hal yang selama ini hanya tersimpan.'],
+      ['Tahun mengelola yang berharga', 'Perhatianmu akan sering tertuju pada uang, tanggung jawab, dan hal yang ingin kamu jaga. Hasilnya datang dari pengelolaan, bukan dari keberuntungan sesaat.', 'Catat pengeluaran dan tentukan satu tujuan yang benar-benar kamu mau.'],
+      ['Tahun tanggung jawab', 'Tuntutan terasa lebih nyata tahun ini. Ada yang menaruh harapan kepadamu. Kamu bisa tumbuh karenanya, asal tidak memikul semuanya sendirian.', 'Pilih tanggung jawab yang memang milikmu, lalu tolak sisanya dengan sopan.'],
+      ['Tahun mengisi diri', 'Tahun ini memberi ruang untuk belajar, dirawat, dan memulihkan tenaga. Mungkin terasa lebih lambat, tetapi akarmu sedang menguat.', 'Pelajari satu hal baru dan terima bantuan tanpa buru-buru membalas.']
+    ];
+    const OPEN_AREA = ['Kamu lebih mudah diterima saat tampil apa adanya.', 'Saudara dan rekan dekat bisa menjadi jalan rezeki.', 'Hubungan dekat lebih mudah menghangat.', 'Anak, murid, atau karyamu membawa kabar gembira.', 'Pintu penghasilan lebih mudah terbuka.', 'Tubuhmu merespons baik kebiasaan sehat yang baru.', 'Tempat dan orang baru membawa peluang.', 'Teman lama atau baru datang membawa bantuan.', 'Pekerjaanmu lebih mudah terlihat dan dihargai.', 'Urusan rumah lebih lancar dan menenangkan.', 'Batinmu lebih mudah merasa cukup.', 'Orang tua, guru, atau atasan lebih mendukung.'];
+    const SLOW_AREA = ['Kamu cenderung terlalu keras menilai dirimu.', 'Salah paham dengan saudara atau rekan perlu diluruskan lebih awal.', 'Hubungan dekat butuh lebih banyak penjelasan, bukan tebakan.', 'Kekhawatiran soal anak atau karya bisa membesar di kepala.', 'Periksa dua kali sebelum mengeluarkan uang.', 'Jangan menunda istirahat dan pemeriksaan rutin.', 'Perjalanan dan urusan di luar perlu waktu cadangan.', 'Pilih teman bercerita dengan lebih hati-hati.', 'Pekerjaan bisa menyita lebih banyak daripada yang kamu janjikan.', 'Urusan rumah perlu kesabaran dan catatan yang rapi.', 'Pikiran mudah berputar. Beri jeda sebelum tidur.', 'Harapan orang tua atau atasan bisa terasa menekan.'];
+
+    function yearReading(data, year) {
+      const p = getYearPillar(year), dm = data.bazi.dayPillar.stem, chart = data.ziwei.chart;
+      const g = tenGod(dm, p.stem);
+      const [judul, teks, langkah] = YEAR_THEME[[['比肩', '劫财'], ['食神', '伤官'], ['偏财', '正财'], ['七杀', '正官'], ['偏印', '正印']].findIndex(x => x.includes(g))];
+      const r = { judul, teks, langkah, sorot: null, buka: null, pelan: null, baik: [], jaga: [] };
+      if (chart) {
+        const at = s => { const h = s.match(/\((.+)\)/)[1]; return chart.palaces.find(q => q.stars.includes(h) || q.minor.includes(h)); };
+        r.sorot = chart.palaces.find(q => q.branch.id === p.branch.id);
+        r.buka = at(SI_HUA_YEAR[p.stem.id].lu); r.pelan = at(SI_HUA_YEAR[p.stem.id].ji);
+      }
+      const fmt = ms => new Date(ms).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'Asia/Jakarta' });
+      for (let k = 1; k <= 12; k++) {
+        const y = k === 12 ? year + 1 : year, j = k % 12, ny = k >= 11 ? year + 1 : year, nj = (k + 1) % 12;
+        const rel = taiSuiRelations(data.shio.yearPillar.branch.id, (j + 1) % 12);
+        const label = `${fmt(jieUtc(y, j))} – ${fmt(jieUtc(ny, nj) - 86400000)}`;
+        if (rel.includes('chong')) r.jaga.push(label);
+        else if (rel.includes('liuhe') || rel.includes('sanhe')) r.baik.push(label);
+      }
+      return r;
+    }
+
+    function yearCard(data, year) {
+      const r = yearReading(data, year);
+      const box = (cls, t, area, isi) => `<div class="p-5 rounded-2xl border ${cls}"><div class="text-sm font-semibold text-ink">${t}</div><div class="font-serif text-base font-bold text-ink mt-1">${area}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">${isi}</p></div>`;
+      return `<div class="zen-card rounded-3xl p-6 sm:p-7 mt-6 space-y-5">
+        <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">${year} untukmu: ${r.judul.charAt(0).toLowerCase()}${r.judul.slice(1)}</h3>
+        <p class="text-sm sm:text-base text-ink mt-3 leading-relaxed">${r.teks}</p><p class="text-sm sm:text-base text-ink mt-2 leading-relaxed"><strong class="text-jade">Langkahmu:</strong> ${r.langkah}</p></div>
+        ${r.sorot ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${box('bg-gold-soft border-gold/40', 'Sorotan tahun ini', r.sorot.theme, 'Wilayah ini akan paling sering meminta perhatianmu.')}${r.buka ? box('bg-jade-soft border-jade/30', 'Lebih terbuka', r.buka.theme, OPEN_AREA[r.buka.idx]) : ''}${r.pelan ? box('bg-cinnabar-soft border-cinnabar/30', 'Perlu lebih sabar', r.pelan.theme, SLOW_AREA[r.pelan.idx]) : ''}</div>` : `<p class="text-sm text-muted leading-relaxed">Isi jam lahir untuk melihat bidang hidup yang paling disorot di tahun ${year}.</p>`}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm leading-relaxed">
+          <div><div class="font-semibold text-jade">Bulan yang mendukung</div><p class="text-ink mt-1">${r.baik.join('<br>')}</p></div>
+          <div><div class="font-semibold text-cinnabar">Bulan untuk lebih pelan</div><p class="text-ink mt-1">${r.jaga.join('<br>')}</p></div>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">Bulan dihitung dari kalender musim Tionghoa dan dibandingkan dengan shiomu.</p>
+      </div>`;
+    }
+
+    // ===== Kecocokan dua orang =====
+    const BOND = [
+      b => `${b} terasa setara. Kalian bisa saling mengerti tanpa banyak penjelasan, tetapi juga bisa sama-sama keras kepala.`,
+      b => `${b} membuatmu lebih berani bercerita dan berekspresi. Kamu sering ingin memberi lebih untuknya.`,
+      b => `${b} adalah seseorang yang ingin kamu jaga. Rasa sayangmu muncul sebagai perhatian, kadang sebagai keinginan mengatur.`,
+      b => `${b} membuatmu lebih tertata dan tertantang. Ada kalanya kamu merasa dinilai, meski ia tidak bermaksud begitu.`,
+      b => `${b} terasa seperti tempat pulang. Kamu lebih tenang di dekatnya, dan mungkin lebih sering bersandar daripada yang kamu sadari.`
+    ];
+    const GOD_GROUP = g => [['比肩', '劫财'], ['食神', '伤官'], ['偏财', '正财'], ['七杀', '正官'], ['偏印', '正印']].findIndex(x => x.includes(g));
+    const JENIS = {
+      pasangan: ['Pasangan', 'Sekali seminggu, tanyakan: "Apa yang membuatmu merasa disayang minggu ini?"'],
+      teman: ['Teman', 'Buat satu kebiasaan kecil berdua, sesederhana makan siang sebulan sekali.'],
+      keluarga: ['Keluarga', 'Dengarkan satu cerita sampai selesai sebelum memberi nasihat.'],
+      rekan: ['Rekan kerja', 'Tuliskan pembagian tugas sebelum mulai, lalu rayakan bersama setelah selesai.']
+    };
+    function readBond(A, B, jenis) {
+      const na = A.input.nama, nb = B.input.nama, sa = A.bazi.dayPillar.stem, sb = B.bazi.dayPillar.stem;
+      const dekat = [], jaga = [];
+      let nilai = 0;
+      if (Math.abs(sa.id - sb.id) === 5) { nilai += 2; dekat.push(`${A.bazi.dayMaster.nama} dan ${B.bazi.dayMaster.nama} adalah pasangan yang saling tertarik dalam tradisi Bazi (五合). Ada rasa akrab yang sulit dijelaskan.`); }
+      const branch = (a, b, baik, buruk, sama) => {
+        const r = taiSuiRelations(a, b), h = r.includes('liuhe') || r.includes('sanhe'), k = r.some(x => ['chong', 'xing', 'hai', 'po'].includes(x)) && a !== b;
+        if (h) { nilai += k ? 0 : 1; dekat.push(baik); } else if (k) { nilai -= 1; jaga.push(buruk[r.includes('chong') ? 0 : 1]); } else if (a === b) dekat.push(sama);
+      };
+      const za = A.shio.yearPillar.branch, zb = B.shio.yearPillar.branch;
+      branch(za.id, zb.id, `Shio ${za.animal} dan ${zb.animal} harmonis. Ritme dasar kalian mudah bertemu.`, [`Shio ${za.animal} dan ${zb.animal} berhadapan. Kebiasaan yang wajar bagi yang satu bisa mengagetkan yang lain.`, `Shio ${za.animal} dan ${zb.animal} mudah salah paham dalam hal kecil. Bertanyalah sebelum menyimpulkan.`], `Kalian sama-sama Shio ${za.animal}, jadi mudah merasa satu suara.`);
+      branch(A.bazi.dayPillar.branch.id, B.bazi.dayPillar.branch.id, 'Cabang hari kalian selaras. Dalam keseharian, kalian mudah menemukan kebiasaan bersama.', ['Cabang hari kalian berhadapan. Soal jadwal, uang, dan kerapian perlu disepakati, bukan ditebak.', 'Cabang hari kalian bergesekan halus. Lelah yang tidak diucapkan mudah berubah menjadi jarak.'], 'Cabang hari kalian sama. Cara kalian menjalani hari cenderung mirip.');
+      const beri = (P, Q) => { if (Q.bazi.pct[P.bazi.yongShen] >= 0.22) { nilai += 1; dekat.push(`${esc(Q.input.nama)} membawa banyak unsur ${P.bazi.yongShen}, elemen yang menyeimbangkan ${esc(P.input.nama)}.`); } };
+      beri(A, B); beri(B, A);
+      if (!dekat.length) dekat.push('Tidak ada tarikan besar dari bagan kalian. Kedekatan ini dibangun oleh pilihan dan waktu, dan itu justru kuat.');
+      jaga.push(`Saat tertekan, ${esc(na)} cenderung ${lowerFirst(TEN_SHORT[A.bazi.tenGods.rank[0]][2])}`, `Saat tertekan, ${esc(nb)} cenderung ${lowerFirst(TEN_SHORT[B.bazi.tenGods.rank[0]][2])}`);
+      const nada = nilai >= 2 ? ['Mudah seirama', 'Banyak hal di antara kalian mengalir tanpa harus dipaksa. Jaga supaya yang mudah tidak dianggap biasa.'] : nilai >= 0 ? ['Saling melengkapi', 'Ada yang mudah di antara kalian, dan ada yang perlu dipelajari. Dari situlah kalian saling melengkapi.'] : ['Butuh banyak bicara', 'Kalian berbeda cara, bukan berbeda niat. Hubungan seperti ini bisa sangat dalam, asal perasaan diucapkan sebelum menumpuk.'];
+      return { na, nb, ca: A.bazi.dayMaster.nama, cb: B.bazi.dayMaster.nama, ha: sa.char, hb: sb.char, ea: sa.element, eb: sb.element, nada, jenis: JENIS[jenis][0],
+        aKeB: BOND[GOD_GROUP(tenGod(sa, sb))](esc(nb)), bKeA: BOND[GOD_GROUP(tenGod(sb, sa))](esc(na)), dekat, jaga: jaga.slice(0, 4), kebiasaan: JENIS[jenis][1] };
+    }
+    const lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
+    let bondBlob = null, bondUrl = '', bondData = null, bondRun = 0;
+
+    function showView(id) {
+      ['introView', 'formView', 'dashboardView', 'bondView'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+      document.getElementById('headerActions').classList.toggle('hidden', id !== 'dashboardView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openBond() {
+      if (currentData) {
+        const i = currentData.input;
+        [['bNamaA', i.nama], ['bTglA', i.dateStr], ['bJamA', i.jam]].forEach(([k, v]) => { document.getElementById(k).value = v || ''; });
+      }
+      showView('bondView');
+    }
+    function submitBond(e) {
+      e.preventDefault();
+      const v = k => document.getElementById(k).value.trim();
+      const kota = currentData ? currentData.input.tempat : 'Jakarta Pusat';
+      const A = computeAstroQi(v('bNamaA'), '', v('bTglA'), kota, v('bJamA')), B = computeAstroQi(v('bNamaB'), '', v('bTglB'), 'Jakarta Pusat', v('bJamB'));
+      renderBond(readBond(A, B, v('bJenis')));
+    }
+    function drawBond(ctx, c) {
+      const W = 1080, H = 1350, M = 72, serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
+      const wrap = (t, x, y, w, font, color, lh) => { ctx.font = font; ctx.fillStyle = color; let l = ''; t.split(' ').forEach(k => { const n = l ? l + ' ' + k : k; if (ctx.measureText(n).width > w && l) { ctx.fillText(l, x, y); y += lh; l = k; } else l = n; }); ctx.fillText(l, x, y); return y + lh; };
+      const fit = (t, w, s, min, wt, f) => { do { ctx.font = `${wt} ${s}px ${f}`; s -= 2; } while (ctx.measureText(t).width > w && s > min); };
+      ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H);
+      const top = 700;
+      [[c.ha, c.na, c.ca, c.ea, 0], [c.hb, c.nb, c.cb, c.eb, W / 2]].forEach(([h, n, d, el, x]) => {
+        ctx.fillStyle = ELEMENT_SHEET[el].warna; ctx.fillRect(x, 0, W / 2, top);
+        ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.font = `700 280px ${han}`; ctx.fillText(h, x + W / 4, 420);
+        ctx.fillStyle = '#FFFFFF'; fit(n, 440, 42, 24, 500, sans); ctx.fillText(n, x + W / 4, 540);
+        fit(d, 440, 50, 30, 700, serif); ctx.fillText(d, x + W / 4, 612);
+      });
+      if (c.ea === c.eb) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(W / 2 - 1, 130, 2, 510); }
+      ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88);
+      ctx.textAlign = 'right'; ctx.font = `500 28px ${sans}`; ctx.fillText(c.jenis, W - M, 86);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#1F2421'; ctx.font = `700 84px ${serif}`; ctx.fillText(c.nada[0], W / 2, 838);
+      let y = wrap(c.nada[1], W / 2, 920, 860, `500 38px ${serif}`, '#1F2421', 56);
+      ctx.fillStyle = '#C9B48A'; ctx.fillRect(W / 2 - 40, y + 4, 80, 3);
+      y = wrap(c.kebiasaan, W / 2, y + 74, 820, `400 32px ${sans}`, '#3F4743', 46);
+      ctx.fillStyle = '#1F2421'; ctx.font = `600 30px ${sans}`; ctx.fillText('Cek kecocokan kalian di astroqi.vercel.app', W / 2, H - 60);
+      ctx.textAlign = 'left';
+    }
+    async function renderBond(c) {
+      bondData = c; bondBlob = null;
+      const run = ++bondRun, el = document.getElementById('bondResult'), share = canShareImage();
+      const li = arr => arr.map(t => `<li class="py-2.5 border-t border-gold/25 first:border-0">${t}</li>`).join('');
+      el.innerHTML = `
+        <div class="zen-card rounded-3xl p-6 sm:p-9 fade-in">
+          <div class="flex flex-col lg:flex-row gap-8 lg:gap-10">
+            <div class="flex-1 space-y-6">
+              <div><p class="text-sm text-muted">${esc(c.na)} (${c.ca}) dan ${esc(c.nb)} (${c.cb})</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">${c.nada[0]}</h3><p class="font-serif text-base sm:text-lg text-ink mt-3" style="line-height:1.75">${c.nada[1]}</p></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-jade">Bagi ${esc(c.na)}</div><p class="text-sm text-ink mt-2 leading-relaxed">${c.aKeB}</p></div>
+                <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-jade">Bagi ${esc(c.nb)}</div><p class="text-sm text-ink mt-2 leading-relaxed">${c.bKeA}</p></div>
+              </div>
+              <div><h4 class="font-serif text-base font-bold text-jade">Yang mendekatkan</h4><ul class="text-sm text-ink leading-relaxed mt-1">${li(c.dekat)}</ul></div>
+              <div><h4 class="font-serif text-base font-bold text-cinnabar">Yang perlu dijaga</h4><ul class="text-sm text-ink leading-relaxed mt-1">${li(c.jaga)}</ul></div>
+              <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Kebiasaan kecil untuk kalian</div><p class="text-sm text-ink mt-2 leading-relaxed">${c.kebiasaan}</p></div>
+              <p class="text-xs text-muted leading-relaxed">Bagan hanya menunjukkan kecenderungan. Cara kalian saling memperlakukan jauh lebih menentukan.</p>
+            </div>
+            <div class="w-full lg:w-72 shrink-0 space-y-3 mx-auto" style="max-width:360px">
+              <img id="bondImg" alt="Kartu kecocokan ${esc(c.na)} dan ${esc(c.nb)}: ${c.nada[0]}" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:1080/1350;background:#F6F1E8" />
+              ${share ? '<button onclick="shareBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold bg-jade text-ivory hover:bg-jade/90 transition">Bagikan</button>' : ''}
+              <button onclick="downloadBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold transition ${share ? 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft' : 'bg-jade text-ivory hover:bg-jade/90'}">Unduh gambar</button>
+            </div>
+          </div>
+        </div>`;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      await loadFonts(JSON.stringify(c), c.ha + c.hb);
+      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+      const ctx = cv.getContext('2d');
+      if (!ctx || run !== bondRun) return;
+      drawBond(ctx, c);
+      cv.toBlob(b => { if (!b || run !== bondRun) return; bondBlob = b; if (bondUrl) URL.revokeObjectURL(bondUrl); bondUrl = URL.createObjectURL(b); document.getElementById('bondImg').src = bondUrl; }, 'image/png');
+    }
+    const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'astroqi';
+    const shareBond = () => shareImage(bondBlob, `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png`, `Kecocokan kami: ${bondData.nada[0]}. Coba punya kalian di`, downloadBond);
+    function downloadBond() { saveImage(bondBlob, bondUrl, `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png`); }
+
+    // ===== Alat bersama untuk gambar =====
+    const canShareImage = () => !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }));
+    async function loadFonts(all, hanzi) {
+      try {
+        await Promise.race([Promise.all([['700 88px "Noto Serif"', all], ['500 34px "Noto Serif"', all], ['700 300px "Noto Serif SC"', hanzi], ['400 29px "Inter"', all], ['500 26px "Inter"', all], ['600 30px "Inter"', all], ['700 28px "Inter"', all]].map(([f, t]) => document.fonts.load(f, t))), new Promise(r => setTimeout(r, 4000))]);
+      } catch (_) {}
+    }
+    async function shareImage(blob, name, text, fallback) {
+      if (!blob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      try { await navigator.share({ files: [new File([blob], name, { type: 'image/png' })], text: `${text} ${SITE_URL}` }); }
+      catch (e) { if (e.name !== 'AbortError') fallback(); }
+    }
+    function saveImage(blob, url, name) {
+      if (!blob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+      showToast('Gambar diunduh.');
+    }
+
     function composeLetter(data) {
       const b = data.bazi, dm = b.dayMaster, chart = data.ziwei.chart, topik = TOPIK[data.input.topik];
       const tai = data.taisuiByYear[activeTaiSuiYear], shio = data.shio;
       const tg = b.tenGods, p = [];
-      p.push(topik ? topik.buka : 'Bacalah pelan-pelan, seperti membaca surat dari orang yang sudah lama memperhatikanmu. Ambil yang terasa benar, dan tinggalkan sisanya.');
+      p.push(topik ? topik.buka : 'Bacalah pelan-pelan, seperti mendengar seseorang yang sudah lama memperhatikanmu. Ambil yang terasa benar, dan tinggalkan sisanya.');
       p.push(`Kamu lahir pada hari <strong>${b.dayPillar.stem.char} ${b.dayPillar.stem.pinyin}</strong>, hari <strong>${dm.nama}</strong>. ${dm.inti}`);
       p.push(dm.sembunyi);
       p.push(`Sisi yang paling kuat dalam baganmu adalah <strong>${TEN_GOD_TEXT[tg.rank[0]].nama}</strong>. ${TEN_GOD_TEXT[tg.rank[0]].teks}`);
@@ -1626,7 +1696,7 @@
       }
       if (b.strength === 'lembut') p.push('Kalau belakangan kamu cepat habis tenaga, jangan buru-buru menyebut dirimu lemah. Baganmu menunjukkan tuntutan yang lebih besar daripada dukungan. Istirahat bukan kemanjaan bagimu.');
       p.push(`Tentang tahun ${tai.year}: ${tai.relation.desc.charAt(0).toLowerCase()}${tai.relation.desc.slice(1)}`);
-      p.push(`Kalau hanya satu hal yang kamu bawa dari surat ini, biarlah ini: kamu layak mendapat ${dm.butuh}.`);
+      p.push(`Kalau hanya satu hal yang kamu bawa hari ini, biarlah yang ini: kamu layak mendapat ${dm.butuh}.`);
       return { paragraf: p, langkah: LANGKAH_KECIL[b.yongShen], kalimat: dm.kalimat, tanya: dm.tanya };
     }
 
@@ -1699,7 +1769,7 @@
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, headH); ctx.clip();
       ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.font = `700 300px ${han}`; ctx.fillText(c.hanzi, 865, headH / 2 + 125);
       ctx.restore(); ctx.textAlign = 'left';
-      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88); const lw = ctx.measureText('AstroQi').width; ctx.font = `500 26px ${sans}`; ctx.fillText('Peta Diri Tionghoa', M + lw + 22, 87);
       fit(c.nama, 600, 46, 28, 500, sans); ctx.fillText(c.nama, M, 176);
       fit(c.citra, 610, 88, 52, 700, serif); ctx.fillText(c.citra, M, 268);
       let y = text(c.inti, M, 338, 600, `500 34px ${serif}`, '#FFFFFF', 47);
@@ -1752,7 +1822,7 @@
 
     async function renderSheetPanel(data) {
       const run = ++sheetRun, c = sheetContent(data);
-      const canShare = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }));
+      const canShare = canShareImage();
       const btn = 'px-5 py-3 rounded-xl text-sm font-semibold transition';
       const primary = 'bg-jade text-ivory hover:bg-jade/90', second = 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft';
       document.getElementById('panel-ringkasan').innerHTML = `
@@ -1761,7 +1831,7 @@
             <img id="sheetImg" alt="" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
             <div class="no-print w-full lg:w-72 space-y-4">
               <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ringkasanmu dalam 1 lembar</h3>
-              <p class="text-sm text-muted mt-2 leading-relaxed">Yang tampil hanya namamu dan ringkasan bagan. Tanggal lahir dan isi suratmu tidak dicantumkan.</p></div>
+              <p class="text-sm text-muted mt-2 leading-relaxed">Yang tampil hanya namamu dan ringkasan bagan. Tanggal lahir dan isi bagian Tentangmu tidak dicantumkan.</p></div>
               <div class="flex flex-col gap-2.5">
                 ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary}">Bagikan</button>` : ''}
                 <button onclick="downloadSheet()" class="${btn} ${canShare ? second : primary}">Unduh gambar</button>
@@ -1771,16 +1841,24 @@
               ${canShare ? '' : '<p class="text-xs text-muted leading-relaxed">Browser ini belum bisa mengirim gambar langsung. Unduh dulu, lalu lampirkan di WhatsApp atau Instagram.</p>'}
             </div>
           </div>
-        </div>`;
+        </div>
+        <div class="no-print zen-card rounded-3xl p-6 sm:p-7 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div><h3 class="font-serif text-xl font-bold text-ink">Bagaimana denganmu dan dia?</h3><p class="text-sm text-muted mt-1.5 leading-relaxed">Lihat kecocokanmu dengan pasangan, teman, keluarga, atau rekan kerja.</p></div>
+          <button onclick="openBond()" class="shrink-0 px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Cek kecocokan</button>
+        </div>
+        <details class="zen-card rounded-2xl p-5 mt-6 text-sm">
+          <summary class="font-semibold text-ink cursor-pointer">Dari mana hasil ini berasal?</summary>
+          <ul class="mt-3 space-y-2 text-muted leading-relaxed list-disc pl-5">
+            <li>Pilar Bazi dihitung dari saat pergantian musim yang tepat dan waktu matahari di kota lahirmu.</li>
+            <li>Elemen penyeimbang mengikuti tabel musim kitab Qiong Tong Bao Jian.</li>
+            <li>Bagan Zi Wei memuat 14 bintang utama, 4 bintang pendamping, dan 4 transformasi.</li>
+            <li>Guratan nama memakai hitungan Kangxi dari data huruf Unihan.</li>
+            <li>Tafsirnya ditulis ulang oleh AstroQi. Aliran lain bisa membacanya berbeda.</li>
+          </ul>
+        </details>`;
       const img = document.getElementById('sheetImg');
       img.alt = `Ringkasan ${c.nama}: ${c.citra}. ${c.fakta.map(f => f.join(' ')).join(', ')}. Lakukan: ${c.lakukan.join(' ')} Hindari: ${c.hindari.join(' ')}`;
-      try {
-        const all = JSON.stringify(c);
-        await Promise.race([Promise.all([
-          document.fonts.load('700 88px "Noto Serif"', all), document.fonts.load('500 34px "Noto Serif"', all), document.fonts.load('700 300px "Noto Serif SC"', c.hanzi),
-          document.fonts.load('400 29px "Inter"', all), document.fonts.load('500 26px "Inter"', all), document.fonts.load('600 30px "Inter"', all), document.fonts.load('700 28px "Inter"', '✓✕')
-        ]), new Promise(r => setTimeout(r, 4000))]);
-      } catch (_) {}
+      await loadFonts(JSON.stringify(c), c.hanzi);
       const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
       if (!ctx || run !== sheetRun) return;
       cv.width = 1080; cv.height = 1920;
@@ -1795,21 +1873,51 @@
       }, 'image/png');
     }
 
-    const sheetName = () => `astroqi-${currentData.input.nama.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ringkasan'}.png`;
+    // Contoh lembar di halaman depan, digambar dengan mesin yang sama
+    async function renderHeroSheet() {
+      try {
+        const c = sheetContent(computeAstroQi('Ratna', '', '1998-08-14', 'Bandung', '19:20')), all = JSON.stringify(c);
+        await loadFonts(all, c.hanzi);
+        const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+        drawSheet(cv.getContext('2d'), c, 1920);
+        const img = document.getElementById('heroSheet');
+        img.onload = () => { img.style.opacity = '1'; };
+        img.src = cv.toDataURL('image/png');
+      } catch (_) {}
+    }
+
+    const sheetName = () => `astroqi-${slug(currentData.input.nama)}.png`;
     const shareText = () => `Aku ${currentData.bazi.dayMaster.nama} di AstroQi. Kamu apa?`;
-    async function shareSheet() {
-      if (!sheetBlob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
-      try { await navigator.share({ files: [new File([sheetBlob], sheetName(), { type: 'image/png' })], text: `${shareText()} ${SITE_URL}` }); }
-      catch (e) { if (e.name !== 'AbortError') downloadSheet(); }
-    }
-    function downloadSheet() {
-      if (!sheetBlob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
-      const a = document.createElement('a'); a.href = sheetUrl; a.download = sheetName(); a.click();
-      showToast('Gambar diunduh.');
-    }
+    const shareSheet = () => shareImage(sheetBlob, sheetName(), shareText(), downloadSheet);
+    function downloadSheet() { saveImage(sheetBlob, sheetUrl, sheetName()); }
     function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText()} ${SITE_URL}`)}`, '_blank', 'noopener'); }
     async function copySiteLink() {
       try { await navigator.clipboard.writeText(SITE_URL); showToast('Link disalin.'); } catch (_) { showToast(SITE_URL); }
+    }
+
+    // ===== Penyimpanan dengan persetujuan (Google Sheet pembuat) =====
+    const STORAGE_URL = "https://script.google.com/macros/s/AKfycbzPURnGzlFHx3evMkG_G0_53mZMRODEXyC50P18u27x0e-m5ICe-1hH2l5hzbwxk06P/exec";
+    const STORAGE_CONTACT = "doyanstudio@gmail.com";
+    const sentRecords = new Set();
+    async function saveWithConsent(data) {
+      const b = data.bazi, nama = data.input.nama.slice(0, 80);
+      const rec = {
+        nama, tahun_lahir: Number(data.input.dateStr.slice(0, 4)), kota: data.meta.resolved_city.label.slice(0, 80),
+        shio: `${data.shio.yearPillar.branch.animal} ${data.shio.yearPillar.stem.element}`, lambang_diri: b.dayMaster.nama,
+        elemen_diri: b.dayPillar.stem.element, penyeimbang: b.yongShen
+      };
+      const key = JSON.stringify(rec);
+      if (sentRecords.has(key)) return;
+      sentRecords.add(key);
+      const kode = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
+      let ok = false;
+      try {
+        const r = await fetch(STORAGE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ setuju: true, kode, ...rec }) });
+        ok = (await r.json()).ok === true;
+      } catch (_) {}
+      if (!ok) { sentRecords.delete(key); showToast('Ringkasan belum tersimpan, tetapi hasilmu tetap lengkap.'); return; }
+      const note = document.getElementById('storageNote');
+      if (note && currentData === data) note.textContent = `Ringkasanmu tersimpan dengan kode ${kode}. Catat kode ini. Untuk menghapusnya, hubungi ${STORAGE_CONTACT} dan sebutkan kodenya.`;
     }
 
     function renderLetterPanel(data) {
@@ -1826,14 +1934,14 @@
               <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pertanyaan untuk kamu simpan</div><p class="text-sm text-ink mt-2 leading-relaxed">${L.tanya}</p></div>
             </div>
             <div class="no-print pt-4 border-t border-gold/25">
-              <p class="text-sm text-ink">Seberapa mirip surat ini denganmu?</p>
+              <p class="text-sm text-ink">Seberapa mirip bacaan ini denganmu?</p>
               <div class="flex flex-wrap gap-2 mt-3">${[['ya', 'Sangat mirip'], ['sebagian', 'Sebagian'], ['tidak', 'Kurang pas']].map(([k, t]) => `<button onclick="answerLetter('${k}')" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-ink hover:bg-gold-soft transition">${t}</button>`).join('')}</div>
               <div id="letterReply" class="text-sm text-ink leading-relaxed mt-4" aria-live="polite"></div>
             </div>
             <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="no-print w-full sm:w-auto px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Lihat ringkasan 1 lembar dan bagikan</button>
-            <p class="text-xs text-muted leading-relaxed">Surat ini lahir dari baganmu, untuk menemanimu merenung. Simpan bagian yang memelukmu, lepaskan yang tidak. Kisah selanjutnya tetap kamu yang menulis.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
+            <p class="text-xs text-muted leading-relaxed">Tulisan ini lahir dari baganmu, untuk menemanimu merenung. Simpan bagian yang memelukmu, lepaskan yang tidak. Kisah selanjutnya tetap kamu yang menulis.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
           </div>
-        </div>`;
+        </div>` + dailyCard(data);
     }
 
     function answerLetter(k) {
@@ -1920,7 +2028,7 @@
         panel.innerHTML = `
           <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
             <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Zi Wei Dou Shu membutuhkan jam lahir</h3>
-            <p class="text-sm text-ink mt-2 leading-relaxed">Letak 12 istana berubah setiap dua jam. Tanpa jam lahir, isinya hanya tebakan, jadi kami tidak menampilkannya. Coba cek akta lahir, buku KIA, atau tanyakan kepada orang tua.</p></div>
+            <p class="text-sm text-ink mt-2 leading-relaxed">Letak 12 istana berubah setiap dua jam. Tanpa jam lahir, isinya hanya tebakan, jadi kami tidak menampilkannya. Coba cek buku KIA atau catatan rumah sakit, atau tanyakan kepada orang tua.</p></div>
             <button onclick="resetToForm()" class="px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-medium hover:bg-jade/90 transition">Isi jam lahir</button>
             <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Yang sudah bisa dibaca dari tahun lahirmu</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${huaCards}</div></div>
           </div>`;
@@ -1973,10 +2081,8 @@
             <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm font-semibold text-jade">Yang menolongmu</div><p class="text-sm text-ink mt-2 leading-relaxed">${r.doTip}</p></div>
             <div class="p-5 rounded-2xl bg-cinnabar-soft border border-cinnabar/30"><div class="text-sm font-semibold text-cinnabar">Yang perlu dijaga</div><p class="text-sm text-ink mt-2 leading-relaxed">${r.avoidTip}</p></div>
           </div>
-        </div>`;
+        </div>` + yearCard(data, activeTaiSuiYear);
     }
-
-
 
     function renderWuGePanel(data) {
       const panel = document.getElementById('panel-wuge');
@@ -1999,106 +2105,20 @@
       `;
     }
 
+    function paintTaiSui(t) {
+      const el = document.getElementById('bannerTaiSui');
+      el.textContent = t.relation.badge.split(' • ').pop().replace('Tahun ', '');
+      el.previousElementSibling.textContent = `Tahun ${t.year}`;
+      el.classList.toggle('text-cinnabar', t.relation.tone === 'cinnabar'); el.classList.toggle('text-jade', t.relation.tone === 'jade'); el.classList.toggle('text-ink', t.relation.tone === 'gold');
+    }
 
     function switchTaiSuiYear(yr) {
       if (!currentData) return;
       activeTaiSuiYear = yr;
-      document.getElementById('bannerTaiSui').textContent = currentData.taisuiByYear[yr].relation.type.split(' (')[0];
+      paintTaiSui(currentData.taisuiByYear[yr]);
       renderLetterPanel(currentData);
       renderTaiSuiPanel(currentData);
-      renderSynthesisPanel(currentData);
       renderSheetPanel(currentData);
-    }
-
-    function renderSynthesisPanel(data) {
-      const yong = data.bazi.yongShen;
-      const dom = data.bazi.dominantElem;
-      const yongMeta = ELEMENT_META[yong];
-      const domMeta = ELEMENT_META[dom];
-      const tai = data.taisuiByYear[activeTaiSuiYear].relation;
-      const shio = data.shio.profile;
-      const city = data.meta.resolved_city;
-
-      const doItems = [...yongMeta.doList.slice(0, 2), tai.doTip];
-      const avoidItems = [...domMeta.avoidList.slice(0, 2), tai.avoidTip];
-
-      document.getElementById('panel-synthesis').innerHTML = `
-        <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Sintesis Lintas-Metode (${activeTaiSuiYear})</h3><p class="text-xs sm:text-sm text-muted mt-1">Merangkum langkah praktis dari elemen penyeimbang, Tai Sui, dan karakter shio.</p></div>
-            <span class="text-xs px-3 py-1 rounded-full bg-jade-soft text-jade border border-jade/25">${city.confidence}</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-jade uppercase">1. Jangkar Elemen</div><div class="font-serif text-lg font-bold text-ink mt-1">${yong}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">${yongMeta.tips}</p></div>
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-cinnabar uppercase">2. Navigasi Tahun</div><div class="font-serif text-lg font-bold text-ink mt-1">${tai.type.split(' (')[0]}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">${tai.desc}</p></div>
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-ink uppercase">3. Karakter Shio</div><div class="font-serif text-lg font-bold text-ink mt-1">${shio.archetype}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">"${shio.reparenting}"</p></div>
-          </div>
-
-          <!-- Bagian Masukan & Hindari Lintas-Metode -->
-          <div class="pt-4 border-t border-gold/25 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="font-serif text-base sm:text-lg font-bold text-ink">Panduan Konkret: Masukan &amp; Hal yang Perlu Dihindari</h4>
-              <span class="text-[11px] text-muted">Berbasis Bazi (${yong} / ${dom}) • Huangdi Neijing • Tai Sui ${activeTaiSuiYear}</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-5 rounded-2xl bg-jade-soft/75 border border-jade/30 space-y-2.5">
-                <div class="flex items-center gap-2 text-jade font-semibold text-xs uppercase tracking-wide">
-                  <span>✓</span> <span>Masukan Utama (Perlu Dilakukan)</span>
-                </div>
-                <ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed list-disc pl-4">
-                  ${doItems.map(item => `<li>${item}</li>`).join('')}
-                </ul>
-              </div>
-              <div class="p-5 rounded-2xl bg-cinnabar-soft/75 border border-cinnabar/30 space-y-2.5">
-                <div class="flex items-center gap-2 text-cinnabar font-semibold text-xs uppercase tracking-wide">
-                  <span>✕</span> <span>Hal yang Perlu Dihindari (Waspadai)</span>
-                </div>
-                <ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed list-disc pl-4">
-                  ${avoidItems.map(item => `<li>${item}</li>`).join('')}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <details class="rounded-2xl bg-parchment border border-gold/30 p-4 text-xs">
-            <summary class="font-semibold text-ink cursor-pointer">Mengapa Hasil Ini Muncul? (Audit Metodologi &amp; Riset)</summary>
-            <ul class="mt-2.5 space-y-1 text-muted list-disc pl-4 leading-relaxed">
-              <li><strong>Keseimbangan Bazi (<em>Di Tian Sui</em>):</strong> Penguatan <strong>${yong}</strong> menyeimbangkan dominasi <strong>${dom}</strong> dengan mempertimbangkan kekuatan diri dan musim lahir.</li>
-              <li><strong>Psikologi <em>Wu Zhi</em> (<em>Huangdi Neijing</em>):</strong> Dominasi <strong>${dom}</strong> berkaitan dengan kecenderungan emosi <strong>${domMeta.wuzhi}</strong>.</li>
-              <li><strong>Dinamika Tai Sui ${activeTaiSuiYear}:</strong> Interaksi cabang bumi Anda dengan tahun berjalan berada pada pola <strong>${tai.type}</strong> (${tai.rule}).</li>
-              <li>Lokasi: <strong>${city.label}</strong> (${city.region}, bujur ${city.lon}°E, ${city.tz}).</li>
-            </ul>
-          </details>
-        </div>
-      `;
-    }
-
-    function renderYijingPanel(data) {
-      const d = data.daily;
-      const yong = data.bazi.yongShen;
-      const dom = data.bazi.dominantElem;
-      document.getElementById('panel-yijing').innerHTML = `
-        <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-5">
-          <div>
-            <div class="text-xs font-semibold text-jade uppercase tracking-wide">${d.dateLabel}</div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-1">Heksagram Harian: ${d.name}</h3>
-            <p class="text-xs text-muted mt-1">Prompt reflektif harian berbasis Nama + Tanggal Lahir + Hari Ini (Yijing / Ze Ri) yang diselaraskan dengan <strong>Yong Shen ${yong}</strong>.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-5 rounded-2xl bg-jade-soft/75 border border-jade/30 space-y-2">
-              <div class="text-xs font-semibold text-jade uppercase">✓ Saran Langkah Hari Ini</div>
-              <p class="text-sm text-ink leading-relaxed">${d.action}</p>
-              <p class="text-xs text-muted pt-2 border-t border-jade/20"><strong>Dukungan Elemen ${yong}:</strong> ${ELEMENT_META[yong].doList[0]}</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-cinnabar-soft/75 border border-cinnabar/30 space-y-2">
-              <div class="text-xs font-semibold text-cinnabar uppercase">✕ Hal yang Perlu Dihindari Hari Ini</div>
-              <p class="text-sm text-ink leading-relaxed">${d.caution}</p>
-              <p class="text-xs text-muted pt-2 border-t border-cinnabar/20"><strong>Waspada Dominasi ${dom}:</strong> ${ELEMENT_META[dom].avoidList[0]}</p>
-            </div>
-          </div>
-        </div>
-      `;
     }
 
     function tryExampleHanzi(sample) {
@@ -2109,31 +2129,11 @@
       showToast(`Contoh Hanzi ${sample} diterapkan.`);
     }
 
-    function resetToForm() {
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('headerActions').classList.add('hidden');
-      document.getElementById('introView').classList.add('hidden');
-      document.getElementById('formView').classList.remove('hidden');
-      renderProfileHistory();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function resetToForm() { showView('formView'); }
 
-    function goToFormStep() {
-      document.getElementById('introView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('headerActions').classList.add('hidden');
-      document.getElementById('formView').classList.remove('hidden');
-      renderProfileHistory();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function goToFormStep() { showView('formView'); }
 
-    function goToIntroStep() {
-      document.getElementById('formView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('headerActions').classList.add('hidden');
-      document.getElementById('introView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function goToIntroStep() { showView('introView'); }
 
     function showToast(msg) {
       const toast = document.getElementById('astroqiToast');
@@ -2143,117 +2143,7 @@
       toast._t = setTimeout(() => toast.classList.add('opacity-0'), 2400);
     }
 
-    function copySummaryText() {
-      if (!currentData) return;
-      const d = currentData;
-      const tai = d.taisuiByYear[activeTaiSuiYear];
-      const text = [
-        `RINGKASAN ASTROQI`,
-        `Nama: ${d.input.nama}${d.input.hanzi ? ` (${d.input.hanzi})` : ''}`,
-        `Lahir: ${d.input.dateStr} • ${d.meta.resolved_city.label} (${d.meta.resolved_city.tz})`,
-        `Shio: ${d.shio.yearPillar.branch.animal} (${d.shio.yearPillar.stem.element})`,
-        `Bazi: ${d.bazi.dayMaster.nama} (${d.bazi.dayPillar.stem.char}) | Penyeimbang ${d.bazi.yongShen}`,
-        `Untuk diingat: ${d.bazi.dayMaster.kalimat}`,
-        `Tai Sui ${tai.year}: ${tai.relation.type} — ${tai.relation.badge}`,
-        `Masukan: ${ELEMENT_META[d.bazi.yongShen].doList[0]}`,
-        `Hindari: ${ELEMENT_META[d.bazi.dominantElem].avoidList[0]}`,
-        `Harian (${d.daily.name}): ${d.daily.action}`
-      ].join('\n');
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Ringkasan berhasil disalin!'); } catch (_) { showToast('Gagal menyalin ringkasan.'); }
-      document.body.removeChild(ta);
-    }
-
-    function exportResultJson() {
-      if (!currentData) return;
-      const blob = new Blob([JSON.stringify(currentData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `astroqi-${currentData.input.nama.toLowerCase().replace(/\s+/g, '-')}.json`;
-      a.click(); URL.revokeObjectURL(url);
-      showToast('File JSON berhasil diunduh.');
-    }
-
-    function saveProfileHistory(data) {
-      try {
-        const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        const entry = { nama: data.input.nama, hanzi: data.input.hanzi || '', tanggal: data.input.dateStr, tempat: data.input.tempat, jam: data.input.jam, gender: data.input.gender, shio: data.shio.yearPillar.branch.animal, branchId: data.shio.yearPillar.branch.id, yongShen: data.bazi.yongShen };
-        const deduped = [entry, ...list.filter(i => !(i.nama === entry.nama && i.tanggal === entry.tanggal && i.tempat === entry.tempat))].slice(0, 6);
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(deduped));
-        renderProfileHistory();
-      } catch (_) {}
-    }
-
-    function renderProfileHistory() {
-      const box = document.getElementById('historyList');
-      const cmpSec = document.getElementById('compareSection');
-      if (!box) return;
-      try {
-        const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        if (!items.length) {
-          box.innerHTML = '<div class="text-muted col-span-full">Belum ada riwayat profil tersimpan.</div>';
-          if (cmpSec) cmpSec.classList.add('hidden');
-          return;
-        }
-        box.innerHTML = items.map((it, i) => `<div class="p-3 rounded-xl bg-ivory border border-gold/30 flex items-center justify-between gap-2"><button onclick="loadHistory(${i})" class="text-left flex-1 min-w-0"><div class="font-semibold text-ink truncate">${esc(it.nama)} ${it.hanzi ? `<span class="font-hanzi text-jade">${esc(it.hanzi)}</span>` : ''}</div><div class="text-[11px] text-muted truncate">${it.tanggal} • ${esc(it.tempat)} • Shio ${it.shio}</div></button><button onclick="deleteHistory(${i})" class="text-cinnabar/80 hover:text-cinnabar px-1.5" title="Hapus">✕</button></div>`).join('');
-        if (cmpSec) {
-          if (items.length >= 2) {
-            cmpSec.classList.remove('hidden');
-            const selA = document.getElementById('compareA'), selB = document.getElementById('compareB');
-            const opts = items.map((it, i) => `<option value="${i}">${esc(it.nama)} (${it.shio})</option>`).join('');
-            selA.innerHTML = opts; selB.innerHTML = opts; selA.value = '0'; selB.value = '1';
-            renderComparison();
-          } else { cmpSec.classList.add('hidden'); }
-        }
-      } catch (_) {}
-    }
-
-    function renderComparison() {
-      const box = document.getElementById('compareResult');
-      if (!box) return;
-      try {
-        const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        const a = items[Number(document.getElementById('compareA').value)];
-        const b = items[Number(document.getElementById('compareB').value)];
-        if (!a || !b) return;
-        const resA = computeAstroQi(a.nama, a.hanzi || '', a.tanggal, a.tempat, a.jam);
-        const resB = computeAstroQi(b.nama, b.hanzi || '', b.tanggal, b.tempat, b.jam);
-        const ba = resA.shio.yearPillar.branch.id, bb = resB.shio.yearPillar.branch.id;
-        let shioRel = 'Netral & Saling Belajar';
-        if (ba === bb) shioRel = 'Serupa (Cermin Energi yang Kuat)';
-        else if ((ba + 6) % 12 === bb) shioRel = 'Oposisi (Chong — Saling Menantang untuk Bertumbuh)';
-        else if ((ba % 4) === (bb % 4)) shioRel = 'Harmoni Trine (San He — Satu Frekuensi)';
-        const ya = resA.bazi.yongShen, yb = resB.bazi.yongShen;
-        const elemNote = ya === yb ? `Keduanya sama-sama dikuatkan oleh elemen <strong>${ya}</strong>.` : `<strong>${esc(a.nama)}</strong> butuh <strong>${ya}</strong> sedangkan <strong>${esc(b.nama)}</strong> butuh <strong>${yb}</strong> — bisa saling melengkapi ritme harian.`;
-        box.innerHTML = `<div><strong>Dinamika Shio:</strong> ${resA.shio.yearPillar.branch.animal} × ${resB.shio.yearPillar.branch.animal} — <span class="text-jade font-semibold">${shioRel}</span></div><div class="mt-1"><strong>Perbandingan Yong Shen:</strong> ${elemNote}</div>`;
-      } catch (_) {}
-    }
-
-    function loadHistory(idx) {
-      const it = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]')[idx];
-      if (!it) return;
-      document.getElementById('inputNama').value = it.nama;
-      document.getElementById('inputHanzi').value = it.hanzi || '';
-      document.getElementById('inputTanggal').value = it.tanggal;
-      document.getElementById('inputJam').value = it.jam || '';
-      document.getElementById('inputGender').value = it.gender || '';
-      document.getElementById('inputTempat').value = it.tempat;
-      renderDashboard(computeAstroQi(it.nama, it.hanzi || '', it.tanggal, it.tempat, it.jam, '', it.gender));
-    }
-
-    function deleteHistory(idx) {
-      const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      items.splice(idx, 1); localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
-      renderProfileHistory();
-    }
-
-    function clearProfileHistory() {
-      localStorage.removeItem(HISTORY_KEY); renderProfileHistory(); showToast('Riwayat profil dihapus.');
-    }
-
-    const TAB_ORDER = ['surat', 'shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'synthesis', 'yijing', 'ringkasan'];
+    const TAB_ORDER = ['surat', 'shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'ringkasan'];
     let currentTabIndex = 0;
 
     function activateTab(tabKey) {
@@ -2278,17 +2168,6 @@
       if (nextBtn) nextBtn.disabled = idx === TAB_ORDER.length - 1;
     }
 
-    function setViewportMode(mode) {
-      const isMobile = mode === 'mobile';
-      document.body.classList.toggle('mobile-preview', isMobile);
-      const dBtn = document.getElementById('modeDesktopBtn'), mBtn = document.getElementById('modeMobileBtn');
-      if (dBtn && mBtn) {
-        dBtn.classList.toggle('bg-jade', !isMobile); dBtn.classList.toggle('text-ivory', !isMobile); dBtn.classList.toggle('text-ink', isMobile);
-        mBtn.classList.toggle('bg-jade', isMobile); mBtn.classList.toggle('text-ivory', isMobile); mBtn.classList.toggle('text-ink', !isMobile);
-      }
-      showToast(isMobile ? 'Mode Pratinjau HP (390px) aktif.' : 'Mode Web Desktop aktif.');
-    }
-
     const THEME_KEY = 'astroqi_night_zen';
 
     function applyNightZen(enabled) {
@@ -2304,129 +2183,6 @@
       showToast(next ? 'Night Zen Mode aktif.' : 'Mode Siang (Ivory) aktif.');
     }
 
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(' ');
-      let line = '';
-      let currY = y;
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + ' ';
-        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-          ctx.fillText(line.trim(), x, currY);
-          line = words[i] + ' ';
-          currY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      if (line.trim()) ctx.fillText(line.trim(), x, currY);
-      return currY + lineHeight;
-    }
-
-    function drawStoryCard() {
-      if (!currentData) return;
-      const canvas = document.getElementById('storyCanvas');
-      if (!canvas) return;
-      const W = 1080, H = 1920;
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#141A18');
-      bg.addColorStop(0.55, '#1A2420');
-      bg.addColorStop(1, '#0F1412');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = 'rgba(212, 175, 106, 0.45)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
-
-      ctx.strokeStyle = 'rgba(212, 175, 106, 0.18)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(76, 76, W - 152, H - 152);
-
-      ctx.fillStyle = '#D4AF6A';
-      ctx.textAlign = 'center';
-      ctx.font = '600 44px "Noto Serif", Georgia, serif';
-      ctx.fillText('ASTROQI', W / 2, 200);
-      ctx.fillStyle = 'rgba(212, 175, 106, 0.8)';
-      ctx.font = '400 28px "Inter", sans-serif';
-      ctx.fillText('东方命理 • Peta Keseimbangan Batin', W / 2, 250);
-
-      ctx.fillStyle = '#F1ECE1';
-      ctx.font = '700 72px "Noto Serif", Georgia, serif';
-      ctx.fillText(currentData.input.nama, W / 2, 430);
-      if (currentData.input.hanzi) {
-        ctx.fillStyle = '#D4AF6A';
-        ctx.font = '600 54px "Noto Serif SC", serif';
-        ctx.fillText(currentData.input.hanzi, W / 2, 505);
-      }
-
-      const shioText = `${currentData.shio.yearPillar.branch.animal} ${currentData.shio.yearPillar.stem.element}`;
-      const yongText = currentData.bazi.yongShen;
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      ctx.strokeStyle = 'rgba(212, 175, 106, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.fillRect(140, 620, W - 280, 210);
-      ctx.strokeRect(140, 620, W - 280, 210);
-
-      ctx.fillStyle = 'rgba(212, 175, 106, 0.9)';
-      ctx.font = '600 26px "Inter", sans-serif';
-      ctx.fillText('SHIO & ELEMEN', W / 2, 685);
-      ctx.fillStyle = '#F1ECE1';
-      ctx.font = '700 58px "Noto Serif", Georgia, serif';
-      ctx.fillText(shioText, W / 2, 765);
-
-      ctx.fillStyle = 'rgba(46, 94, 78, 0.32)';
-      ctx.strokeStyle = 'rgba(46, 94, 78, 0.8)';
-      ctx.fillRect(140, 880, W - 280, 210);
-      ctx.strokeRect(140, 880, W - 280, 210);
-
-      ctx.fillStyle = '#A9D6C3';
-      ctx.font = '600 26px "Inter", sans-serif';
-      ctx.fillText('YONG SHEN (PENYEIMBANG)', W / 2, 945);
-      ctx.fillStyle = '#F1ECE1';
-      ctx.font = '700 58px "Noto Serif", Georgia, serif';
-      ctx.fillText(yongText, W / 2, 1025);
-
-      ctx.fillStyle = 'rgba(212, 175, 106, 0.9)';
-      ctx.font = '600 28px "Inter", sans-serif';
-      ctx.fillText(`${currentData.bazi.dayMaster.nama.toUpperCase()}`, W / 2, 1230);
-
-      ctx.fillStyle = '#F1ECE1';
-      ctx.font = 'italic 44px "Noto Serif", Georgia, serif';
-      wrapCanvasText(ctx, `"${currentData.bazi.dayMaster.kalimat}"`, W / 2, 1320, W - 240, 68);
-
-      ctx.fillStyle = 'rgba(212, 175, 106, 0.75)';
-      ctx.font = '400 28px "Inter", sans-serif';
-      ctx.fillText(`Tai Sui ${activeTaiSuiYear}: ${currentData.taisuiByYear[activeTaiSuiYear].relation.type.split(' (')[0]}`, W / 2, 1690);
-      ctx.fillStyle = 'rgba(241, 236, 225, 0.55)';
-      ctx.font = '400 24px "Inter", sans-serif';
-      ctx.fillText('Dibuat dengan AstroQi • Metafisika Tionghoa', W / 2, 1765);
-    }
-
-    function openStoryCardModal() {
-      if (!currentData) return;
-      document.getElementById('storyModal').classList.remove('hidden');
-      drawStoryCard();
-    }
-
-    function closeStoryCardModal() {
-      document.getElementById('storyModal').classList.add('hidden');
-    }
-
-    function downloadStoryCard() {
-      const canvas = document.getElementById('storyCanvas');
-      if (!canvas || !currentData) return;
-      const link = document.createElement('a');
-      link.download = `astroqi-story-${currentData.input.nama.toLowerCase().replace(/\s+/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Kartu Story 9:16 berhasil diunduh!');
-    }
-
     try { if (localStorage.getItem(THEME_KEY) === '1') applyNightZen(true); } catch (_) {}
 
     function stepTab(dir) {
@@ -2434,6 +2190,9 @@
       activateTab(TAB_ORDER[nextIdx]);
       window.scrollTo({ top: 140, behavior: 'smooth' });
     }
+
+    renderHeroSheet();
+    document.getElementById('bondForm').addEventListener('submit', submitBond);
 
     document.getElementById('astroForm').addEventListener('submit', function(e) {
       e.preventDefault();
@@ -2445,13 +2204,15 @@
       const result = computeAstroQi(nama, hanzi, tanggal, tempat, document.getElementById('inputJam').value, document.getElementById('inputTopik').value, document.getElementById('inputGender').value);
       renderDashboard(result);
       activateTab('surat');
+      const setuju = document.getElementById('inputSetuju');
+      if (setuju.checked) saveWithConsent(result);
+      setuju.checked = false;
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
     });
 
-    renderProfileHistory();
   </script>
 </body>
 </html>

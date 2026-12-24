@@ -220,6 +220,9 @@
         radial-gradient(at 85% 90%, rgba(46, 94, 78, 0.18) 0px, transparent 50%);
       border-color: #3A4641;
     }
+    @media (max-width: 639px) {
+      header > div > div:last-child, #headerActions { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-jade/20 selection:text-ink">
@@ -302,7 +305,7 @@
           <div>
             <h3 class="font-serif text-base font-bold text-ink">1. Shio</h3>
             <p class="text-xs text-muted mt-1 leading-relaxed">
-              Arketipe karakter &amp; kebutuhan inti <em>inner child</em>.
+              Karakter dasar, kebutuhan utama, dan pola saat tertekan.
             </p>
           </div>
         </div>
@@ -320,7 +323,7 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-serif text-base font-bold text-ink">2. Bazi (3 Pilar)</h3>
+            <h3 class="font-serif text-base font-bold text-ink">2. Bazi (4 Pilar)</h3>
             <p class="text-xs text-muted mt-1 leading-relaxed">
               Keseimbangan 5 elemen, emosi, &amp; penyeimbang (<em>Yong Shen</em>).
             </p>
@@ -472,14 +475,28 @@
               type="date"
               id="inputTanggal"
               name="tanggal"
+              min="1901-01-01"
               required
               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
             />
           </div>
 
           <div>
+            <label for="inputJam" class="block text-sm font-medium text-ink mb-1.5">
+              4. Jam Lahir <span class="text-xs font-normal text-muted">(Opsional, tetapi membuka pilar ke-4 dan 12 istana Zi Wei)</span>
+            </label>
+            <input
+              type="time"
+              id="inputJam"
+              name="jam"
+              class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
+            />
+            <p class="text-xs text-muted mt-1.5">Cek di akta lahir atau tanyakan kepada orang tua. Kosongkan jika tidak tahu.</p>
+          </div>
+
+          <div>
             <label for="inputTempat" class="block text-sm font-medium text-ink mb-1.5">
-              4. Tempat Lahir (Kota/Kabupaten) <span class="text-cinnabar">*</span>
+              5. Tempat Lahir (Kota/Kabupaten) <span class="text-cinnabar">*</span>
             </label>
             <input
               type="text"
@@ -518,12 +535,76 @@
               <option value="Balikpapan"></option>
               <option value="Makassar"></option>
               <option value="Manado"></option>
+              <option value="Palangka Raya"></option>
+              <option value="Samarinda"></option>
+              <option value="Mataram"></option>
+              <option value="Kupang"></option>
+              <option value="Ambon"></option>
+              <option value="Jayapura"></option>
+              <option value="Sorong"></option>
+              <option value="Manokwari"></option>
+              <option value="Ternate"></option>
+              <option value="Banda Aceh"></option>
+              <option value="Jambi"></option>
+              <option value="Bengkulu"></option>
+              <option value="Bandar Lampung"></option>
+              <option value="Pangkal Pinang"></option>
+              <option value="Tanjung Pinang"></option>
+              <option value="Serang"></option>
+              <option value="Cilegon"></option>
+              <option value="Cirebon"></option>
+              <option value="Tasikmalaya"></option>
+              <option value="Sukabumi"></option>
+              <option value="Karawang"></option>
+              <option value="Tegal"></option>
+              <option value="Pekalongan"></option>
+              <option value="Purwokerto"></option>
+              <option value="Magelang"></option>
+              <option value="Kediri"></option>
+              <option value="Madiun"></option>
+              <option value="Jember"></option>
+              <option value="Banyuwangi"></option>
+              <option value="Sidoarjo"></option>
+              <option value="Gresik"></option>
+              <option value="Singkawang"></option>
+              <option value="Pematangsiantar"></option>
+              <option value="Binjai"></option>
+              <option value="Kendari"></option>
+              <option value="Palu"></option>
+              <option value="Gorontalo"></option>
+              <option value="Tarakan"></option>
               <option value="Singapura"></option>
               <option value="Kuala Lumpur"></option>
               <option value="Taipei"></option>
               <option value="Hong Kong"></option>
               <option value="Tokyo"></option>
             </datalist>
+          </div>
+
+          <div>
+            <label for="inputGender" class="block text-sm font-medium text-ink mb-1.5">
+              6. Jenis Kelamin <span class="text-xs font-normal text-muted">(Opsional, menentukan arah siklus 10 tahun Zi Wei)</span>
+            </label>
+            <select id="inputGender" name="gender" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
+              <option value="">Lewati</option>
+              <option value="wanita">Perempuan</option>
+              <option value="pria">Laki-laki</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inputTopik" class="block text-sm font-medium text-ink mb-1.5">
+              7. Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(Opsional, tidak disimpan)</span>
+            </label>
+            <select id="inputTopik" name="topik" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
+              <option value="">Tidak ada yang khusus</option>
+              <option value="arah">Bingung menentukan arah</option>
+              <option value="hati">Soal hati / hubungan</option>
+              <option value="kerja">Pekerjaan / karya</option>
+              <option value="uang">Keuangan / rasa aman</option>
+              <option value="keluarga">Keluarga / rumah</option>
+              <option value="lelah">Lelah / butuh jeda</option>
+            </select>
           </div>
 
           <label class="flex items-start gap-2.5 p-3 rounded-xl bg-jade-soft/50 border border-jade/25 cursor-pointer text-xs text-ink">
@@ -543,7 +624,7 @@
         </form>
 
         <p class="text-[11px] text-muted text-center mt-5 leading-relaxed">
-          Semua perhitungan berjalan 100% lokal di perangkat Anda. Tanpa jam lahir, Bazi dihitung dalam <strong>3 Pilar akurat</strong> dan Zi Wei Dou Shu menggunakan titik referensi transparan <strong>Jam Wu (12:00)</strong>.
+          Semua perhitungan berjalan 100% lokal di perangkat Anda. Tanpa jam lahir, Bazi dihitung dari tiga pilar dan bagan Zi Wei tidak ditampilkan.
         </p>
       </div>
 
@@ -605,13 +686,16 @@
 
       <nav class="no-print sticky-tabs mb-4 overflow-x-auto no-scrollbar">
         <div class="inline-flex sm:flex flex-nowrap gap-2 min-w-full sm:min-w-0">
-          <button data-tab="shio" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="surat" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">心</span> Surat Untukmu
+          </button>
+          <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
             Shio
           </button>
           <button data-tab="bazi" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><line x1="8" y1="6.5" x2="8" y2="17.5"/><line x1="16" y1="6.5" x2="16" y2="17.5"/><circle cx="12" cy="12" r="2.5"/></svg>
-            Bazi (3 Pilar)
+            Bazi
           </button>
           <button data-tab="ziwei" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-xs sm:text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="M12 6.5l1.2 4.3 4.3 1.2-4.3 1.2-1.2 4.3-1.2-4.3-4.3-1.2 4.3-1.2z"/></svg>
@@ -635,7 +719,8 @@
       </nav>
 
       <div class="space-y-6">
-        <div id="panel-shio" class="tab-panel fade-in"></div>
+        <div id="panel-surat" class="tab-panel fade-in"></div>
+        <div id="panel-shio" class="tab-panel hidden fade-in"></div>
         <div id="panel-bazi" class="tab-panel hidden fade-in"></div>
         <div id="panel-ziwei" class="tab-panel hidden fade-in"></div>
         <div id="panel-wuge" class="tab-panel hidden fade-in"></div>
@@ -648,7 +733,7 @@
         <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-xs sm:text-sm font-medium text-ink hover:bg-gold-soft transition disabled:opacity-40 disabled:pointer-events-none">
           ← Sebelumnya
         </button>
-        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 7</div>
+        <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 8</div>
         <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2.5 rounded-xl bg-jade text-ivory text-xs sm:text-sm font-medium hover:bg-jade/90 transition disabled:opacity-40 disabled:pointer-events-none shadow-sm">
           Berikutnya →
         </button>
@@ -888,7 +973,188 @@
   </script>
 
   <script>
-    const BASE_YEAR = new Date().getFullYear();
+    const LUNAR_PACK='14.0.251 u.8.4ia 1d.0.1g2 11.0.2w5 r.5.4ei 19.0.18r y.0.23f n.4.47q 16.0.12i v.0.28p l.2.4lu 13.0.1g2 s.6.5d1 1b.0.279 10.0.217 o.5.42z 17.0.j1 w.0.12j m.2.295 14.0.2p5 u.7.5ua 1d.0.2vm 12.0.2lh q.5.571 19.0.21i y.0.ja n.4.4ad 16.0.1ck v.0.2w9 l.2.61e 14.0.2vm s.6.2li 1a.0.10r z.0.21j p.5.3p2 18.0.28q x.0.1ck m.3.2x5 15.0.1ft u.7.4gj 1c.0.237 11.0.10r q.6.21n 19.0.23x y.0.12i n.4.5ed 17.0.2as w.0.289 k.2.58z 13.0.239 s.7.46l 1b.0.112 z.0.23x p.5.4a2 18.0.14i x.0.2p1 m.3.5sa 15.0.2mi u.8.239 1c.0.23b 11.0.11y q.6.245 19.0.251 z.0.1ci n.4.2w5 16.0.2w5 w.0.18q k.3.2hj 13.0.23f s.7.47u 1b.0.12i 10.0.295 q.5.4lu 18.0.28i x.0.279 m.4.4ej 15.0.217 t.8.42z 1c.0.j1 11.0.12l r.6.295 19.0.2p5 z.0.2oi o.4.5r9 17.0.2lh v.a.571 1e.0.21i 13.0.ja s.6.14l 1a.0.1cl 10.0.2w9 q.5.61e 19.0.2vm x.0.2li m.3.21i 14.0.21j u.8.446 1d.0.nu 11.0.1cl r.5.4i1 1a.0.1ft z.0.1ar n.4.46j 16.0.10r v.0.21n l.2.47u 13.0.12i s.7.5ed 1c.0.2as 11.0.289 p.5.58z 18.0.239 x.0.10t m.4.23x 14.0.245 u.9.4a2 1d.0.15e 12.0.2p1 r.6.5sa 1a.0.2mi z.0.2hh o.4.46m 16.0.11y v.0.245 l.2.4aa 14.0.1ci s.6.2w5 1b.0.1et 10.0.18r p.5.2hj 18.0.2i3 x.0.122 m.3.252 15.0.295 v.b.4lu 1d.0.28i 12.0.279 r.6.56z 1a.0.217 y.0.x7 n.5.123 16.0.14d w.0.296 l.2.5ea 14.0.2oi t.7.5r9 1c.0.2lh 10.0.21h p.5.431 18.0.xi x.0.14l m.3.2p6';
+    const JIE_BASE=[7324,49791,92662,136191,180420,225292,270540,315772,360600,404759,448120,490856];
+    const JIE_PACK='000100021j2z3m3b250e0000000000041p373v3h290i05080a0908081p323k341w0800070e0e0b091n313n3a240h070d0i0i0f0d1s363t3h2b0m0a0e0j0l0k0j1y3a3s3d260h060b0g0k0l0n233g3y3j2b0n0e0k0q0r0o0n213c3u3f290n0f0m0r0q0m0j1w393u3h2a0m0c0i0m0n0k0j203f413n2g0p0e0k0q0s0r0o1z383p39220e050d0l0n0l0i1s323l38250k0b0g0i0i0e0c1q323o3c290n0e0i0k0i0d0b1p2z3h321w0b040b0g0f0b081l2x3g321x0d080i0p0n0f071g2p392x1u0b070h0o0n0f071e2m362v1t09020a0g0i0e0a1l2u3d311y0e080g0m0o0l0g1o2t362p1l03010c0k0l0g0b1j2q362r1p07050f0m0k0e091k2v3g33200f0a0j0q0p0j0e1o2x3f2z1u08020b0k0m0j0e1o2x3g34210h0c0m0s0r0k0d1k2s3c32230m0i0r0w0t0k0c1k2s3b32240n0j0r0u0r0j0c1n2x3i38290t0r1116130u0j1o2u3a2w1w0i0k0z18160v0i1k2o352u1w0j0k0x16140u0j1m2s3b33250q0p101818100q1u2x3a2v1u0e0d0q10110w0n1s2v392u1t0f0h0w14120s0h1m2q362t1t0g0i0w14110q0e1i2n332r1q0a090l0u0t0k0a1h2o372x1w0g0e0q0y0z0q0f1h2j2y2m1m08090n0v0v0l08192b2r2h1l0a0b0m0r0m0b00152b2u2n1t0h0j0u100v0i061b2f2u2h1j080b0q0y0v0j05162a2q2g1j090f0x16110m0413262o2h1o0g0m131d1a0v0d19292p2g1m0c0g0v15140t0f1f2g2w2n1t0k0p151e1e130p1n2l2w2i1m0f0n171i1g140n1k2i2u2i1m0e0m141d1a0w0h1i2l322t1y0o0t1a1k1i160r1r2r352r1s0g0k121d1e140p1m2m302p1s0j0o151e1b0y0h1f2f2w2p1x0q0w1c1j1e0z0h1f2f2u2l1s0k0q151b160r0b1b2d2u2l1s0m0u1b1l1g0z0f1b292n2d1k0f0q1c1n1j120f16222f261f0a0k131e1a0t0812202h2b1m0h0q181h1e0z0h1b272i261c060g101c1b0y0f19242e2219050i131e190r06101x2c241e0b0n191j1e0v0913212f251c060f0z1a180s0812212g281g0b0k141g1e0z0d15202d251f0c0o1a1l1i120f161z2b231f0e0p181g1a0s07111z2f2a1n0o101k1s1k120g1a272k291i0h0v1j1v1q170j19232f261f0f0v1l1y1t170g141y2e291o0p141t25211h0q1e272j2b1m0m0y1k1w1t1d0q1g282j2b1m0m111o1z1w1e0q1f272g261h0j101r25211h0r1e252e241f0f0u1i1u1o140e141z2e271j0j0x1k1w1r180j19222f251e0d0q1e1s1p160h141u251w18090o1b1n1g0v030q1j1x1u1c0i0z1m1v1m0z070u1n201t180c0s1g1p1h0v030q1j1v1p13080s1i1v1o10050p1f1q1k10070t1o251z1b0e0u1h1q1k10060q1h1v1q14090s1h1t1o160d0x1n201v1b0k151t211r150a0v1o23201g0o191v211q12080u1o231w190e0y1o201u1b0i141x2c251h0n171z2b241g0j111s27221h0o191z2a231h0l121t28231i0n151t241z1h0o19212f291l0p171u231y1g0o181y29201b0f0z1p211y1i0s1e242e241d0i121r221v1c0l18232i2b1k0l111m1v1o150e131z2e261d0a0n181k1i150i17212h291i0h0v1g1q1l150f121v2a241g0j0y1h1n1g0y080y1t28221c0d0q191f190s060z1x2e271g0g0t1c1j1b0t040u1q261y17070m171h1c0v050u1p261z1a0b0r1c1l1f0x060v1r28241g0h0u1d1j1c0v060w1r251x15040h111c1b100f17212d231a090o1b1m1j140i19242i291g0f0t1f1n1i130g19272n2f1k0f0o161f1d110i1d2f2x2q1w0q0x1d1l1i160l1e2b2s2k1s0o0x1e1l1i160m1f2c2s2l1t0s141l1q1j150l1g2g2y2r200x171n1q1h110g1c2c2t2j1o0i0r191h1d110j1e2e2v2l1q0k0u1e1n1k150i1b292r2k1r0n0x1e1l1f110e16252m2f1m0g0m1016140u0d1a2a2q2h1m0g0m1118150v0e1a282m2a1e080g0x14110r0b18272m2b1e070f0v110x0m0514282t2l1o0g0k0x120x0l0313262q2h1j080a0m0t0s0l0716282q2h1l0d0i0w13110r0b18292r2j1q0k0r1418110p09172a2t2l1p0h0k0w100v0m0a1c2h312r1u0k0p1218150w0g1f2h2z2q1t0k0p141a180y0h1f2g2y2p1t0k0p1319160x0h1g2j332w200s0v171c19100m1m2o342s1t0h0k0v12120y0o1p2s362s1r0f0j0y1616100o1q2u3a2z1z0n0q1318150w0j1m2s3c32200j0g0o0s0r0m0d1k2s3f36240o0l0s0x0x0t0j1m2r3a31220o0n0v0x0u0o0e1h2m352v1x0m0l0t0t0o0g061c2l362y200o0o0v0w0q0g051b2k352u1t0e0c0l0o0m0f051a2h312q1p0a0a0m0s0r0k08192f2z2r1t0g0h0r0v0t0l081a2f2z2p1p0a060d0f0f0d061d2k332r1p09070g0l0n0m0g1m2r372t1p0a090j0o0o0l0e1l2s3a2x1s0b080f0j0i0e091j2v3i37230k0e0k0n0m0j0d1n2y3l3a250k0c0g0i0j0k0g1p2z3k39260n0h0n0q0p0n0i1r303l3c2b0w0s0y0y0u0p0i1r323p3f2c0s0l0o0n0j0g0d1p323q3f2a0q0j0p0r0r0p0j1s323p3e2a0s0m0t0w0v0r0k1q2z3k3a280q0j0m0n0l0i0c1l2w3i39270p0i0l0m0m0l0h1r303j36200f080c0e0f0g0f1q2z3j331w0a040a0e0f0f0c1o2z3k36200f090e0h0h0f0b1n313o3c240e0100000103041i2x3l3a220d00000205090a1m2y3k39230h08090a0a0b0b1o303l38230h0706030000001h2x3l3a240h0708070606061n33';
+    const STROKE_PACK=`1227222=333334>44A4;555455=B8<6666678D8<12:34444B578A:1234<55C@111222333>=34:555?666<789:1112933;@4444:566666666<=78888889999:;;;<===1234878233A3<445445668778882344666;7:78899999@:<A==DE22333?44444=>4444444;4484:5555555555555555555555?5:5666666666?6666666666666666666666666666666<A>==66<;=969=::<66>7677777777777777777777777777777777777777G777777777777777=7=777888888888888888888888888888888888888888888888888888888898898>;;>?@8?@99999999999999999999999999999999999999999999999999999999@9F:E:9?::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::=;::=:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;=;;;;;;;;;;;;;;=;;>A<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<?F<@BE====================================>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>?>>???????????????????????????@@@@@@@@@@@@@@@AAAAAAAAAAAA@ABBBBBBCCCDEEEEFFGH834445666666777777788889999D:;;;<<=>@E23468984644G66C?7888<:?:C==@F24444485555667899::;244?59=7899:::::::;>@2555<66?86977777:8888<999<:>::<:::::=;=<<<<<=>????@@A<333>555666=7@8<;<<>>265555A689K2223344445555:6666>66666?9:<7777777777777777:9888888888889888?8?<8@9999999999999;?:::::::::::::::::::::?;<;;;;;;;;<<<<;=========>>>>>???????????@@@@@ACEEGG23D@55;?66666;77777777A9<78888888888=99999999999@::::::;;;;;;;;><<<<=========>>>>>>?????@AAACD234444444455555678889:;;<<=?245;;255556666777;999::;;>=>>>?@ACD24;B89;;;:333444455656>868888<?99;<E244555@7?888;23?455566779788889999;:==?44I@55?6A>977B7888<99B999::::;;<C<<=<?>==>>?=>??ACN244455566@8;;;;<IH2344B4455<678888G;9999::F@B3555555555555>55555?=5>555?566P6<666666666666666A676=7777777777777777@777F77;7777777777777777777777777777777777?F7>C::97==88888888888888888888888888888888888888888888888888<888888888C8A8?9999996999@999999999999999D99999999999999999999D999;@?>@9C9@99A@9<:::::::::::::::::::::::::::::::::::::::=:::::::::::::::::::>:=::?;=:<:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;;;;;;;;;;;;;>;;;<=EE>F;;;?;;;?;<<<<<<<<<<<<<<<<<<<=<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<?<<<<<>D============================================E=======@==>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>??>>>D>>>?????????H???????????????????????????????>?>????????B?@@@@@@@@@@@@@@@@@@@@@@?@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBEBCCCCCCCCCCCCDDDDDDDDDAEEEEEEEEEEFFFFFFFGEFGGHHHIIL35554566666>6777777777=777777<;8888888;>99:::::=;;;;;<<<;<=====>>>>?@@FJ3445=555566666666666666666B<77777777777777777777C7777777=77;@CH=??88888888888888888888888888888888888CCC88889999999B9999999999999999999@99;9>9;9?9@=9<9::::::::::::::::::::::::9:::::::::=A<:;;;;;;;;;;;;;;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;>;;;?<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<=<<<<<=<<I<<=========================================>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>A>>??????????????????????????????@@@@@@@@@@@@@@@@@@@AAAAAAAAAAABBCCCCCCCCCDDDEGGHI34577A77<99<;=<<<=>>??@34;67<99378<::>BCBF355566688:;;<>>>>?3344444555555@666=7>667777>98888888:@8899999989?::::;;;;;<<<<<====>>>>?@@BFH35556666666666666667;=77779777777777777777777777777777?>?8888888888888888888888888888888888888888888899999999999999999999:99999999999969999999999;;??F:::::::::::::::::::::::::::::::::::;:::::<:?;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;?A?B<<<<<<<<<<<<<<<<<<<<<<<<<=<<<<<<<<<<<<<<<<<<<<<<<<<=<<?<<===============================<==@=A>>>>>>>>>>>>>>>>>>>>>>>>>>>>@>?????????????????????????????@@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAA@AAABCBBBBCCDDDDDDDEEEFFFGHH333345666:777778888888@899F:::;;;<;==>>>@@AACDDF3>555666667777777778888888888D>8C?99999:99@::::::::::::::::::?>;;;;;;;;;;;<<<<<<<<<<<<=======>>>>>>>>>>>>?<????@@AACCCDE3>6<?77>899:::;;;;<<<>?34455>566>8899><==>33466<77777899<<==A?AA94455>7777?:88888;899999:::::::::;;;;;E<<>>>??A?ABBCEH34634555556666666A6=:6777777777977777777>;:7<:7888888888888G888A888888888888888;8D888@@8999999999999999999999999999:9??;F9::::::::::::::::::::::::::?;@:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;>;;;<<<<<<<<<<<<<<<<<<<<<<<<<=<<<<<<<<<<<<<A<?<<>=========================>>>>>>>>>>>>>>>>>>>>>>>>???????????????????????@@@@@@@@@@@@@@@@@AAAACAAAABBBCCFDDDDDDDEFEEFFFFFGFGGG323667:;;?3555?6799:==33347899999:<344?555966:777777<;8888888C888?999999999;<::::::A::A;;;;;;;;;>><<<<<@<<<<<><======?>>>>>>>>>?>??????????@@@@AAABBBCD3566888=3459<?5555=6?777877777C?7:A8887?8888C?9999999:::::::::;;;;;;;;;;;;><<<<<<<>=====<==>>>>>>>>>>>>????????????@@@@@@BCCDDDEFI367788999:34<5;<77899:?345666==3444556666777;8888A8888:9999F::::;;;;;?;<<<<====>>>????@@ABFG33B=8@9;<==@@BBJJ377799:F;;;;<=>>?F36677777?88888888:999999999::::::9;;;;;<;;;;;;;;;<<<<<<<<=====>?>>??????@@AACDDE445A66667777E77777777777778888888888?8888888888888888888888>8D>?@?<>999999999999999999999@999999999999999999999999999999AB99A:::::::::::G:::::::::::::::::::::::::::::::::::::::A::<:?B>===;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;>D?;@<<<<<<<<<<<<<<<<<<<<<<<<<<G<<<<<<<<<<<<<<<<<<<<<<<<<<<<F?C<@=?@?================================================>===@=@>>>>>>>>>>>>>>>>>>>>>>>>C>>>>>>>>>>>>>>>>>F??????????????????????=????@???????????????????????????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAABAAAAAAAAAAAAAAAAAAAAABDAABBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCDDDDEEEFFFFGGGHHILL4558666A6777888>@:;;;;<<======<>>>>>>???@?ABAF44457778888999::::;<<444576@666667777777787777777;7C<<=888C88888889888888888888888888888888888888888@9888??<>8E<9999999999999999999999999999999A9999999999999999999999999B99D=9AEB@A::::::::::::::::::::::::<:::::::::::::::::::::::?G<AA;@A@<B=@:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;@>;A=>;<<<<<<<<<A<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<=A?<<C@<?<?<=======?=======================================================I>@EB?==H>>>>>>>>>>>>>>>>>>>>>>=>>>>>>>>>>>>>>>>>>>>@>>>>>>>>F>>>>>>>>>FCC>B>G???????????@?????????????????????????????????????????????E@@?@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@C@CC@FAAAAAAAAAAA@AAAAAAAAAAAAAAAAAAAAAAACBBBBBBCBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDEGEEEEEEEEFFFGGGGGGGHGGHHHHIIJ469<@446677777888999999::::::?;;;;;;;;;;;;;;A<<<<<<<<<<<<<D<==<==?>>>????????@@@@AAABCDD478:A;;;;<<=ECEG:7::;;<==>>@A45888;99;B<<==>?@AABI48889999::::::;;;:;;;;;<<====>>@@ABCCCD<59;=45B66666666777777:C=88888888888888888888888888888888@999999999999999999999999999?999999;DG9::::::::::::::::::G@@==;;;;;;;;;;;;;;;;;;;<<<<<<<<<<<<<<<<<<<<<<<<?<=============<========>>>>>>>>>>>>>A>???????????????@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAABBABBCCCCCCDDDDDDEGGGHHI45667789:;:;;;<<<<<=>>@E468888999;::::;;;;;;<<<<=?>@@BBD4455555;5666666666@66666;6BF7777777777777777777777777777>;777877=>888888<8888888888888888=88>8888888888888888888888888?888?<8D8;<8>=8;9999999999999999999999999999999999999999999999B999B9999999999999999999999999999A99;999999?<CD<D9CE9@::::<::::::::::::::::::::::::::::::::?::::::G:::::::::::::::::::::::::::::::::<@=A>@@A??@;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;>;;;;;;;;;;;;;;;;;;;;;B;<?A;L<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<?<<<<<<<<<<<<<<<<<<<<<<<<<<<?<C?<?<G<<<<<<@<@?=============================================================================?=======I>=DCE>==>>>>>>>=>>>=>>>>?>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>AB>>>BD>???????>????????????????????????????????????????????????????????????????@???>A?E@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@C@@@@@@@@@@@C@@?@@@@C@@CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDCDCDDDDDDDDDFEEEEEEEEEEEEEEFFFFFFEFFGGGGHHHIIIIIIJJLL46F8B88?999:::::::;;;;;;;<<<<<<<=========>>>>>??????@@@@@@@AAABBCF4567888899::<<====>??@B456E8888899999?:::<;;;;;;>A<<<<<<@==>>>>B?????@@@@@AAABCCE4?99:;;;;<<====A>>??@@CG44567788=4;999BA477889A:::::::::;;;;<<<<<<?<=======>????@@@@CAAABCFJ45568:5666778889999;::::::<;;<<<<<=>>4455554666666666666=6?77777777777777777777777777=88888888888888888878:8888888888@88888888888888888888888888>888F?D<>=@?99999999999999999999999999999999999999999999999:999B99999999999<99999999999ADD9CC@A;::@:::::::::::;::::G:::;:::::::::::::::::::::::::::::::::::::>::::::;:<?@=>A=:ABC?=?A@B;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;=;;;;;;;;;;;;<;B;@<?@=>=?;@@?B<<<<<<<<<<<<<<<<<<<<<<A<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<=<<<<<<<<<?C<?A<<?<C?==<==============>==========================================================================<=========J>=B=@=C??=====>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>=?>>>>>>>>>>@>>?>>>?PF?C>CBK>BGA????????????????????????????????@???????>?????????????????????????????????????????@????????DD???E?B@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@D@@@@@@@@@@@B@@@@@@@@@@@@@@@@@@@@@@@@A@CE@AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@DDABBABBBBBBBBBBBBBBBBBBBBBBBBBBBBDBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEEEEEEFFFFFFFFFFFFKIFGGGGGGGGHHHHIIIIIJJKKKLLPQ44>6@66667HE77777777A=88888868D888888888888@88888=>899999999999999999999999999A99=@999CE;:::::::::::::::::::::::A:::=::::::=@@A:@B?:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<=@;B<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<==========================>==================<=====>====>=>>>>>>>>>>>>>>>>>>>>B>>>>>>>>>>????????????>???????????????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBCCCCCCCDCCCDDDDDDCDDDEEEFFFFFGGHIIILMQ4488999=<>?B4=8:=49;>489:=>?A4899<<C=====>>???C4<44666777778?88888899999999;::::D;;;;;<;<<<<<<<<C<======>>>>>>????@@@@ACCCCCCDDFHK44566777778C==88888888888888;99999999999999999999BB:::::::::::::A;>A<?>;;;;;;;;;;;;;;;;A<<<<<<<<<<C<<<<<<E<<<<<<<<<<<G========@@?=D===========>>>>>>>=>>?>>>>>>@??????????@@@@@@@@@@@@@@@AAAAAAAADBBBBBBBCCCCDDDEEFFGHHH59:;;56466777A8888888C>?999999999999999999>B<?::::::::C:::::::::::::::::::::=E;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;B;><<<<=<<<<<<<<<<<<<<<<<;<<<<A@?<<<==========>=============================D>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>???????????????????????BC@@@@@@@@@@@@@@@@@@@@AFAAAA@AAAAAAAAAAAAAABAABBBBBBBBBBBBBBBBCCCCCCCCCCCCCCDDDDDDDDDEEEEEEHFFFFGGGHI58::;=@CFH57889999B@999:::;;;<<<<=====>>>>>???@@@@@AAAABBBCE589;;==59:;;<<<>5567799<55555=67777<788888888>99999999999999:::::::::::::;;;;;;;;;<<<<<<;><<C======>>>??@@@AABCCDFF58:<<>>5777DA8888888>B>9999999999E@?>::::=:::::9:::::::::::::G<;;;;;;;;D;;;=<<<<<<<<<<<<<<<<<A<>A========C================A@>>>>>>>>>>>>>>>>?@??????>???????>??CH@@@@@@@@@@@@@@@@@@FFAAAAAAAAAA@AAAABBBBBBBBBBBBBBBECCCDFDDDEEEEHFFFGGHHJLN58999<<566777789999:::::;;;?<<<<<===?????@@@AAAABBBCDDEG58:?><<=>>>>?@ABD5778999999::::::=H>;;;;@<?<<;<===>>>>?@@@AAABBD5788888899999999999999999999999@::::::::::::::::::::::::::::::E;;;;;;;;;;;;;;;;;;:<=<<<<<<<<<<<<<<=B===============>============>>>>>>>>>>>>>>>>>>>>>>>>A???????????@?@@@@@@@@@@@@@@@@AAAAAJAAAAAAAAAAAAAABBBBBBBBBBBCCCCCCCCDDDDDEEEEGHJHIIJ59:<<=I5788999:;A<<=AACD577A8888888DD>?99999999999999999999@<99<9>:::::::::::::::::::::::::::::DE::D:B<;;;;;;;;;;;;;;;;;;;><A;?A;<<<<<<<<<<<<<<<<<<?<<<<<<@<<======>==============C=============@@>>>>>>>>>>>>>>>>>>>=H>>>>>>>>???????>????????????????????????@@?@@@@@@@?@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBCCCCCCCCCCCDDDDDDDDDDDEEEEEEEEFGGHI55B788888?9999999999>:::::::::::::::::::C;;;<;;;;;;;;><<<<<<<C>============A=>>>>>>>>>>>>>>>>>>>??????????@@@AAAAABBBBCCDFFGHH599C<=57777788<888899>9999999999:::::::::::::::::::::::@>;;;;;;;;;;;;BB<<<<<<<D<<<<<<<<====================@==>>>>>>>>>>>>>C????????????????@@@@@A>@@@@@@B@AAAAAAAAAAADBBBBBCCCCCCCCDDDDFGHF567?88889999999F:::::::::B@;;?;;;;<<<<<<B>=======@D=>>>>>@???????@@@@@@@@@AAAAAABBCDEEF57788999999?9::::::D;;;<<<<<<====>>@>>@AAABDDF6889999999@<::::::<::::::::<=;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;>;F;I<<<<<<<<<<<<<<<<<<@<<<<<<<<A@C>===========================D==@=G@B>>>>>>>>>>>>>>>>>>F>>>>>>>>>>>>>>>>>>A?FIBB????????????????????=????????@???????B?A@@@@@@@@@@@@@@@@@@@@@@@@@@DFAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@AAA@HABBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCFCDDDDDDDDDDDDDEEEEEDDFFFFFFFFFFFGGGGGGGIHIIIIJJNP6F889999C8999999:::::::::::::::;;;;;;;;;;IE<<<<<;=<<<<<A<<<B=======>>>>>>>?>>=A?????B???????@@@@@@@@@@AAAAAAAAAABBBBBACCCCCDDDFEFFGIK667788889999999999:::::::::::::::::::::::::::::>;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<<<<<<<<<<<<<<=<<<<<<<<<<<<<<<<<<<<<<<<<<<A====================================>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>?>>??????????????????????????????????????@???????????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAACAABBBBBBBBBBBBBBBBBBBBBBBBCBCCCCCCCCCBCCCCCCCCCDDDDDDDDDEEEEEEEEEEEEEFFGGGGHIIIIKKM68999G99:9E99?:::::>::A>::::;:::?;;;?;;;B;@;;;;C=;=<<<B<<C<<<<<<<===B===D=A>>?E>>>A>C>>>A>>>>>>>>>>????K???@B?>????@??A???@@@@A@@EA@@DAAAGAAAEBBBCDCCCI689::;:;<<<>D@AAABBBCCDEFFH>66999D::?;;;;;;;@<===>>>>>>>>???>?D@@@@AAAABBBBICDDDDGII67899999:::;::::;;;;;=<=<========>?????@@BBBCCCCDEE699:::::::;;;;;;;;;;;;<<<<<BC?===>>>>>>>?????????@@@@AAAAABBBBBACCDD646:::;;;<<699999689:::::;;;;;;<=B>>>?A@@@AABBDEFF67899A:::::::::B;;;;;;;;FBD<<<<<<A====>>>>>>><>>>?????BA?@@BAAAAABBBBCDDDDFF64::====>>67888889999999999999999?:::A:::::::::>:::::A:::::::::>?><;;;;C;;;;;;;;;;;;;;;;;;;;;<;;;;;;;;;;D>;F=;<<<<<<<<<A<<<<<<<<<<<<<<<<<<<<<<C<GD?<CI=====?===========================?=C>>>>>>>>>>>>>>>>>E>?>>>>>>>>>>>A>>??????????????????H?????????????B@@D@@@@@@@@@@@@@@@@@@DAAAAAAAAAAAAAAAAAA?BBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCDDDDDDDEEFEEFFFIGHHIII688<>AA67::<<<?@69<<<<=>@6889::;<<=A>?@BC6888:;<>>>??@BC6<=>6899C9:::::::::::D@;;;;;;;;;F<<<<==========>>>>???????@@@@@AAAABBBCCCCCDDDDEFGH67AA6L;>CH66E8888888=99999799999999999999C::::B:::::::::F::::::::::::::::::::::::;:A:::::?F::=>@;F;;;;;;;;;;;;;;;;;;;;;;;D;;;;;;;;;;;;;;;;;F;;;;;;;;;;;;;;;;;;;;=F;A<;==<<<<<<<=<<<<<=<<<C<<<<<<<<<<<<<<<<<<<<<<:<<<<<<<<<<<<<<<<<C<<><<<<<C=BA?BCDB<>?>>>BD@AB??E=====================@=======================================?===>A@?=CBB?E=A=>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>F>>I>>>>>>@A@BD???=??????????????????????????????????????????>?????????????????????????A??????????????@??????B?B?AA??A@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@D@CI@@C@BEAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAGFAFBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCBFBFBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCDEDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGEEEEEEEEEEEEEEEEEEEEEEEEEEFEEEEEFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFGFFGDGGGGGGGGGGGFGDGGGGGGGGGGGGIHHHHHHIIIIIIIIIIJJJJKKKKMOO68<9?:::;;;;;<<<<==>>??@@@AABJB88B88?89999999999A?C?C@B::::<::::::::::::H:::::::D:::::::::::::;=;;;;;;;;;;;;;;;;;;;;;;;;;;;;;G;;;EC<<<<<<=<<<<<<<<<<<<<<<<<<<<<<<I<A=B@D==================================?>>>>>>>>>E>>>>>>>>>=>>>>>>>>>>>>>>>>>>>>>>>>>>=CAB>>??C??????????????????????????????????????????@??A?D?A@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@A@AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAABBBBBBBBBBBBBB?BBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCBCCCCCCCCCCCCBCDDDDDDDDDDEEEEEEEEEEEFFFFFFFFGGGGGGGEHHHHHHIJKKL699::I<<<<EH699:;;;;><<<<=????@@@@H66=999999F:;:::::::::::::::::::::C=?:;;;;;;;;;;;;;;;;;;;;E;;;;;;;;;;;;;;;;F;B;<<<<<<<<<<<<<<<<<<<<=C<?<========================AC@B?>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>??????????????????????A??@@@@@@@@@@@@@@@@@@@@@ADAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBAGCCCCCCCCCCCCCDDDDDDEEEEEEFFFFGGHHHIIIIIG6669;<<=BCCGI79::;;;;;;<<<<9<==>>>>>????@@@@@AAAAABBBBCCCCCDDDEEFFI7I:;;<<EDA>F?@ABC799;;;;;<<=<B=======D=>>>>???C@@AABCCDDDEFFGGI779999999:::::::::::::::::?;;;;;;;;;;;;;;;;;;;;;;;;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<G<========================================EA>>>>>>>>>>>>>>>>>>>>>=>>>>>>>>>>>>>>????????????????????????????????????????????@@@@@@@@@@@@@@?@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCDCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEFFFFFFFFGGGGGGGGGGGHHHHHHIIIJJKKKM7999>C:::H::::D:::A@B<;;;;?;;@;;;C<<<<C<<<<<A<<<<D<===========>=====?===@=E>>>>>>>>>>>>?@?@F????@????????F?@@@A@@A@@@@@H@@@@A@@BKAAAA@AABBBFBCCCHCCKEDH7:;;;=>?AAABCFG7::;==???ABDIKL78:;;;;;;<<<<=====>>>>@@@DAAAAABBDC7:::;;<<<<<<=======>>>??@@@@AAABBBCIK7999::::;;;;;;;;;;<<<<<<<<<<<<<<<<<<<=============>>>>>>>>>>????????????????????@@@@@@@@@AAAAAAAABBBBBBBBCCCCCCCDDDEEEEEFFFFGGHI7999::;?;?;?;;;<A<;<?<<<<<<<<<<=B==<==E==E>>?>?@EF??E????@@BAAABFCCCDDH7;;<==@>@@@A77999>>::;;;;;;;<<<<<<<<<<<A=========>>>>>>??????????@@@ACCCCCDEEJJ79:::D;;;=;;;;;;EA<<<<<<<<<<<<<<<<<B<<<<<<<F======================?DCBG=E>>>>>>>>>>>>>>>>E>>???????????????????????????B@F??F@@@@@@@@@@?@@@@@@@@@@@AAAAAAAAAAAIBABBBBBBBBBBBBBBBBBBBBCCCCCCBCFCCCCCCCCCCCCCCIBDDDDDDDDDEEEEEKFFFFFFFGGGGGJHHHHIIIIIJJLKK7:;;B<==>>>???????@@ABBCCCCDEHK7899::::::::;;;;;;;;;;;;;;<<<<<<<<<=<<<<<<<<<<<<<<<<===============>>>>>>>>>???????????????????????@@@@@@@@@@@@@@@AAAAAAAAAABBBBBBBCCCCCCCCDDDDDDEEEEEFFFGGK789:::B;?;E<<G<<<<<F<>===C====>>?????????@@@A@FAAABCC7<<CE=>>>?@@@@E@DBCDE7:=?C7789F999C@::C:::::@D:;;;;;;@;;;;;;;D>;?A@>C<<<<<<<<<E<<;<<<<<<>==============B======CA>>>>>>>A>>>>>>>>>>>>>>>>>>>J>???????????????????J@@@@@@@@@@@@@@@@@@@@@@@@@@@CAAAAAAAAAAAAAABBBBBBBBBBBBCBCCCCCCCCCDDDDDDDDDCEEDFFFGHJJ79C:::::::::F;;;;;;;;;;;;;;A<?<<<<<<<<<<ADC===================>DC>@>>>>>>>>>>>>>>>>>>JA????????????????C@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAABBBBBBBBBBBBBBCCCCCCCCCCCCCDDDDDEEFFFFFGGHJHIIIJJ799:::::::;;;;;;;;;;A;<<<<<<<C==========B>>>>>>>>>>>KJH?????????????@@@@@@@@@A@AAAAAAAAAAAAABBBBBBBBCCCCCDDDDDDDEEEGHHHHIIJJK7<;<DD=9;<B8899::::::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<=======================================================================F>>>>>>>@>>>>>>>>>>>>>>>>>>=>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>K>>>?????????????????????????????????????????????????????????????????????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@A@@@@@@@@@@@@@@@@@@@@@C@@@@@@@@A@AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDEDDDDCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEEEEEEEEEEEEFFFFFFFFFFFFFFFFFFFGGGGGGGGGGGGGGGGGGFHHHHHIIIIIIIJJJJJJJKKKKKLLLMM899:::::;;;;<;;@;A;<<<<=<<A<?@<<I<<B=<<<<<<=@=========K=====E==G=========E>>>>?@>???D>E>?>>BA>>?>>D>C>>>>@>>>C>D>>>FD??@?CC?B???A??D?????DD?????@@AA@A@@@@@@@@K@@@G@@@@@@A@@@A@ACAAAAAABAAAAACBDACBBBJLEBBBBBBBFBCCCCCCCCCCCDLDDGDIDJCDFEEEEEFGGII88;<=@DF8899:::;;;;;<<<<<<<<<<<<<=========>>>>>>>>>>??????????@@A@@@@@@@@@@@AAAAAAAAAAAAABBBBBBBBBCCCCCDDDDEEEEEF89:;;;;B<A<<<<<<=?>>E>?B>>>?K??A@@@B@@@@DAADAABBBBDE88:A;;;;;<<<<<<<<<<<<<<A@?A==============C@H@?>>>>>>>>>>>?????@???????????FABE@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAEFBBBBBBBBBCCCCCCCCDDDDEEEEEEFFFFFFFGHIA@A8:::=C;;<<<<<<><======B>>>?@@ABBBBBBBBBGCCCEHHL8;;;<<<<<<<H==========C>>F???????G?@@@@@@@@@@@@@AAAAAAAAABBBBBCCCCCCCHDDDDDDDEEEEEEEFFFFFGHHHHHHHIJKKKKMW88?B==>>@?@@B8<?C99>G@EG9;<<<<<<<========>>>>>>>>>>>>>??????????FE@@@@@@@AAAAAAAABBBBBBBBBBBBBJBCCCCCCCDDDDEEEEFFFFGGHHHJN9<>>???@AAABBBBBDCCCCDEEFHH9<>ABCC9=?@AC9=C>>@BBCCDDDG9;;;<<<<<==========>>>>>>>?????????@@???????@@@@@@@@@@@@@@@@@BAAAAAAAAAAAABBBBBBBBBBBCCCCCCCCCDDDDDEEEEEFFFGGGGHIIKK9;;<<<<==E======I>>@?@@????@@@@@@@ABBBBBBKDCCEEFGHK9<<==>>>>>??@@AABBBCCCCCCDDDDEEEEEEFKK9B>>>ABCCCDEE9EK999;;;;<<<F==========>>>>>>>?>>>>>?????????????G??@@@@@@@@@@AAA@AAAAAAAAAAAABBBBBBBBBBBBCBCCCCCCCCCCCDDDDDDDEEEEEEEEEEFFFFFFGGGIJJLLO9;;<B=C=====A>>>>>?E??????@@@@@@AAAABECCJCDCCDDDEEO9;A9=>>>@@@AAABBCCDEGK:<<=======>>>>>>>>>>>>>>>>>>?????????????????????????@@@@@@@@@@@@@@@@@@BAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEEFFFFFFFFFFFFFFGGGGGGGHHHJJJJKKKKLLMN:<===E>>J?????D????G?F@@FF@@@NMAGAAABBBBBFECDCDCEDDDEEEFHKKK:<=====>>>??????@@@@@AABBBCCCEDDDDDIHEEEFGGGGHIJ::>?BFG:<==>>>>>>>>??????????@@@@@@@AAAAAAABBBB@BCCCCCCCDDDHEEEEEFFFFEGGGHHIK:>?@BDFHHK:KM:@ABECDEEF:=>>>>>????HABBBBBBBDEEEEFFHHH;====>>>>???????????????????????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAA@AAAAAAAAAAAAAAAAABBBBBABBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDCDBDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEDEEEEEEEEEEEEEEEEFFFFFFFFFFFFFFFFFFFFFFFFGGGGGGGGGGGGGGGGGGGHHHHHHHHHHHHIHHHIIIIIJJJJJJKKMNQ;=>?????@@@@K@@@@@H@@AAAAAADAHIAAACGBNFFBEFBBBBBBCCCCCCCCCCCCFCCHDDIDEDDKDDDDFDDFEEEEEEFFFGFFFFFGGGGIHHHI;<==========>>>>>>???????????????????@????@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@AAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEFEEEEFFFFFFFFFFFFFFFFFGGGGGGGGGGGGGGGGGGGGGGGGHGGGHHHHHHHHHHHHHHIIIIIIIIJJKKKLLLMMNN;=B>>>F?E??@CK@@@@@@@H@GFAAAAAANABBNBBBBGBBCDCCCCCCCCGDDDEDEDDEEEEEEEEFLFFGGGGGHHHIIML;?@CDEEHHE;===??@@@@AAABBBBBCCCCCCCDDDDEEFGHILOQ;;>????@@@AABBCCDFM?C?;>>?BCDH<<@@AAIBBI<?AF<<?@@@@@?AAAAABBJCCDDDDDKGEEEEEFFGGGIJKL<@AC==ABBBCCEGGIIJABI=???@==BBCEEEEGHHI==AAABBBBBBBBCDDDEFFFFGGGFL>@@AACCFGGHHIKT>ABCEG>G?@ABCCCDDDDDDDDDDDEEEEEEFFFGGGGGHHHHHHIIIILLS?ABCDDDDDEFFHH@BCCDEFFFPQ\`@FF@EL@AEFIJJ?@:C9<@EK=45B@2447568CA?=>H=B<:B9877=B=9;?E7??B?79<=@HGKD<ER>?BGHOKMAA:==@@9>F@BBDFFBBB=<=`;
+    const TRAD_PACK='万萬与與丑醜专專业業丛叢东東丝絲丢丟两兩严嚴丧喪个個丰豐临臨为爲丽麗举舉么麼义義乌烏乐樂乔喬习習乡鄉书書买買乱亂争爭亏虧云雲亘亙亚亞产產亩畝亲親亵褻亸嚲亿億仅僅仆僕从從仑侖仓倉仪儀们們价價众衆优優伙夥会會伛傴伞傘伟偉传傳伡俥伣俔伤傷伥倀伦倫伧傖伪僞伫佇体體佣傭佥僉侠俠侣侶侥僥侦偵侧側侨僑侩儈侪儕侬儂侭儘俣俁俦儔俨儼俩倆俪儷俫倈俭儉债債倾傾偬傯偻僂偾僨偿償傤儎傥儻傧儐储儲傩儺儿兒兑兌兖兗党黨兰蘭关關兴興兹茲养養兽獸冁囅内內冈岡册冊写寫军軍农農冯馮冲衝决決况況冻凍净淨凄悽准準凉涼减減凑湊凛凜几幾凤鳳凫鳧凭憑凯凱凶兇击擊凿鑿刍芻划劃刘劉则則刚剛创創删刪别別刬剗刭剄刹剎刽劊刿劌剀剴剂劑剐剮剑劍剥剝剧劇劝勸办辦务務劢勱动動励勵劲勁劳勞势勢勋勳勚勩匀勻匦匭匮匱区區医醫华華协協单單卖賣卢盧卤滷卧臥卫衛却卻卺巹厂廠厅廳历歷厉厲压壓厌厭厍厙厐龎厕廁厘釐厢廂厣厴厦廈厨廚厩廄厮廝县縣叁叄参參叆靉叇靆双雙发發变變叙敘叠疊台臺叶葉号號叹嘆叽嘰吁籲吃喫吓嚇吕呂吗嗎吨噸听聽启啓吴吳呐吶呒嘸呓囈呕嘔呖嚦呗唄员員呙咼呛嗆呜嗚咏詠咙嚨咛嚀咝噝咤吒咨諮咸鹹响響哑啞哒噠哓嘵哔嗶哕噦哗譁哙噲哜嚌哝噥哟喲唇脣唛嘜唝嗊唠嘮唡啢唢嗩唤喚啧嘖啬嗇啭囀啮齧啯嘓啰囉啴嘽啸嘯喷噴喽嘍喾嚳嗫囁嗳噯嘘噓嘤嚶嘱囑噜嚕嚣囂团團园園囱囪围圍囵圇国國图圖圆圓圣聖圹壙场場坏壞块塊坚堅坛壇坜壢坝壩坞塢坟墳坠墜垄壟垅壠垆壚垒壘垦墾垩堊垫墊垭埡垯墶垱壋垲塏垴堖埘塒埙壎埚堝堑塹堕墮塆壪墙牆壮壯声聲壳殼壶壺壸壼处處备備复復够夠头頭夸誇夹夾夺奪奁奩奂奐奋奮奖獎奥奧妆妝妇婦妈媽妩嫵妪嫗妫嬀姗姍姹奼娄婁娅婭娆嬈娇嬌娈孌娱娛娲媧娴嫺婳嫿婴嬰婵嬋婶嬸媪媼媭嬃嫒嬡嫔嬪嫱嬙嬷嬤孙孫学學孪孿宁寧宝寶实實宠寵审審宪憲宫宮宽寬宾賓寝寢对對寻尋导導寿壽将將尔爾尘塵尝嘗尧堯尴尷尸屍尽盡层層屃屓屉屜届屆属屬屡屢屦屨屿嶼岁歲岂豈岖嶇岗崗岘峴岚嵐岛島岩巖岭嶺岽崬岿巋峃嶨峄嶧峡峽峣嶢峤嶠峥崢峦巒峰峯崂嶗崃崍崄嶮崭嶄嵘嶸嵚嶔嵝嶁巅巔巩鞏巯巰币幣帅帥师師帏幃帐帳帘簾帜幟带帶帧幀帮幫帱幬帻幘帼幗幂冪并並广廣庄莊庆慶床牀庐廬庑廡库庫应應庙廟庞龐废廢庼廎廪廩开開异異弃棄弑弒张張弥彌弪弳弯彎弹彈强強归歸当當录錄彟彠彦彥彨彲彻徹径徑徕徠忆憶忏懺忧憂忾愾怀懷态態怂慫怃憮怄慪怅悵怆愴怜憐总總怼懟怿懌恋戀恒恆恳懇恶惡恸慟恹懨恺愷恻惻恼惱恽惲悦悅悫愨悬懸悭慳悮悞悯憫惊驚惧懼惨慘惩懲惫憊惬愜惭慚惮憚惯慣愠慍愤憤愦憒愿願慑懾慭憖懑懣懒懶懔懍戆戇戋戔戏戲戗戧战戰戬戩戯戱户戶扑撲执執扩擴扪捫扫掃扬揚扰擾抚撫抛拋抟摶抠摳抡掄抢搶护護报報担擔拟擬拢攏拣揀拥擁拦攔拧擰拨撥择擇挂掛挚摯挛攣挜掗挝撾挞撻挟挾挠撓挡擋挢撟挣掙挤擠挥揮挦撏捝挩捞撈损損捡撿换換捣搗据據掳擄掴摑掷擲掸撣掺摻掼摜揽攬揾搵揿撳搀攙搁擱搂摟搄揯搅攪携攜摄攝摅攄摆擺摇搖摈擯摊攤撄攖撑撐撵攆撷擷撸擼撺攛擞擻攒攢敌敵敚敓敛斂敩斆数數斋齋斓斕斗鬥斩斬断斷无無旧舊时時旷曠旸暘昙曇昵暱昼晝昽曨显顯晋晉晒曬晓曉晔曄晕暈晖暉暂暫暧曖术術机機杀殺杂雜权權杠槓条條来來杨楊杩榪杰傑极極构構枞樅枢樞枣棗枥櫪枧梘枨棖枪槍枫楓枭梟柜櫃柠檸柽檉栀梔栅柵标標栈棧栉櫛栊櫳栋棟栌櫨栎櫟栏欄树樹栖棲样樣栾欒桠椏桡橈桢楨档檔桤榿桥橋桦樺桧檜桨槳桩樁桪樳梦夢梼檮梾棶梿槤检檢棁梲棂欞椁槨椝槼椟櫝椠槧椢槶椤欏椫樿椭橢椮槮楼樓榄欖榅榲榇櫬榈櫚榉櫸榝樧槚檟槛檻槟檳槠櫧横橫樯檣樱櫻橥櫫橱櫥橹櫓橼櫞檩檁欢歡欤歟欧歐歼殲殁歿殇殤残殘殒殞殓殮殚殫殡殯殴毆毁毀毂轂毕畢毙斃毡氈毵毿氇氌气氣氢氫氩氬氲氳汇匯汉漢汤湯汹洶沄澐沟溝没沒沣灃沤漚沥瀝沦淪沧滄沨渢沩潙沪滬泞濘泪淚泶澩泷瀧泸瀘泺濼泻瀉泼潑泽澤泾涇洁潔洒灑洼窪浃浹浅淺浆漿浇澆浈湞浉溮浊濁测測浍澮济濟浏瀏浐滻浑渾浒滸浓濃浔潯浕濜涌湧涚涗涛濤涝澇涞淶涟漣涠潿涡渦涢溳涣渙涤滌润潤涧澗涨漲涩澀淀澱渊淵渌淥渍漬渎瀆渐漸渑澠渔漁渖瀋渗滲温溫湾灣湿溼溁濚溃潰溅濺溆漵溇漊滗潷滚滾滞滯滟灩滠灄满滿滢瀅滤濾滥濫滦灤滨濱滩灘滪澦潆瀠潇瀟潋瀲潍濰潜潛潴瀦澛瀂澜瀾濑瀨濒瀕灏灝灭滅灯燈灵靈灶竈灾災灿燦炀煬炉爐炖燉炜煒炝熗点點炼煉炽熾烁爍烂爛烃烴烛燭烟煙烦煩烧燒烨燁烩燴烫燙烬燼热熱焕煥焖燜焘燾煴熅熏燻爱愛爷爺牍牘牦犛牵牽牺犧犊犢状狀犷獷犸獁犹猶狈狽狝獮狞獰独獨狭狹狮獅狯獪狰猙狱獄狲猻猃獫猎獵猕獼猡玀猪豬猫貓猬蝟献獻獭獺玑璣玙璵玚瑒玛瑪玮瑋环環现現玱瑲玺璽珐琺珑瓏珰璫珲琿琎璡琏璉琐瑣琼瓊瑶瑤瑷璦瑸璸璎瓔瓒瓚瓮甕瓯甌电電画畫畅暢畴疇疖癤疗療疟瘧疠癘疡瘍疬癧疭瘲疮瘡疯瘋疱皰疴痾痈癰痉痙痒癢痖瘂痨癆痪瘓痫癇痴癡瘅癉瘆瘮瘗瘞瘘瘻瘪癟瘫癱瘾癮瘿癭癞癩癣癬癫癲皂皁皑皚皱皺皲皸盏盞盐鹽监監盖蓋盗盜盘盤眍瞘眦眥眬矓睁睜睐睞睑瞼瞆瞶瞒瞞瞩矚矫矯矶磯矾礬矿礦砀碭码碼砖磚砗硨砚硯砜碸砺礪砻礱砾礫础礎硁硜硕碩硖硤硗磽硙磑硚礄确確硵磠碍礙碛磧碜磣碱鹼礼禮祃禡祎禕祢禰祯禎祷禱祸禍禀稟禄祿禅禪离離秃禿秆稈种種秘祕积積称稱秽穢秾穠稆穭税稅稣穌稳穩穑穡穞穭穷窮窃竊窍竅窎窵窑窯窜竄窝窩窥窺窦竇窭窶竖豎竞競笃篤笋筍笔筆笕筧笺箋笼籠笾籩筑築筚篳筛篩筜簹筝箏筹籌筼篔签籤筿篠简簡箓籙箦簀箧篋箨籜箩籮箪簞箫簫篑簣篓簍篮籃篯籛篱籬簖籪籁籟籴糴类類籼秈粜糶粝糲粤粵粪糞粮糧粽糉糁糝糇餱糍餈紧緊絷縶緼縕縆緪纟糹纠糾纡紆红紅纣紂纤纖纥紇约約级級纨紈纩纊纪紀纫紉纬緯纭紜纮紘纯純纰紕纱紗纲綱纳納纴紝纵縱纶綸纷紛纸紙纹紋纺紡纻紵纼紖纽紐纾紓线線绀紺绁紲绂紱练練组組绅紳细細织織终終绉縐绊絆绋紼绌絀绍紹绎繹经經绐紿绑綁绒絨结結绔絝绕繞绖絰绗絎绘繪给給绚絢绛絳络絡绝絕绞絞统統绠綆绡綃绢絹绣繡绤綌绥綏绦絛继繼绨綈绩績绪緒绫綾绬緓续續绮綺绯緋绰綽绱鞝绲緄绳繩维維绵綿绶綬绷繃绸綢绹綯绺綹绻綣综綜绽綻绾綰绿綠缀綴缁緇缂緙缃緗缄緘缅緬缆纜缇緹缈緲缉緝缊縕缋繢缌緦缍綞缎緞缏緶缐線缑緱缒縋缓緩缔締缕縷编編缗緡缘緣缙縉缚縛缛縟缜縝缝縫缞縗缟縞缠纏缡縭缢縊缣縑缤繽缥縹缦縵缧縲缨纓缩縮缪繆缫繅缬纈缭繚缮繕缯繒缰繮缱繾缲繰缳繯缴繳缵纘罂罌网網罗羅罚罰罢罷罴羆羁羈羟羥羡羨群羣翘翹翙翽翚翬耢耮耧耬耸聳耻恥聂聶聋聾职職聍聹联聯聩聵聪聰肃肅肠腸肤膚肮骯肴餚肾腎肿腫胀脹胁脅胆膽胜勝胧朧胨腖胪臚胫脛胶膠脉脈脍膾脏髒脐臍脑腦脓膿脔臠脚腳脱脫脶腡脸臉腊臘腌醃腘膕腭齶腻膩腼靦腽膃腾騰膑臏膻羶臜臢舆輿舣艤舰艦舱艙舻艫艰艱艳豔艺藝节節芈羋芗薌芜蕪芦蘆苁蓯苇葦苈藶苋莧苌萇苍蒼苎苧苏蘇苧薴苹蘋茎莖茏蘢茑蔦茔塋茕煢茧繭荆荊荐薦荙薘荚莢荛蕘荜蓽荝萴荞蕎荟薈荠薺荡蕩荣榮荤葷荥滎荦犖荧熒荨蕁荩藎荪蓀荫蔭荬蕒荭葒荮葤药藥莅蒞莱萊莲蓮莳蒔莴萵莶薟获獲莸蕕莹瑩莺鶯莼蓴萚蘀萝蘿萤螢营營萦縈萧蕭萨薩葱蔥蒀蒕蒇蕆蒉蕢蒋蔣蒌蔞蒏醟蓝藍蓟薊蓠蘺蓣蕷蓥鎣蓦驀蔂虆蔷薔蔹蘞蔺藺蔼藹蕰薀蕲蘄蕴蘊薮藪藓蘚藴蘊蘖櫱虏虜虑慮虚虛虫蟲虬虯虮蟣虱蝨虽雖虾蝦虿蠆蚀蝕蚁蟻蚂螞蚃蠁蚕蠶蚝蠔蚬蜆蛊蠱蛎蠣蛏蟶蛮蠻蛰蟄蛱蛺蛲蟯蛳螄蛴蠐蜕蛻蜗蝸蜡蠟蝇蠅蝈蟈蝉蟬蝎蠍蝼螻蝾蠑螀螿螨蟎蟏蠨衅釁衔銜补補衬襯衮袞袄襖袅嫋袆褘袜襪袭襲袯襏装裝裆襠裈褌裢褳裣襝裤褲裥襉褛褸褴襤襕襴见見观觀觃覎规規觅覓视視觇覘览覽觉覺觊覬觋覡觌覿觍覥觎覦觏覯觐覲觑覷觞觴触觸觯觶訚誾詟讋誉譽誊謄讠訁计計订訂讣訃认認讥譏讦訐讧訌讨討让讓讪訕讫訖讬託训訓议議讯訊记記讱訒讲講讳諱讴謳讵詎讶訝讷訥许許讹訛论論讻訩讼訟讽諷设設访訪诀訣证證诂詁诃訶评評诅詛识識诇詗诈詐诉訴诊診诋詆诌謅词詞诎詘诏詔诐詖译譯诒詒诓誆诔誄试試诖詿诗詩诘詰诙詼诚誠诛誅诜詵话話诞誕诟詬诠詮诡詭询詢诣詣诤諍该該详詳诧詫诨諢诩詡诪譸诫誡诬誣语語诮誚误誤诰誥诱誘诲誨诳誑说說诵誦诶誒请請诸諸诹諏诺諾读讀诼諑诽誹课課诿諉谀諛谁誰谂諗调調谄諂谅諒谆諄谇誶谈談谉讅谊誼谋謀谌諶谍諜谎謊谏諫谐諧谑謔谒謁谓謂谔諤谕諭谖諼谗讒谘諮谙諳谚諺谛諦谜謎谝諞谞諝谟謨谠讜谡謖谢謝谣謠谤謗谥諡谦謙谧謐谨謹谩謾谪謫谫譾谬謬谭譚谮譖谯譙谰讕谱譜谲譎谳讞谴譴谵譫谶讖豮豶贝貝贞貞负負贠貟贡貢财財责責贤賢败敗账賬货貨质質贩販贪貪贫貧贬貶购購贮貯贯貫贰貳贱賤贲賁贳貰贴貼贵貴贶貺贷貸贸貿费費贺賀贻貽贼賊贽贄贾賈贿賄赀貲赁賃赂賂赃贓资資赅賅赆贐赇賕赈賑赉賚赊賒赋賦赌賭赍齎赎贖赏賞赐賜赑贔赒賙赓賡赔賠赕賧赖賴赗賵赘贅赙賻赚賺赛賽赜賾赝贗赞贊赟贇赠贈赡贍赢贏赣贛赪赬赵趙赶趕趋趨趱趲趸躉跃躍跄蹌跖蹠跞躒践踐跶躂跷蹺跸蹕跹躚跻躋踌躊踪蹤踬躓踯躑蹑躡蹒蹣蹰躕蹿躥躏躪躜躦躯軀輼轀车車轧軋轨軌轩軒轪軑轫軔转轉轭軛轮輪软軟轰轟轱軲轲軻轳轤轴軸轵軹轶軼轷軤轸軫轹轢轺軺轻輕轼軾载載轾輊轿轎辀輈辁輇辂輅较較辄輒辅輔辆輛辇輦辈輩辉輝辊輥辋輞辌輬辍輟辎輜辏輳辐輻辑輯辒轀输輸辔轡辕轅辖轄辗輾辘轆辙轍辚轔辞辭辟闢辩辯辫辮边邊辽遼达達迁遷过過迈邁运運还還这這进進远遠违違连連迟遲迩邇迳逕迹跡适適选選逊遜递遞逦邐逻邏遗遺遥遙邓鄧邝鄺邬鄔邮郵邹鄒邺鄴邻鄰郏郟郐鄶郑鄭郓鄆郦酈郧鄖郸鄲酂酇酝醞酦醱酱醬酽釅酾釃酿釀醖醞采採释釋里裏鉴鑑銮鑾錾鏨钅釒钆釓钇釔针針钉釘钊釗钋釙钌釕钍釷钎釺钏釧钐釤钑鈒钒釩钓釣钔鍆钕釹钖鍚钗釵钘鈃钙鈣钚鈈钛鈦钜鉅钝鈍钞鈔钟鍾钠鈉钡鋇钢鋼钣鈑钤鈐钥鑰钦欽钧鈞钨鎢钩鉤钪鈧钫鈁钬鈥钭鈄钮鈕钯鈀钰鈺钱錢钲鉦钳鉗钴鈷钵鉢钶鈳钷鉕钸鈽钹鈸钺鉞钻鑽钼鉬钽鉭钾鉀钿鈿铀鈾铁鐵铂鉑铃鈴铄鑠铅鉛铆鉚铇鉋铈鈰铉鉉铊鉈铋鉍铌鈮铍鈹铎鐸铏鉶铐銬铑銠铒鉺铓鋩铔錏铕銪铖鋮铗鋏铘鋣铙鐃铚銍铛鐺铜銅铝鋁铞銱铟銦铠鎧铡鍘铢銖铣銑铤鋌铥銩铦銛铧鏵铨銓铩鎩铪鉿铫銚铬鉻铭銘铮錚铯銫铰鉸铱銥铲鏟铳銃铴鐋铵銨银銀铷銣铸鑄铹鐒铺鋪铻鋙铼錸铽鋱链鏈铿鏗销銷锁鎖锂鋰锃鋥锄鋤锅鍋锆鋯锇鋨锈鏽锉銼锊鋝锋鋒锌鋅锍鋶锎鐦锏鐧锐銳锑銻锒鋃锓鋟锔鋦锕錒锖錆锗鍺锘鍩错錯锚錨锛錛锜錡锝鍀锞錁锟錕锠錩锡錫锢錮锣鑼锤錘锥錐锦錦锧鑕锨鍁锩錈锪鍃锫錇锬錟锭錠键鍵锯鋸锰錳锱錙锲鍥锳鍈锴鍇锵鏘锶鍶锷鍔锸鍤锹鍬锺鍾锻鍛锼鎪锽鍠锾鍰锿鎄镀鍍镁鎂镂鏤镃鎡镄鐨镅鎇镆鏌镇鎮镈鎛镉鎘镊鑷镋钂镌鐫镍鎳镎鎿镏鎦镐鎬镑鎊镒鎰镓鎵镔鑌镕鎔镖鏢镗鏜镘鏝镙鏍镚鏰镛鏞镜鏡镝鏑镞鏃镟鏇镠鏐镡鐔镢钁镣鐐镤鏷镥鑥镦鐓镧鑭镨鐠镩鑹镪鏹镫鐙镬鑊镭鐳镮鐶镯鐲镰鐮镱鐿镲鑔镳鑣镴鑞镵鑱镶鑲长長门門闩閂闪閃闫閆闬閈闭閉问問闯闖闰閏闱闈闲閒闳閎间間闵閔闶閌闷悶闸閘闹鬧闺閨闻聞闼闥闽閩闾閭闿闓阀閥阁閣阂閡阃閫阄鬮阅閱阆閬阇闍阈閾阉閹阊閶阋鬩阌閿阍閽阎閻阏閼阐闡阑闌阒闃阓闠阔闊阕闋阖闔阗闐阘闒阙闕阚闞阛闤队隊阳陽阴陰阵陣阶階际際陆陸陇隴陈陳陉陘陕陝陦隯陧隉陨隕险險随隨隐隱隶隸隽雋难難雇僱雏雛雠讎雳靂雾霧霁霽霉黴霡霢霭靄靓靚靔靝静靜靥靨鞑韃鞒鞽鞯韉鞲韝韦韋韧韌韨韍韩韓韪韙韫韞韬韜韵韻页頁顶頂顷頃顸頇项項顺順须須顼頊顽頑顾顧顿頓颀頎颁頒颂頌颃頏预預颅顱领領颇頗颈頸颉頡颊頰颋頲颌頜颍潁颎熲颏頦颐頤频頻颒頮颓頹颔頷颕頴颖穎颗顆题題颙顒颚顎颛顓颜顏额額颞顳颟顢颠顛颡顙颢顥颣纇颤顫颥顬颦顰颧顴风風飏颺飐颭飑颮飒颯飓颶飔颸飕颼飖颻飗飀飘飄飙飆飚飈飞飛飨饗餍饜饣飠饤飣饥飢饦飥饧餳饨飩饩餼饪飪饫飫饬飭饭飯饮飲饯餞饰飾饱飽饲飼饳飿饴飴饵餌饶饒饷餉饸餄饹餎饺餃饻餏饼餅饽餑饾餖饿餓馀餘馁餒馂餕馃餜馄餛馅餡馆館馇餷馈饋馉餶馊餿馋饞馌饁馍饃馎餺馏餾馐饈馑饉馒饅馓饊馔饌馕饢马馬驭馭驮馱驯馴驰馳驱驅驲馹驳駁驴驢驵駔驶駛驷駟驸駙驹駒驺騶驻駐驼駝驽駑驾駕驿驛骀駘骁驍骂罵骃駰骄驕骅驊骆駱骇駭骈駢骉驫骊驪骋騁验驗骍騂骎駸骏駿骐騏骑騎骒騍骓騅骔騌骕驌骖驂骗騙骘騭骙騤骚騷骛騖骜驁骝騮骞騫骟騸骠驃骡騾骢驄骣驏骤驟骥驥骦驦骧驤髅髏髋髖髌髕鬓鬢鬶鬹魇魘魉魎鱼魚鱽魛鱾魢鱿魷鲀魨鲁魯鲂魴鲄魺鲅鮁鲆鮃鲇鮎鲈鱸鲉鮋鲊鮓鲋鮒鲌鮊鲍鮑鲎鱟鲏鮍鲐鮐鲑鮭鲒鮚鲓鮳鲔鮪鲕鮞鲖鮦鲗鰂鲘鮜鲙鱠鲚鱭鲛鮫鲜鮮鲝鮺鲞鯗鲟鱘鲠鯁鲡鱺鲢鰱鲣鰹鲤鯉鲥鰣鲦鰷鲧鯀鲨鯊鲩鯇鲪鮶鲫鯽鲬鯒鲭鯖鲮鯪鲯鯕鲰鯫鲱鯡鲲鯤鲳鯧鲴鯝鲵鯢鲶鯰鲷鯛鲸鯨鲹鰺鲺鯴鲻鯔鲼鱝鲽鰈鲾鰏鲿鱨鳀鯷鳁鰮鳂鰃鳃鰓鳄鱷鳅鰍鳆鰒鳇鰉鳈鰁鳉鱂鳊鯿鳋鰠鳌鰲鳍鰭鳎鰨鳏鰥鳐鰩鳑鰟鳒鰜鳓鰳鳔鰾鳕鱈鳖鱉鳗鰻鳘鰵鳙鱅鳛鰼鳜鱖鳝鱔鳞鱗鳟鱒鳠鱯鳡鱤鳢鱧鳣鱣鸟鳥鸠鳩鸡雞鸢鳶鸣鳴鸤鳲鸥鷗鸦鴉鸧鶬鸨鴇鸩鴆鸪鴣鸫鶇鸬鸕鸭鴨鸮鴞鸯鴦鸰鴒鸱鴟鸲鴝鸳鴛鸴鷽鸵鴕鸶鷥鸷鷙鸸鴯鸹鴰鸺鵂鸻鴴鸼鵃鸽鴿鸾鸞鸿鴻鹀鵐鹁鵓鹂鸝鹃鵑鹄鵠鹅鵝鹆鵒鹇鷳鹈鵜鹉鵡鹊鵲鹋鶓鹌鵪鹍鵾鹎鵯鹏鵬鹐鵮鹑鶉鹒鶊鹓鵷鹔鷫鹕鶘鹖鶡鹗鶚鹘鶻鹙鶖鹚鷀鹛鶥鹜鶩鹝鷊鹞鷂鹟鶲鹠鶹鹡鶺鹢鷁鹣鶼鹤鶴鹥鷖鹦鸚鹧鷓鹨鷚鹩鷯鹪鷦鹫鷲鹬鷸鹭鷺鹯鸇鹰鷹鹱鸌鹲鸏鹳鸛鹴鸘鹾鹺麦麥麸麩麹麴麺麪麽麼黄黃黉黌黡黶黩黷黪黲黾黽鼋黿鼌鼂鼍鼉鼹鼴齐齊齑齏齿齒龀齔龁齕龂齗龃齟龄齡龅齙龆齠龇齜龈齦龉齬龊齪龋齲龌齷龙龍龚龔龛龕龟龜鿒鿓鿔鎶';
+    // ===== Mesin kalender: 24 musim (menit), kalender lunar 1899–2050, zona waktu historis =====
+    const LUNAR_YEARS = LUNAR_PACK.split(' ').map((s, i) => {
+      const [o, l, b] = s.split('.').map(v => parseInt(v, 36));
+      return { start: o + Math.round(i * 365.2422), leap: l, bits: b };
+    });
+    const mod = (n, k) => ((n % k) + k) % k;
+
+    function solarToLunar(y, m, d) {
+      const n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1899, 0, 1)) / 86400000);
+      let i = y - 1899;
+      if (n < LUNAR_YEARS[i].start) i--;
+      const ly = LUNAR_YEARS[i];
+      let rest = n - ly.start, idx = 0;
+      for (;;) {
+        const len = (ly.bits >> idx) & 1 ? 30 : 29;
+        if (rest < len) break;
+        rest -= len; idx++;
+      }
+      let month = idx + 1, isLeap = false;
+      if (ly.leap && idx >= ly.leap) { month = idx; isLeap = idx === ly.leap; }
+      return { year: 1899 + i, month, day: rest + 1, isLeap };
+    }
+
+    // Saat tepat pergantian bulan Bazi (jie), dalam ms UTC. j: 0 = Xiao Han (Januari) … 11 = Da Xue (Desember)
+    function jieUtc(year, j) {
+      const i = year - 1900;
+      const delta = parseInt(JIE_PACK.substr((i * 12 + j) * 2, 2), 36);
+      const minutes = JIE_BASE[j] + Math.round(i * 525948.7666) + delta;
+      return Date.UTC(1900, 0, 1) + minutes * 60000 - 8 * 3600000;
+    }
+
+    function zoneOffsetMin(zone, utcMs, fallback) {
+      try {
+        const p = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+          .formatToParts(new Date(utcMs)).forEach(x => { p[x.type] = +x.value; });
+        const off = Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - utcMs) / 60000);
+        return Number.isFinite(off) ? off : fallback;
+      } catch (_) { return fallback; }
+    }
+
+    // Mengubah jam dinding menjadi waktu matahari sejati di kota lahir
+    function resolveBirthMoment(y, m, d, jam, city) {
+      const hasHour = /^\d{1,2}:\d{2}$/.test(jam || '');
+      const [hh, mm] = hasHour ? jam.split(':').map(Number) : [12, 0];
+      const std = (+((city.tz.match(/UTC\+(\d+)/) || [])[1] || 7)) * 60;
+      const wall = Date.UTC(y, m - 1, d, hh, mm);
+      let off = zoneOffsetMin(city.zone, wall - std * 60000, std);
+      off = zoneOffsetMin(city.zone, wall - off * 60000, off);
+      const utc = wall - off * 60000;
+      const doy = (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000;
+      const b = 2 * Math.PI * (doy - 80) / 365.2422;
+      const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+      const solar = new Date(utc + (city.lon * 4 + eot) * 60000);
+      const sMin = solar.getUTCHours() * 60 + solar.getUTCMinutes();
+      const hourIdx = Math.floor(((sMin + 60) % 1440) / 120);
+      const toEdge = Math.min((sMin + 60) % 120, 120 - ((sMin + 60) % 120));
+      // Hari Tionghoa berganti pukul 23.00 (jam Zi)
+      const dayDate = hasHour ? new Date(solar.getTime() + (sMin >= 1380 ? 3600000 : 0)) : new Date(Date.UTC(y, m - 1, d));
+      return {
+        hasHour, utc, off, hourIdx: hasHour ? hourIdx : null, nearEdge: hasHour && toEdge <= 10,
+        solarLabel: `${String(solar.getUTCHours()).padStart(2, '0')}.${String(solar.getUTCMinutes()).padStart(2, '0')}`,
+        dy: dayDate.getUTCFullYear(), dm: dayDate.getUTCMonth() + 1, dd: dayDate.getUTCDate()
+      };
+    }
+
+    function getYearPillar(year) {
+      return { stem: STEMS[mod(year - 4, 10)], branch: BRANCHES[mod(year - 4, 12)] };
+    }
+
+    function getSolarPillars(utc, y) {
+      const baziYear = utc >= jieUtc(y, 1) ? y : y - 1;
+      let j = 11, jy = y - 1;
+      for (let k = 11; k >= 0; k--) if (utc >= jieUtc(y, k)) { j = k; jy = y; break; }
+      const branchId = (j + 1) % 12;
+      const yearPillar = getYearPillar(baziYear);
+      const start = ((yearPillar.stem.id % 5) * 2 + 2) % 10;
+      return { yearPillar, monthPillar: { stem: STEMS[(start + mod(branchId - 2, 12)) % 10], branch: BRANCHES[branchId] } };
+    }
+
+    function getDayPillar(y, m, d) {
+      const diff = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2000, 0, 1)) / 86400000);
+      return { stem: STEMS[mod(4 + diff, 10)], branch: BRANCHES[mod(6 + diff, 12)] };
+    }
+
+    function getHourPillar(dayStemId, hourIdx) {
+      return { stem: STEMS[((dayStemId % 5) * 2 + hourIdx) % 10], branch: BRANCHES[hourIdx] };
+    }
+
+    // ===== Zi Wei Dou Shu: penempatan 14 bintang utama + 4 bintang pendamping =====
+    const NAYIN_JU = [4, 6, 3, 5, 4, 6, 2, 5, 4, 3, 2, 5, 6, 3, 2, 4, 6, 3, 5, 4, 6, 2, 5, 4, 3, 2, 5, 6, 3, 2];
+    const JU_NAME = { 2: 'Air 2 (水二局)', 3: 'Kayu 3 (木三局)', 4: 'Logam 4 (金四局)', 5: 'Tanah 5 (土五局)', 6: 'Api 6 (火六局)' };
+
+    function computeZiWei(lunar, hourIdx) {
+      const yearStem = mod(lunar.year - 4, 10);
+      let month = lunar.month;
+      if (lunar.isLeap && lunar.day > 15) month += 1;
+      const ming = mod(2 + month - 1 - hourIdx, 12);
+      const shen = mod(2 + month - 1 + hourIdx, 12);
+      const stemAt = b => (((yearStem % 5) * 2 + 2) + mod(b - 2, 12)) % 10;
+      let cyc = 0;
+      while (cyc % 10 !== stemAt(ming) || cyc % 12 !== ming) cyc++;
+      const ju = NAYIN_JU[Math.floor(cyc / 2)];
+      const q = Math.ceil(lunar.day / ju), r = q * ju - lunar.day;
+      const zw = mod(2 + q - 1 + (r % 2 ? -r : r), 12);
+      const tf = mod(4 - zw, 12);
+      const at = Array.from({ length: 12 }, () => []);
+      const minor = Array.from({ length: 12 }, () => []);
+      [['紫微', 0], ['天机', -1], ['太阳', -3], ['武曲', -4], ['天同', -5], ['廉贞', -8]].forEach(([s, o]) => at[mod(zw + o, 12)].push(s));
+      [['天府', 0], ['太阴', 1], ['贪狼', 2], ['巨门', 3], ['天相', 4], ['天梁', 5], ['七杀', 6], ['破军', 10]].forEach(([s, o]) => at[mod(tf + o, 12)].push(s));
+      minor[mod(10 - hourIdx, 12)].push('文昌');
+      minor[mod(4 + hourIdx, 12)].push('文曲');
+      minor[mod(4 + month - 1, 12)].push('左辅');
+      minor[mod(10 - (month - 1), 12)].push('右弼');
+      const sh = SI_HUA_YEAR[yearStem];
+      const hanziOf = s => s.match(/\((.+)\)/)[1];
+      const hua = {};
+      ['lu', 'quan', 'ke', 'ji'].forEach(k => { hua[hanziOf(sh[k])] = k; });
+      const palaces = TWELVE_PALACES.map((p, i) => {
+        const b = mod(ming - i, 12);
+        const opp = mod(b + 6, 12);
+        return { ...p, idx: i, branch: BRANCHES[b], stem: STEMS[stemAt(b)], stars: at[b], minor: minor[b], borrowed: at[b].length ? null : at[opp], isBody: b === shen,
+          hua: [...at[b], ...minor[b]].filter(s => hua[s]).map(s => ({ star: s, kind: hua[s] })) };
+      });
+      return { ju, juName: JU_NAME[ju], palaces, huaPalace: k => palaces.find(p => p.hua.some(h => h.kind === k)) };
+    }
+
+    // ===== Kekuatan Day Master & elemen penyeimbang =====
+    const parentOf = el => Object.keys(SHENG_MAP).find(k => SHENG_MAP[k] === el);
+
+    function analyseBazi(pillars, monthBranch, dayMaster) {
+      const w = { Kayu: 0, Api: 0, Tanah: 0, Logam: 0, Air: 0 };
+      pillars.forEach(p => {
+        w[p.stem.element] += 1;
+        const hs = p.branch.hidden, share = hs.length === 1 ? [1] : hs.length === 2 ? [0.7, 0.3] : [0.6, 0.25, 0.15];
+        // Cabang bulan (月令) adalah penentu utama, maka diberi bobot ganda
+        const k = p.branch === monthBranch && p.isMonth ? 2.2 : 1;
+        hs.forEach((h, i) => { w[h] += share[i] * k; });
+      });
+      const total = Object.values(w).reduce((a, b) => a + b, 0);
+      const pct = {};
+      Object.keys(w).forEach(k => { pct[k] = w[k] / total; });
+      const me = dayMaster.element, res = parentOf(me);
+      const support = pct[me] + pct[res];
+      const strength = support >= 0.55 ? 'kuat' : support <= 0.42 ? 'lembut' : 'seimbang';
+      // Pilihan pertama kitab; bila elemennya sudah berlimpah, ambil pilihan berikutnya
+      const picks = [...TIAOHOU[dayMaster.char].split(' ')[mod(monthBranch.id - 2, 12)]];
+      const yongStem = picks.find(c => pct[stemOf(c).element] < 0.35) || picks[0];
+      const yong = stemOf(yongStem).element, reason = yongStem === picks[0] ? 'utama' : 'lanjutan';
+      const dominant = Object.entries(pct).sort((a, b) => b[1] - a[1])[0][0];
+      return { weights: w, pct, support, strength, yong, yongStem, reason, dominant };
+    }
+
+    // ===== Guratan Kangxi (Unihan): radikal bentuk penuh + sisa guratan =====
+    function getStrokeInfo(ch) {
+      const v = STROKE_PACK.charCodeAt(ch.charCodeAt(0) - 0x4e00) - 48;
+      let trad = ch;
+      for (let i = 0; i < TRAD_PACK.length; i += 2) if (TRAD_PACK[i] === ch) { trad = TRAD_PACK[i + 1]; break; }
+      return { char: ch, stroke: v > 0 ? v : 0, exact: v > 0, rule: trad !== ch ? `Dihitung dari ${trad}` : 'Guratan Kangxi' };
+    }
+
+    // ===== Tai Sui: semua hubungan cabang, berlaku untuk tahun mana pun =====
+    const pairHit = (list, a, b) => list.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+    function taiSuiRelations(birth, cur) {
+      const r = [];
+      if (birth === cur) r.push('zhi');
+      if (mod(birth + 6, 12) === cur) r.push('chong');
+      if ((birth === cur && [4, 6, 9, 11].includes(cur)) || pairHit([[0, 3], [2, 5], [5, 8], [2, 8], [1, 10], [10, 7], [1, 7]], birth, cur)) r.push('xing');
+      if (pairHit([[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]], birth, cur)) r.push('hai');
+      if (pairHit([[0, 9], [1, 4], [2, 11], [3, 6], [5, 8], [7, 10]], birth, cur)) r.push('po');
+      if (pairHit([[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]], birth, cur)) r.push('liuhe');
+      if (birth !== cur && birth % 4 === cur % 4) r.push('sanhe');
+      return r;
+    }
+
+    // Tahun berjalan mengikuti Imlek, bukan 1 Januari
+    const BASE_YEAR = (() => { const t = new Date(); return solarToLunar(t.getFullYear(), t.getMonth() + 1, t.getDate()).year; })();
     const NEXT_YEAR = BASE_YEAR + 1;
 
     const STEMS = [
@@ -1058,20 +1324,7 @@
       'tokyo': { label: 'Tokyo', tz: 'JST (UTC+9)', lon: 139.69, region: 'Asia Timur', confidence: 'Terverifikasi Kota/Kabupaten' }
     };
 
-    const RADICAL_OVERRIDES = { '氵': 4, '扌': 4, '忄': 4, '艹': 6, '辶': 7, '阝': 8, '王': 5, '月': 6 };
 
-    const KANGXI_STROKES = {
-      '陳': 16, '陈': 16, '林': 8, '黃': 12, '黄': 12, '張': 11, '张': 11, '李': 7,
-      '王': 4, '吳': 7, '吴': 7, '劉': 15, '刘': 15, '蔡': 17, '楊': 13, '杨': 13,
-      '許': 11, '许': 11, '鄭': 19, '郑': 19, '謝': 17, '谢': 17, '郭': 15, '洪': 10,
-      '曾': 12, '周': 8, '徐': 10, '蘇': 22, '苏': 22, '莊': 13, '庄': 13, '江': 7,
-      '葉': 15, '叶': 15, '沈': 8, '唐': 10, '盧': 16, '卢': 16, '羅': 19, '罗': 19,
-      '高': 10, '蕭': 18, '萧': 18, '何': 7, '孫': 10, '孙': 10, '朱': 6, '胡': 11,
-      '明': 8, '華': 14, '华': 14, '安': 6, '文': 4, '志': 7, '偉': 11, '伟': 11,
-      '傑': 12, '杰': 12, '芳': 10, '麗': 19, '丽': 19, '欣': 8, '惠': 12, '佳': 8,
-      '宇': 6, '軒': 10, '轩': 10, '恩': 10, '澤': 17, '泽': 17, '雅': 12, '清': 12,
-      '心': 4, '天': 4, '中': 4, '正': 5, '和': 8, '平': 5, '福': 14, '德': 15
-    };
 
     const SHULI_TABLE = {
       1: ['Sangat Baik', 'Awal baru, kemandirian, dan daya pelopor yang kuat.'],
@@ -1170,22 +1423,198 @@
       9: { lu: 'Po Jun (破军)', quan: 'Ju Men (巨门)', ke: 'Tai Yin (太阴)', ji: 'Tan Lang (贪狼)' }
     };
 
-    const CNY_DATES = {
-      1950:'02-17',1951:'02-06',1952:'01-27',1953:'02-14',1954:'02-03',1955:'01-24',1956:'02-12',1957:'01-31',1958:'02-18',1959:'02-08',
-      1960:'01-28',1961:'02-15',1962:'02-05',1963:'01-25',1964:'02-13',1965:'02-02',1966:'01-21',1967:'02-09',1968:'01-30',1969:'02-17',
-      1970:'02-06',1971:'01-27',1972:'02-15',1973:'02-03',1974:'01-23',1975:'02-11',1976:'01-31',1977:'02-18',1978:'02-07',1979:'01-28',
-      1980:'02-16',1981:'02-05',1982:'01-25',1983:'02-13',1984:'02-02',1985:'02-20',1986:'02-09',1987:'01-29',1988:'02-17',1989:'02-06',
-      1990:'01-27',1991:'02-15',1992:'02-04',1993:'01-23',1994:'02-10',1995:'01-31',1996:'02-19',1997:'02-07',1998:'01-28',1999:'02-16',
-      2000:'02-05',2001:'01-24',2002:'02-12',2003:'02-01',2004:'01-22',2005:'02-09',2006:'01-29',2007:'02-18',2008:'02-07',2009:'01-26',
-      2010:'02-14',2011:'02-03',2012:'01-23',2013:'02-10',2014:'01-31',2015:'02-19',2016:'02-08',2017:'01-28',2018:'02-16',2019:'02-05',
-      2020:'01-25',2021:'02-12',2022:'02-01',2023:'01-22',2024:'02-10',2025:'01-29',2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',
-      2030:'02-03'
-    };
 
-    const JIE_START_DAY = { 1: 6, 2: 4, 3: 6, 4: 5, 5: 6, 6: 6, 7: 7, 8: 8, 9: 8, 10: 8, 11: 7, 12: 7 };
+    const MORE_CITIES = 'palangkaraya|Palangka Raya|WIB|113.92;samarinda|Samarinda|WITA|117.15;mataram|Mataram|WITA|116.12;kupang|Kupang|WITA|123.58;ambon|Ambon|WIT|128.18;jayapura|Jayapura|WIT|140.72;sorong|Sorong|WIT|131.25;manokwari|Manokwari|WIT|134.06;ternate|Ternate|WIT|127.38;banda aceh|Banda Aceh|WIB|95.32;jambi|Jambi|WIB|103.61;bengkulu|Bengkulu|WIB|102.27;bandar lampung|Bandar Lampung|WIB|105.27;pangkal pinang|Pangkal Pinang|WIB|106.11;tanjung pinang|Tanjung Pinang|WIB|104.45;serang|Serang|WIB|106.15;cilegon|Cilegon|WIB|106.05;cirebon|Cirebon|WIB|108.55;tasikmalaya|Tasikmalaya|WIB|108.22;sukabumi|Sukabumi|WIB|106.93;karawang|Karawang|WIB|107.30;tegal|Tegal|WIB|109.13;pekalongan|Pekalongan|WIB|109.68;purwokerto|Purwokerto|WIB|109.24;magelang|Magelang|WIB|110.22;kediri|Kediri|WIB|112.02;madiun|Madiun|WIB|111.52;jember|Jember|WIB|113.70;banyuwangi|Banyuwangi|WIB|114.37;sidoarjo|Sidoarjo|WIB|112.72;gresik|Gresik|WIB|112.65;singkawang|Singkawang|WIB|108.98;pematangsiantar|Pematangsiantar|WIB|99.07;binjai|Binjai|WIB|98.49;kendari|Kendari|WITA|122.51;palu|Palu|WITA|119.87;gorontalo|Gorontalo|WITA|123.06;tarakan|Tarakan|WITA|117.63';
+    const TZ_OF = { WIB: 'WIB (UTC+7)', WITA: 'WITA (UTC+8)', WIT: 'WIT (UTC+9)' };
+    const REGION_OF = { WIB: 'Indonesia Barat', WITA: 'Indonesia Tengah', WIT: 'Indonesia Timur' };
+    MORE_CITIES.split(';').forEach(r => {
+      const [k, label, z, lon] = r.split('|');
+      CITY_LOOKUP[k] = { label, tz: TZ_OF[z], lon: +lon, region: REGION_OF[z], confidence: 'Terverifikasi Kota/Kabupaten' };
+    });
+    // Zona IANA dipakai agar perubahan jam di masa lalu ikut terhitung
+    function zoneOf(tz, label, year) {
+      if (/^(Denpasar|Bali)/i.test(label) && year < 1988) return 'Asia/Jakarta'; // Bali memakai WIB sampai akhir 1987
+      if (/^(Pontianak|Singkawang|Palangka)/i.test(label)) return 'Asia/Pontianak';
+      return { WIB: 'Asia/Jakarta', WITA: 'Asia/Makassar', WIT: 'Asia/Jayapura', SGT: 'Asia/Singapore', MYT: 'Asia/Kuala_Lumpur', CST: 'Asia/Taipei', HKT: 'Asia/Hong_Kong', JST: 'Asia/Tokyo' }[tz.split(' ')[0]] || 'Asia/Jakarta';
+    }
     const COMPOUND_SURNAMES = ['歐陽', '欧阳', '司馬', '司马', '上官', '皇甫', '諸葛', '诸葛', '東方', '东方', '夏侯', '尉遲', '尉迟'];
     const SHENG_MAP = { Kayu: 'Api', Api: 'Tanah', Tanah: 'Logam', Logam: 'Air', Air: 'Kayu' };
     const KE_MAP = { Kayu: 'Tanah', Tanah: 'Air', Air: 'Api', Api: 'Logam', Logam: 'Kayu' };
+
+    // ===== Tafsir: 10 Day Master (citra dari Di Tian Sui, dibaca ulang secara reflektif) =====
+    const DAY_MASTER = {
+      '甲': { nama: 'Pohon Besar', inti: 'Kamu tumbuh lurus ke atas. Saat orang lain goyah, kamu sering jadi tempat mereka bersandar, bahkan ketika tidak ada yang memintanya.', sembunyi: 'Yang jarang kamu ceritakan: berdiri tegak itu melelahkan. Kamu lebih mudah berkata "aku bisa" daripada "tolong temani aku".', butuh: 'ruang untuk bertumbuh tanpa terus dibanding-bandingkan', kekuatan: 'keteguhan dan niat yang lurus', kalimat: 'Aku tetap pohon yang kokoh, juga saat aku bersandar sebentar.', tanya: 'Siapa yang boleh melihatmu lelah, tanpa kamu harus merasa bersalah?' },
+      '乙': { nama: 'Tanaman Merambat', inti: 'Kamu lentur, bukan lemah. Kamu menemukan celah cahaya di tempat yang orang lain anggap buntu.', sembunyi: 'Yang jarang kamu ceritakan: karena pandai menyesuaikan diri, kadang kamu lupa bentuk aslimu sendiri. Orang mengira kamu baik-baik saja karena kamu selalu bisa menyesuaikan.', butuh: 'penopang yang tidak menuntutmu berubah bentuk', kekuatan: 'kelenturan dan kepekaan membaca suasana', kalimat: 'Aku boleh lembut dan tetap punya arah.', tanya: 'Bagian mana dari dirimu yang terlalu sering kamu sesuaikan demi orang lain?' },
+      '丙': { nama: 'Matahari', inti: 'Kehadiranmu terasa. Kamu menghangatkan ruangan, memberi semangat, dan sulit pura-pura tidak peduli.', sembunyi: 'Yang jarang kamu ceritakan: orang terbiasa dengan terangmu, jadi saat kamu redup, tidak semua orang sadar. Kamu sering memberi hangat yang diam-diam juga kamu butuhkan.', butuh: 'orang yang tetap tinggal ketika kamu tidak sedang bersinar', kekuatan: 'kehangatan dan ketulusan yang terbuka', kalimat: 'Matahari pun terbenam, dan itu bukan kegagalan.', tanya: 'Siapa yang menanyakan kabarmu, bukan hanya menikmati hangatmu?' },
+      '丁': { nama: 'Nyala Lilin', inti: 'Kamu tidak perlu ramai untuk berarti. Perhatianmu kecil, tepat, dan sering datang saat orang paling membutuhkannya.', sembunyi: 'Yang jarang kamu ceritakan: kamu merasakan perubahan nada bicara sekecil apa pun, lalu memikirkannya sendirian sampai malam.', butuh: 'ketenangan dan orang yang ucapannya sejalan dengan sikapnya', kekuatan: 'kepekaan dan kesetiaan yang tenang', kalimat: 'Aku tidak harus membakar habis diriku untuk menerangi orang lain.', tanya: 'Kekhawatiran mana yang selama ini hanya kamu simpan sendiri?' },
+      '戊': { nama: 'Gunung', inti: 'Kamu menenangkan karena bisa diandalkan. Janjimu berat, dan karena itu orang percaya.', sembunyi: 'Yang jarang kamu ceritakan: di balik diam itu ada banyak yang bergerak. Kamu menahan karena takut ceritamu menjadi beban bagi orang lain.', butuh: 'waktu, kepercayaan, dan ajakan bicara yang tidak memaksa', kekuatan: 'kestabilan dan kesabaran', kalimat: 'Aku tidak harus menampung semuanya untuk tetap berharga.', tanya: 'Beban siapa yang sedang kamu pikul, padahal bukan milikmu?' },
+      '己': { nama: 'Tanah Kebun', inti: 'Kamu merawat. Banyak hal tumbuh karena kamu mengingat detail kecil yang dilupakan orang lain.', sembunyi: 'Yang jarang kamu ceritakan: kadang kamu bertanya-tanya, apakah mereka akan tetap mencari kalau kamu berhenti memberi.', butuh: 'diakui, dan dirawat balik tanpa harus meminta', kekuatan: 'ketelatenan dan kemampuan menumbuhkan', kalimat: 'Kebun yang subur pun perlu masa jeda.', tanya: 'Kapan terakhir kali kamu menerima bantuan tanpa buru-buru membalasnya?' },
+      '庚': { nama: 'Logam Tempa', inti: 'Kamu tegas dan setia pada yang benar. Tekanan tidak menghancurkanmu; ia membuatmu semakin tajam.', sembunyi: 'Yang jarang kamu ceritakan: kamu juga bisa terluka. Hanya saja lukamu lebih sering keluar sebagai sikap keras atau diam yang panjang.', butuh: 'kejujuran, rasa hormat, dan tantangan yang layak', kekuatan: 'keberanian mengambil keputusan', kalimat: 'Aku bisa melunak tanpa kehilangan kekuatanku.', tanya: 'Kata lembut apa yang ingin kamu ucapkan, tetapi terasa canggung?' },
+      '辛': { nama: 'Permata', inti: 'Kamu punya rasa akan kualitas. Kamu melihat yang kurang rapi, kurang jujur, atau kurang tulus sebelum orang lain menyadarinya.', sembunyi: 'Yang jarang kamu ceritakan: standar yang kamu pakai untuk dirimu jauh lebih kejam daripada yang kamu pakai untuk orang lain. Satu komentar kecil bisa tinggal lama.', butuh: 'dihargai dengan halus dan diberi ruang untuk tidak sempurna', kekuatan: 'kejernihan dan ketelitian', kalimat: 'Aku berharga sebelum aku sempurna.', tanya: 'Kalau sahabatmu membuat kesalahan yang sama, apa yang akan kamu katakan kepadanya?' },
+      '壬': { nama: 'Samudra', inti: 'Pikiranmu luas dan selalu bergerak. Kamu melihat kemungkinan yang belum terpikir oleh orang lain.', sembunyi: 'Yang jarang kamu ceritakan: di permukaan kamu tampak santai, tetapi arus di dalam bisa sangat deras. Kadang kamu pergi lebih dulu supaya tidak sempat ditinggalkan.', butuh: 'kebebasan, sekaligus satu tempat untuk pulang', kekuatan: 'keluasan pandangan dan daya bangkit', kalimat: 'Aku boleh berlabuh tanpa kehilangan kebebasanku.', tanya: 'Di mana, atau bersama siapa, kamu benar-benar merasa pulang?' },
+      '癸': { nama: 'Hujan Lembut', inti: 'Kamu meresap pelan dan dalam. Kamu memahami orang lewat hal-hal yang tidak mereka ucapkan.', sembunyi: 'Yang jarang kamu ceritakan: kamu sering menyerap perasaan orang lain, lalu bingung mana yang milikmu dan mana yang bukan.', butuh: 'waktu hening dan batas yang dihormati', kekuatan: 'empati dan intuisi yang halus', kalimat: 'Tidak semua yang kurasakan harus kutanggung.', tanya: 'Perasaan mana yang hari ini sebenarnya bukan milikmu?' }
+    };
+
+    const STRENGTH_TEXT = {
+      kuat: { label: 'Energi diri kuat', teks: 'Tenaga batinmu besar. Kamu cenderung bergerak dengan keyakinanmu sendiri. Yang menolongmu bukan dorongan tambahan, melainkan tempat menyalurkannya: berkarya, berbagi, atau melepas sedikit kendali.' },
+      seimbang: { label: 'Energi diri seimbang', teks: 'Dorongan dan tuntutan di sekitarmu kurang lebih setara. Kamu bisa menyesuaikan diri dengan banyak keadaan, asal ritmemu tidak terus-menerus diganggu.' },
+      lembut: { label: 'Energi diri lembut', teks: 'Dalam bagan ini, tuntutan dari luar lebih besar daripada dukungan untukmu. Itu bukan berarti kamu lemah. Artinya kamu lebih cepat terkuras, dan istirahat serta orang yang mendukung adalah kebutuhan, bukan kemanjaan.' }
+    };
+
+    const LANGKAH_KECIL = {
+      Kayu: 'Pilih satu hal yang ingin kamu tumbuhkan, lalu kerjakan sepuluh menit saja hari ini.',
+      Api: 'Hubungi satu orang yang membuatmu merasa hangat. Tidak perlu alasan.',
+      Tanah: 'Rapikan satu sudut kecil dan makanlah dengan tenang. Mulai dari yang bisa kamu pijak.',
+      Logam: 'Katakan satu "tidak" yang jujur, atau lepaskan satu hal yang sudah selesai masanya.',
+      Air: 'Beri dirimu lima belas menit hening tanpa layar, lalu tulis apa yang muncul.'
+    };
+
+    // ===== 14 bintang utama Zi Wei =====
+    const STAR_TEXT = {
+      '紫微': { id: 'Zi Wei', arti: 'Kaisar', ming: 'Ada martabat yang kamu jaga. Kamu ingin hidupmu berarti, dan orang sering menunggumu memimpin.', diam: 'kesepian ketika semua orang mengira kamu selalu tahu jawabannya', gaya: 'rasa tanggung jawab dan keinginan untuk dihormati' },
+      '天机': { id: 'Tian Ji', arti: 'Perancang', ming: 'Pikiranmu cepat dan jarang benar-benar berhenti. Kamu melihat pola, menyusun rencana, lalu menyusun cadangannya.', diam: 'lelah karena terus memikirkan segala kemungkinan', gaya: 'kelincahan berpikir dan kebutuhan akan perubahan' },
+      '太阳': { id: 'Tai Yang', arti: 'Matahari', ming: 'Kamu memberi dengan terang-terangan. Membantu orang membuatmu merasa hidup.', diam: 'kecewa karena yang kamu beri tidak selalu kembali', gaya: 'kemurahan hati dan keterbukaan' },
+      '武曲': { id: 'Wu Qu', arti: 'Panglima Keuangan', ming: 'Kamu membuktikan lewat tindakan. Kata-kata manis tidak terlalu kamu percaya, termasuk dari dirimu sendiri.', diam: 'rasa sayang yang sulit kamu ucapkan', gaya: 'ketegasan, kerja keras, dan sikap praktis' },
+      '天同': { id: 'Tian Tong', arti: 'Kedamaian', ming: 'Kamu mencari hidup yang tenteram. Kelembutanmu membuat orang merasa aman menjadi diri sendiri.', diam: 'kebiasaan memendam demi menjaga suasana', gaya: 'kelembutan dan keinginan untuk damai' },
+      '廉贞': { id: 'Lian Zhen', arti: 'Gairah & Prinsip', ming: 'Perasaanmu kuat dan prinsipmu jelas. Kamu bisa sangat setia, dan sangat sulit melupakan ketidakadilan.', diam: 'pergulatan antara keinginan dan aturan yang kamu buat sendiri', gaya: 'intensitas dan kesetiaan pada prinsip' },
+      '天府': { id: 'Tian Fu', arti: 'Lumbung', ming: 'Kamu menjaga dan menyimpan. Orang merasa aman di dekatmu karena kamu memikirkan hari esok.', diam: 'cemas kehilangan rasa aman yang sudah susah payah dibangun', gaya: 'kehati-hatian dan kemampuan merawat yang ada' },
+      '太阴': { id: 'Tai Yin', arti: 'Bulan', ming: 'Batinmu halus. Kamu peduli lewat hal-hal kecil, dan kamu mengingat bagaimana orang membuatmu merasa.', diam: 'berharap dimengerti tanpa harus menjelaskan', gaya: 'kepekaan dan perhatian yang diam-diam' },
+      '贪狼': { id: 'Tan Lang', arti: 'Hasrat & Pesona', ming: 'Rasa ingin tahumu besar. Kamu ingin mencoba, bertemu, merasakan. Hidup yang datar membuatmu layu.', diam: 'rasa kosong yang kadang datang justru setelah mendapat yang diinginkan', gaya: 'rasa ingin tahu dan daya tarik' },
+      '巨门': { id: 'Ju Men', arti: 'Gerbang Kata', ming: 'Kamu bertanya sampai ke akar. Kata-katamu punya bobot, dan kamu cepat menangkap yang tidak konsisten.', diam: 'takut disalahpahami, sehingga kadang memilih diam atau bicara terlalu tajam', gaya: 'kejujuran dan kebutuhan akan kejelasan' },
+      '天相': { id: 'Tian Xiang', arti: 'Penengah', ming: 'Kamu adil dan menjaga keseimbangan. Orang membawa masalah mereka kepadamu karena kamu mendengarkan dua sisi.', diam: 'bingung menjawab ketika ditanya apa maumu sendiri', gaya: 'keadilan dan kesediaan melayani' },
+      '天梁': { id: 'Tian Liang', arti: 'Penaung', ming: 'Ada sisi pelindung yang matang dalam dirimu. Mungkin kamu merasa dewasa lebih cepat dari usiamu.', diam: 'rindu sesekali menjadi pihak yang dilindungi', gaya: 'sikap melindungi dan kebijaksanaan' },
+      '七杀': { id: 'Qi Sha', arti: 'Pejuang', ming: 'Kamu berani memulai lagi dari nol. Kamu lebih memilih jalan sulit yang milikmu daripada jalan mudah milik orang lain.', diam: 'kebiasaan bertarung sendirian, bahkan ketika bantuan tersedia', gaya: 'keberanian dan kemandirian' },
+      '破军': { id: 'Po Jun', arti: 'Pembaru', ming: 'Kamu tidak betah pada yang sudah mati rasa. Kamu membongkar supaya sesuatu yang lebih jujur bisa dibangun.', diam: 'letih karena hidup terasa selalu dalam perubahan', gaya: 'dorongan memperbarui dan keberanian melepas' }
+    };
+    const MINOR_TEXT = { '文昌': 'Wen Chang — kejernihan menulis dan belajar', '文曲': 'Wen Qu — kepekaan seni dan tutur kata', '左辅': 'Zuo Fu — kawan yang datang membantu', '右弼': 'You Bi — dukungan yang bekerja diam-diam' };
+
+    const LU_PALACE = ['Bakat terbesarmu adalah dirimu sendiri: pintu sering terbuka saat kamu tampil apa adanya.', 'Rezekimu mengalir lewat saudara dan rekan dekat. Berjalan bersama membuatmu lebih jauh.', 'Hubungan yang dekat menjadi sumber tenaga. Dicintai dengan baik membuatmu mekar.', 'Kegembiraan datang lewat anak, murid, atau karya yang kamu lahirkan.', 'Kamu punya naluri mengenali nilai, baik pada uang maupun pada kemampuanmu.', 'Merawat tubuh dan rutinitas memberi hasil yang lebih besar dari yang kamu kira.', 'Dunia luar ramah kepadamu. Tempat baru dan orang baru sering membawa kabar baik.', 'Teman dan jaringan adalah ladangmu. Kebaikan yang kamu tanam di sana tumbuh.', 'Pekerjaan bisa menjadi tempatmu bersinar, bukan sekadar tempat mencari nafkah.', 'Rumah dan akar adalah sumber dayamu. Tempat yang nyaman memulihkanmu.', 'Kamu punya kemampuan alami untuk menikmati hal sederhana. Jangan anggap itu remeh.', 'Dukungan dari orang tua, guru, atau atasan bisa menjadi pintu penting.'];
+    const JI_PALACE = ['Kamu paling keras kepada dirimu sendiri. Pelajaranmu: berdamai dengan diri yang belum selesai.', 'Ada rasa mengganjal soal saudara atau rekan dekat: merasa memberi lebih, atau kurang dianggap.', 'Soal hati adalah titik lembutmu. Kamu bisa mencintai sangat dalam sampai lupa bertanya apakah kamu juga dijaga.', 'Kamu mudah khawatir tentang anak atau karyamu, seolah nilaimu ditentukan oleh hasilnya.', 'Uang mudah berubah menjadi rasa cemas. Yang dicari sebenarnya mungkin rasa aman.', 'Kamu cenderung menunda mendengarkan tubuhmu sampai ia berteriak.', 'Berada di luar bisa menguras. Ada jarak antara wajah yang kamu tunjukkan dan yang kamu rasakan.', 'Kamu setia kepada teman, dan karena itu kecewamu juga dalam ketika mereka pergi.', 'Pekerjaan mudah mengambil tempat terlalu besar. Istirahat terasa seperti kesalahan, padahal bukan.', 'Rumah menyimpan cerita yang belum selesai. Rasa "pulang" mungkin sedang kamu bangun sendiri.', 'Pikiranmu sulit diam. Bahkan di saat tenang, ada bagian dirimu yang berjaga.', 'Ada harapan orang tua atau sosok otoritas yang masih kamu bawa, mungkin tanpa sadar.'];
+
+    // ===== Topik yang sedang dirasakan pengguna (opsional) =====
+    const TOPIK = {
+      arah: { label: 'Bingung menentukan arah', istana: 0, buka: 'Kamu bilang sedang bingung menentukan arah. Tidak tahu jalan bukan berarti tersesat. Kadang itu tanda bahwa peta yang lama sudah tidak cocok.' },
+      hati: { label: 'Soal hati / hubungan', istana: 2, buka: 'Kamu bilang yang sedang ramai adalah soal hati. Apa pun ceritanya, wajar kalau itu terasa memenuhi seluruh ruang.' },
+      kerja: { label: 'Pekerjaan / karya', istana: 8, buka: 'Kamu bilang pikiranmu sedang di pekerjaan. Semoga ada yang sudah mengatakannya: usahamu tetap berarti, juga ketika hasilnya belum terlihat.' },
+      uang: { label: 'Keuangan / rasa aman', istana: 4, buka: 'Kamu bilang yang sedang mengganjal adalah keuangan. Cemas soal itu bukan tanda kamu gagal. Itu tanda kamu sedang menjaga sesuatu yang penting.' },
+      keluarga: { label: 'Keluarga / rumah', istana: 9, buka: 'Kamu bilang yang sedang kamu bawa adalah soal keluarga. Kita bisa menyayangi mereka dan tetap merasa lelah. Keduanya boleh benar bersamaan.' },
+      lelah: { label: 'Lelah / butuh jeda', istana: 10, buka: 'Kamu bilang kamu sedang lelah. Terima kasih sudah jujur. Surat ini tidak akan menyuruhmu lebih kuat.' }
+    };
+
+    const RENGE_TEXT = {
+      Kayu: 'Inti namamu berunsur Kayu: ada pesan untuk terus tumbuh, belajar, dan memberi keteduhan.',
+      Api: 'Inti namamu berunsur Api: ada pesan untuk hadir, menghangatkan, dan berani terlihat.',
+      Tanah: 'Inti namamu berunsur Tanah: ada pesan untuk menjadi pijakan, jujur, dan bisa dipercaya.',
+      Logam: 'Inti namamu berunsur Logam: ada pesan untuk teguh, jernih, dan berani memilih.',
+      Air: 'Inti namamu berunsur Air: ada pesan untuk mengalir, memahami, dan menemukan jalan.'
+    };
+
+    const YEAR_ELEMENT_TEXT = {
+      Kayu: 'Elemen tahun Kayu menambahkan dorongan untuk bertumbuh dan memperbaiki keadaan.',
+      Api: 'Elemen tahun Api menambahkan semangat, ekspresi, dan hati yang cepat tersentuh.',
+      Tanah: 'Elemen tahun Tanah menambahkan kesabaran dan keinginan untuk menjadi sandaran.',
+      Logam: 'Elemen tahun Logam menambahkan ketegasan dan standar yang tinggi.',
+      Air: 'Elemen tahun Air menambahkan kepekaan dan kemampuan membaca suasana.'
+    };
+
+    const TAISUI_TEXT = {
+      chong: { type: 'Chong Tai Sui (冲太岁)', badge: 'Tahun Perubahan', tone: 'cinnabar', rule: 'Cabang shio berhadapan dengan cabang tahun', desc: 'Tahun ini cenderung menggoyang yang sudah lama diam: pekerjaan, tempat tinggal, atau cara lama menjalani hubungan. Terasa tidak stabil bukan berarti kamu salah langkah.', doTip: 'Pilih sendiri satu perubahan yang memang kamu inginkan, dan siapkan dana serta waktu cadangan.', avoidTip: 'Mempertahankan sesuatu hanya karena takut pada kosongnya.' },
+      zhi: { type: 'Zhi Tai Sui (值太岁)', badge: 'Ben Ming Nian • Tahun Cermin', tone: 'cinnabar', rule: 'Cabang shio sama dengan cabang tahun', desc: 'Dua belas tahun sekali, kamu bertemu cerminmu. Pertanyaan lama bisa muncul lagi: apakah ini hidup yang kumau? Tidak perlu dijawab sekaligus.', doTip: 'Tinjau ulang arah hidupmu pelan-pelan, dan dahulukan kesehatan serta tidur.', avoidTip: 'Mengambil keputusan besar hanya supaya rasa gelisahnya cepat hilang.' },
+      xing: { type: 'Xing Tai Sui (刑太岁)', badge: 'Tahun Menjaga Batas', tone: 'gold', rule: 'Hubungan gesekan antarcabang (刑)', desc: 'Gesekan kecil bisa terasa lebih besar dari biasanya, baik dengan aturan, orang lain, maupun dirimu sendiri. Batas yang jelas akan menyelamatkan banyak tenaga.', doTip: 'Baca ulang perjanjian, tuliskan kesepakatan, dan beri jeda sebelum membalas.', avoidTip: 'Menghukum diri sendiri atas kesalahan yang sudah kamu perbaiki.' },
+      hai: { type: 'Hai Tai Sui (害太岁)', badge: 'Tahun Kejujuran Halus', tone: 'gold', rule: 'Hubungan salah paham antarcabang (害)', desc: 'Yang perlu dijaga tahun ini adalah komunikasi. Banyak luka datang bukan dari niat buruk, tetapi dari hal yang tidak pernah ditanyakan.', doTip: 'Tanyakan langsung dan tuliskan kesepakatan penting.', avoidTip: 'Menebak isi hati orang lain, lalu bersedih karena tebakan itu.' },
+      po: { type: 'Po Tai Sui (破太岁)', badge: 'Tahun Menambal', tone: 'gold', rule: 'Hubungan retak antarcabang (破)', desc: 'Ada kebocoran kecil yang meminta perhatian: pengeluaran, waktu, atau hubungan yang mulai renggang. Diperbaiki sekarang, ia tetap kecil.', doTip: 'Cek pengeluaran bulanan dan hubungi satu orang yang mulai jauh.', avoidTip: 'Menunda hal kecil sampai menjadi besar.' },
+      liuhe: { type: 'Harmonis (Liu He 六合)', badge: 'Tahun Ditemani', tone: 'jade', rule: 'Pasangan harmonis dengan cabang tahun (六合)', desc: 'Tahun ini lebih mudah menemukan orang yang sejalan. Kamu tidak harus mengerjakan semuanya sendirian.', doTip: 'Terima ajakan bekerja sama dan ucapkan apa yang kamu butuhkan.', avoidTip: 'Menolak bantuan hanya karena terbiasa mandiri.' },
+      sanhe: { type: 'Harmonis (San He 三合)', badge: 'Tahun Didukung', tone: 'jade', rule: 'Satu kelompok harmoni dengan cabang tahun (三合)', desc: 'Arusnya searah denganmu. Usaha yang selama ini terasa berat bisa mulai menemukan irama.', doTip: 'Mulai hal yang sudah lama kamu tunda, bersama orang yang kamu percaya.', avoidTip: 'Terlena sehingga lupa menjaga kebiasaan baik.' },
+      none: { type: 'Netral & Stabil (平和)', badge: 'Tahun Merawat', tone: 'jade', rule: 'Tidak ada hubungan khusus dengan cabang tahun', desc: 'Tidak ada dorongan besar dari tahun ini, dan itu kabar baik. Ada ruang untuk merawat yang sudah ada.', doTip: 'Bangun satu kebiasaan kecil dan jaga sepanjang tahun.', avoidTip: 'Mengira hidupmu tertinggal hanya karena sedang tenang.' }
+    };
+
+    // ===== Tiao Hou (Qiong Tong Bao Jian): batang yang dianjurkan per Day Master × bulan 寅…丑 =====
+    const TIAOHOU = {
+      '甲': '丙癸 庚丙丁 庚丁壬 癸丁庚 癸丁庚 癸庚丁 庚丁壬 丁丙庚 庚甲丁 庚丁丙 丁庚丙 丁庚丙', '乙': '丙癸 丙癸 癸丙戊 癸 癸丙 癸丙 丙癸己 癸丙丁 癸辛 丙戊 丙 丙',
+      '丙': '壬庚 壬己 壬甲 壬庚癸 壬庚 壬庚 壬戊 壬癸 甲壬 甲戊庚 壬戊己 壬甲', '丁': '甲庚 庚甲 甲庚 甲庚 壬庚癸 甲壬庚 甲庚丙 甲庚丙 甲庚戊 甲庚 甲庚 甲庚',
+      '戊': '丙甲癸 丙甲癸 甲丙癸 甲丙癸 壬甲丙 癸丙甲 丙癸甲 丙癸 甲丙癸 甲丙 丙甲 丙甲', '己': '丙庚甲 甲癸丙 丙癸甲 癸丙 癸丙 癸丙 丙癸 丙癸 甲丙癸 丙甲戊 丙甲戊 丙甲戊',
+      '庚': '戊甲壬 丁甲丙 甲丁壬 壬戊丙 壬癸 丁甲 丁甲 丁甲丙 甲壬 丁丙 丁甲丙 丙丁甲', '辛': '己壬庚 壬甲 壬甲 壬甲癸 壬己癸 壬庚甲 壬甲戊 壬甲 壬甲 壬丙 丙戊壬 丙壬戊',
+      '壬': '庚丙戊 戊辛庚 甲庚 壬辛庚 癸庚辛 辛甲 戊丁 甲庚 甲丙 戊丙庚 戊丙 丙丁甲', '癸': '辛丙 庚辛 丙辛甲 辛 庚辛壬 庚辛壬 丁 辛丙 辛甲壬 庚辛戊 丙辛 丙丁'
+    };
+    const stemOf = c => STEMS.find(s => s.char === c);
+
+    // ===== Sepuluh Dewa (十神) =====
+    const CANG_GAN = ['癸', '己癸辛', '甲丙戊', '乙', '戊乙癸', '丙戊庚', '丁己', '己丁乙', '庚壬戊', '辛', '戊辛丁', '壬甲'];
+    function tenGod(dm, s) {
+      const same = dm.polarity === s.polarity;
+      if (s.element === dm.element) return same ? '比肩' : '劫财';
+      if (SHENG_MAP[dm.element] === s.element) return same ? '食神' : '伤官';
+      if (KE_MAP[dm.element] === s.element) return same ? '偏财' : '正财';
+      if (KE_MAP[s.element] === dm.element) return same ? '七杀' : '正官';
+      return same ? '偏印' : '正印';
+    }
+    function analyseTenGods(pillars, dm) {
+      const score = {};
+      const add = (c, v) => { const g = tenGod(dm, stemOf(c)); score[g] = (score[g] || 0) + v; };
+      pillars.forEach((p, i) => {
+        if (i !== 2) add(p.stem.char, 1);
+        const hs = CANG_GAN[p.branch.id], share = hs.length === 1 ? [1] : hs.length === 2 ? [0.7, 0.3] : [0.6, 0.25, 0.15];
+        [...hs].forEach((c, j) => add(c, share[j] * (p.isMonth ? 2.2 : 1)));
+      });
+      const rank = Object.entries(score).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+      const groups = [['比肩', '劫财'], ['食神', '伤官'], ['偏财', '正财'], ['七杀', '正官'], ['偏印', '正印']];
+      return { score, rank, missing: groups.findIndex(g => !score[g[0]] && !score[g[1]]) };
+    }
+    const TEN_GOD_TEXT = {
+      '比肩': { id: 'Bi Jian', nama: 'Si Mandiri', teks: 'Kamu lebih suka mengerjakan sendiri daripada menjelaskan berkali-kali. Ketika ada yang mengatur terlalu dekat, kamu mundur, atau diam-diam tetap memakai caramu. Bukan karena sombong. Kamu hanya sudah lama belajar mengandalkan dirimu sendiri.' },
+      '劫财': { id: 'Jie Cai', nama: 'Si Setia Kawan', teks: 'Kamu gampang turun tangan untuk orang yang kamu anggap dekat: waktu, tenaga, kadang uang. Lalu ada malam ketika kamu menghitung dalam hati, berapa banyak yang akan melakukan hal yang sama untukmu.' },
+      '食神': { id: 'Shi Shen', nama: 'Si Penikmat Hidup', teks: 'Kamu tahu cara membuat suasana menjadi ringan. Makan enak, obrolan santai, hal kecil yang indah. Justru karena itu, sedikit orang yang sadar kapan senyummu sebenarnya sedang menutupi sesuatu.' },
+      '伤官': { id: 'Shang Guan', nama: 'Si Tak Mau Biasa', teks: 'Kamu cepat melihat apa yang tidak masuk akal, dan sulit pura-pura setuju. Beberapa kali kamu menyesal bukan karena isi ucapanmu, melainkan karena nadanya. Di balik itu ada keinginan sederhana: dianggap berarti.' },
+      '偏财': { id: 'Pian Cai', nama: 'Si Murah Tangan', teks: 'Kamu luwes dengan orang dan cepat mencium peluang. Kamu juga sulit melihat orang lain kekurangan. Uang dan perhatian mudah keluar darimu, sampai suatu hari kamu sadar belum menyisihkan untuk dirimu sendiri.' },
+      '正财': { id: 'Zheng Cai', nama: 'Si Penjaga', teks: 'Kamu menghitung sebelum melangkah, karena ada yang ingin kamu jaga. Kamu menunjukkan sayang dengan mencukupi, bukan dengan kata manis. Kadang kamu sedih ketika itu tidak terbaca sebagai cinta.' },
+      '七杀': { id: 'Qi Sha', nama: 'Si Tahan Tekanan', teks: 'Kamu terbiasa siaga. Saat keadaan genting kamu malah tenang dan bergerak, tetapi ketika semuanya baik-baik saja, tubuhmu masih menunggu masalah berikutnya. Beristirahat sungguhan adalah hal yang harus kamu pelajari.' },
+      '正官': { id: 'Zheng Guan', nama: 'Si Bertanggung Jawab', teks: 'Kamu memikirkan apa yang seharusnya sebelum memikirkan apa yang kamu mau. Kamu menepati janji meski sudah tidak enak badan. Satu teguran kecil bisa terulang di kepalamu berhari-hari, padahal yang menegur sudah lupa.' },
+      '偏印': { id: 'Pian Yin', nama: 'Si Penyelam', teks: 'Kamu butuh waktu sendiri, dan sering harus menjelaskan bahwa itu bukan marah. Pikiranmu masuk lebih dalam dari yang orang kira. Kadang kamu merasa seperti menonton keramaian dari balik kaca.' },
+      '正印': { id: 'Zheng Yin', nama: 'Si Pengayom', teks: 'Orang datang kepadamu untuk didengar, dan kamu menyimpan cerita mereka baik-baik. Kamu lebih cepat memaklumi daripada menuntut. Masalahnya, permakluman itu jarang kamu berikan kepada dirimu sendiri.' }
+    };
+    const MISSING_TEXT = [
+      'Yang tidak tampak dalam baganmu adalah unsur kawan sejajar. Meminta ditemani mungkin terasa asing, padahal itu yang kamu perlukan.',
+      'Yang tidak tampak dalam baganmu adalah unsur ungkapan. Perasaanmu ada, hanya sering terlambat menjadi kata.',
+      'Yang tidak tampak dalam baganmu adalah unsur kepemilikan. Kamu bisa bekerja keras, lalu lupa menikmati atau menagih yang menjadi hakmu.',
+      'Yang tidak tampak dalam baganmu adalah unsur aturan. Kamu bergerak lebih baik dengan batas yang kamu pilih sendiri daripada yang dipaksakan.',
+      'Yang tidak tampak dalam baganmu adalah unsur pengasuh. Mungkin kamu terbiasa menenangkan diri sendiri, dan canggung saat ada yang benar-benar merawatmu.'
+    ];
+
+    // Terang-redup bintang pada cabang 子…亥
+    const STAR_LIGHT = { '武曲': '旺庙得利庙平旺庙得利庙平', '天相': '庙庙庙陷得得庙得庙陷得得', '太阳': '陷不旺庙旺旺旺得得平不陷', '天梁': '庙旺庙庙庙陷庙旺陷得庙陷', '七杀': '旺庙庙旺庙平旺庙庙旺庙平', '天机': '庙陷得旺利平庙陷得旺利平', '紫微': '平庙旺旺得旺庙庙旺旺得旺', '破军': '庙旺得陷旺平庙旺得陷旺平', '廉贞': '平利庙平利陷平利庙平利陷', '天府': '庙庙庙得庙得旺庙得旺庙得', '太阴': '庙庙旺陷陷陷不不利旺旺庙', '贪狼': '旺庙平利庙陷旺庙平利庙陷', '天同': '旺不利平平庙陷不旺平平庙', '巨门': '旺不庙庙陷旺旺不庙庙陷旺' };
+    const lightText = (s, branchId) => {
+      const v = STAR_LIGHT[s][branchId];
+      if (v === '庙' || v === '旺') return 'Posisinya terang, jadi sifat ini mudah terlihat oleh orang lain.';
+      if (v === '陷' || v === '不') return 'Posisinya redup, jadi sifat ini lebih banyak kamu rasakan sendiri dan mungkin perlu usaha untuk dimunculkan.';
+      return '';
+    };
+
+    // ===== Siklus 10 tahun (大限) =====
+    function currentDecade(chart, lunarYear, gender) {
+      if (!gender) return null;
+      const age = BASE_YEAR - lunarYear + 1;
+      const i = Math.floor((age - chart.ju) / 10);
+      if (i < 0 || i > 11) return null;
+      const yang = mod(lunarYear - 4, 2) === 0;
+      const dir = yang === (gender === 'pria') ? 1 : -1;
+      const b = mod(chart.palaces[0].branch.id + dir * i, 12);
+      const from = chart.ju + i * 10;
+      return { palace: chart.palaces.find(p => p.branch.id === b), from, to: from + 9, age };
+    }
+    const DECADE_TEXT = [
+      'Fase ini berpusat pada dirimu: siapa kamu ketika tidak sedang memenuhi harapan siapa pun.',
+      'Fase ini banyak bicara soal saudara dan rekan dekat: siapa yang benar-benar berjalan bersamamu.',
+      'Fase ini berputar di sekitar hubungan: belajar dekat tanpa kehilangan diri.',
+      'Fase ini mengajakmu melahirkan sesuatu: anak, karya, atau sisi dirimu yang lama tidak bermain.',
+      'Fase ini soal nilai: uang, dan pertanyaan yang lebih dalam tentang seberapa kamu merasa layak.',
+      'Fase ini meminta kamu mendengarkan tubuh dan luka lama yang selama ini kamu lewati.',
+      'Fase ini mendorongmu keluar: tempat baru, orang baru, versi dirimu yang belum dikenal lingkungan lama.',
+      'Fase ini menyaring pertemanan. Yang tinggal mungkin lebih sedikit, tetapi lebih jujur.',
+      'Fase ini berat di karya dan tanggung jawab. Kamu sedang membangun, dan wajar kalau rasanya tidak pernah selesai.',
+      'Fase ini soal rumah: mencari, membangun, atau berdamai dengan tempat asalmu.',
+      'Fase ini masuk ke dalam. Yang dulu cukup membuatmu senang mungkin tidak lagi, dan kamu sedang mencari yang baru.',
+      'Fase ini mempertemukanmu lagi dengan orang tua atau sosok yang membentukmu, termasuk suara mereka di dalam kepalamu.'
+    ];
 
     function evalSanCaiHarmony(sanCai) {
       const [tian, ren, di] = sanCai;
@@ -1206,55 +1635,24 @@
       return { label: 'Seimbang & Stabil (平和)', cls: 'bg-gold-soft text-ink border-gold/40', note: 'Konfigurasi elemen nama cenderung stabil dan saling menguatkan.' };
     }
 
-    function resolveCity(rawPlace) {
-      const key = (rawPlace || '').trim().toLowerCase();
-      if (CITY_LOOKUP[key]) return { raw: rawPlace, ...CITY_LOOKUP[key], isFallback: false };
-      if (key.includes('bali') || key.includes('makassar') || key.includes('sulawesi') || key.includes('ntb') || key.includes('ntt')) {
-        return { raw: rawPlace, label: rawPlace, tz: 'WITA (UTC+8)', lon: 115.0, region: 'Estimasi Wilayah WITA', confidence: 'Fallback Regional', isFallback: true };
+    function resolveCity(rawPlace, year) {
+      const key = (rawPlace || '').trim().toLowerCase().replace(/^(kota|kabupaten|kab\.?)\s+/, '');
+      let c = CITY_LOOKUP[key], isFallback = false;
+      if (!c) {
+        isFallback = true;
+        const z = /(papua|maluku|jayapura|ambon)/.test(key) ? ['WIT', 135] : /(bali|sulawesi|ntb|ntt|lombok|kalimantan (timur|selatan|utara))/.test(key) ? ['WITA', 118] : ['WIB', 107];
+        c = { label: rawPlace, tz: TZ_OF[z[0]], lon: z[1], region: REGION_OF[z[0]], confidence: 'Lokasi perkiraan' };
       }
-      if (key.includes('papua') || key.includes('maluku') || key.includes('jayapura') || key.includes('ambon')) {
-        return { raw: rawPlace, label: rawPlace, tz: 'WIT (UTC+9)', lon: 135.0, region: 'Estimasi Wilayah WIT', confidence: 'Fallback Regional', isFallback: true };
-      }
-      return { raw: rawPlace, label: rawPlace, tz: 'WIB (UTC+7)', lon: 106.8, region: 'Fallback Wilayah Standar', confidence: 'Fallback Regional', isFallback: true };
+      return { raw: rawPlace, ...c, isFallback, zone: zoneOf(c.tz, c.label, year) };
     }
 
-    function getYearPillar(year) {
-      const stemId = ((year - 4) % 10 + 10) % 10;
-      const branchId = ((year - 4) % 12 + 12) % 12;
-      return { stem: STEMS[stemId], branch: BRANCHES[branchId] };
-    }
 
-    function getMonthPillar(yearStemId, month, day) {
-      const jieDay = JIE_START_DAY[month] || 6;
-      const effectiveMonth = day < jieDay ? (month === 1 ? 12 : month - 1) : month;
-      const branchId = effectiveMonth % 12;
-      const stemStart = ((yearStemId % 5) * 2 + 2) % 10;
-      const offset = (branchId - 2 + 12) % 12;
-      const stemId = (stemStart + offset) % 10;
-      return { stem: STEMS[stemId], branch: BRANCHES[branchId] };
-    }
 
-    function getDayPillar(y, m, d) {
-      const ref = Date.UTC(2000, 0, 1);
-      const target = Date.UTC(y, m - 1, d);
-      const diffDays = Math.round((target - ref) / 86400000);
-      const stemId = ((4 + diffDays) % 10 + 10) % 10;
-      const branchId = ((6 + diffDays) % 12 + 12) % 12;
-      return { stem: STEMS[stemId], branch: BRANCHES[branchId] };
-    }
 
     function getSeasonName(branchId) {
-      if ([2, 3, 4].includes(branchId)) return 'Musim Semi (Kayu kuat)';
-      if ([5, 6, 7].includes(branchId)) return 'Musim Panas (Api kuat)';
-      if ([8, 9, 10].includes(branchId)) return 'Musim Gugur (Logam kuat)';
-      return 'Musim Dingin (Air kuat)';
+      return ['musim dingin', 'akhir musim dingin', 'awal musim semi', 'musim semi', 'akhir musim semi', 'awal musim panas', 'musim panas', 'akhir musim panas', 'awal musim gugur', 'musim gugur', 'akhir musim gugur', 'awal musim dingin'][branchId];
     }
 
-    function getStrokeInfo(ch) {
-      if (RADICAL_OVERRIDES[ch]) return { char: ch, stroke: RADICAL_OVERRIDES[ch], exact: true, rule: 'Radikal Kangxi' };
-      if (KANGXI_STROKES[ch]) return { char: ch, stroke: KANGXI_STROKES[ch], exact: true, rule: 'Kamus Kangxi' };
-      return { char: ch, stroke: 6 + (ch.charCodeAt(0) % 13), exact: false, rule: 'Estimasi' };
-    }
 
     function numToElement(n) {
       const d = Math.abs(n) % 10;
@@ -1273,141 +1671,60 @@
 
     function getTaiSuiForYear(birthBranchId, targetYear) {
       const pillar = getYearPillar(targetYear);
-      const cur = pillar.branch.id;
-      const isXing =
-        (birthBranchId === cur && [4, 6, 9, 11].includes(cur)) ||
-        (cur === 7 && [1, 10].includes(birthBranchId));
-
-      let rel;
-      if (birthBranchId === cur) {
-        const extraXing = isXing ? ' + Zi Xing (自刑)' : '';
-        rel = {
-          type: `Zhi Tai Sui${extraXing} (值太岁)`, badge: 'Ben Ming Nian • Cermin Diri', tone: 'cinnabar',
-          rule: isXing ? 'Cabang sama + Zi Xing (evaluasi diri mendalam)' : 'Cabang sama dengan tahun berjalan',
-          desc: 'Titik balik 12 tahunan dengan intensitas emosi tinggi. Prioritaskan ketenangan, hindari perfeksionisme berlebihan, dan tata ulang arah hidup.',
-          doTip: 'Fokus menata ulang fondasi hidup, perkuat rutinitas kesehatan, dan catat evaluasi bulanan secara jujur.',
-          avoidTip: 'Hindari keputusan impulsif berskala besar atau memaksakan standar kesempurnaan yang menguras batin.'
-        };
-      } else if ((birthBranchId + 6) % 12 === cur) {
-        rel = {
-          type: 'Chong Tai Sui (冲太岁)', badge: 'Dinamis • Perubahan Besar', tone: 'cinnabar',
-          rule: 'Oposisi 180° (selisih 6 cabang)',
-          desc: 'Mendorong pembaruan karier, lokasi, atau relasi. Sikapi dengan fleksibel agar perubahan menjadi lompatan.',
-          doTip: 'Bersikap proaktif menghadapi perubahan: rapikan rencana cadangan keuangan dan buka ruang untuk skill baru.',
-          avoidTip: 'Hindari mempertahankan situasi usang dengan keras kepala atau terlibat konflik frontal yang tidak perlu.'
-        };
-      } else if (isXing) {
-        rel = {
-          type: 'Xing Tai Sui (刑太岁)', badge: 'Ujian Integritas & Batasan', tone: 'gold',
-          rule: 'Interaksi San Xing / Zi Xing',
-          desc: 'Waspadai gesekan aturan, detail kontrak, dan kelelahan mental. Utamakan kesabaran dan ketelitian.',
-          doTip: 'Periksa ulang setiap perjanjian tertulis, patuhi prosedur, dan jadwalkan istirahat berkala.',
-          avoidTip: 'Hindari menandatangani komitmen tergesa-gesa atau menyepelekan detail administrasi.'
-        };
-      } else if ([[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]].some(([a,b]) => (a === birthBranchId && b === cur) || (b === birthBranchId && a === cur))) {
-        rel = {
-          type: 'Hai Tai Sui (害太岁)', badge: 'Waspadai Komunikasi', tone: 'gold',
-          rule: 'Interaksi Liu Hai',
-          desc: 'Perjelas ekspektasi dan kesepakatan tertulis untuk menghindari salah paham dalam relasi atau kerja sama.',
-          doTip: 'Konfirmasi ulang pesan penting secara tenang dan dokumentasikan kesepakatan kerja secara jelas.',
-          avoidTip: 'Hindari berasumsi tanpa bertanya langsung atau mudah tersulut rumor di lingkungan sosial.'
-        };
-      } else if ([[0,9],[1,4],[2,11],[3,6],[5,8],[7,10]].some(([a,b]) => (a === birthBranchId && b === cur) || (b === birthBranchId && a === cur))) {
-        rel = {
-          type: 'Po Tai Sui (破太岁)', badge: 'Audit Kebocoran Energi', tone: 'gold',
-          rule: 'Interaksi Liu Po',
-          desc: 'Sediakan cadangan waktu dan anggaran; rapikan rencana agar fondasi tetap kokoh.',
-          doTip: 'Lakukan audit anggaran bulanan, sediakan buffer waktu di jadwal, dan jaga kualitas relasi inti.',
-          avoidTip: 'Hindari spekulasi finansial tanpa dasar kuat atau menunda pemeliharaan hal kecil hingga membesar.'
-        };
-      } else if ([2, 7, 10].includes(birthBranchId) && cur === 6) {
-        rel = {
-          type: 'Harmonis (合太岁)', badge: 'Sangat Mendukung', tone: 'jade',
-          rule: 'Harmoni Trine dengan Wu',
-          desc: 'Arus dukungan sosial dan kolaborasi terbuka lebar. Waktu tepat untuk memperluas karya.',
-          doTip: 'Manfaatkan momentum ini untuk kolaborasi strategis, memperluas jaringan, dan meluncurkan karya utama.',
-          avoidTip: 'Hindari menunda peluang baik karena ragu berlebihan atau terlena tanpa menjaga konsistensi.'
-        };
-      } else {
-        rel = {
-          type: 'Netral & Stabil (平和)', badge: 'Seimbang', tone: 'jade',
-          rule: 'Tidak ada benturan langsung',
-          desc: 'Ritme tahunan cenderung stabil. Fokus pada konsistensi dan penguatan kebiasaan baik.',
-          doTip: 'Bangun kebiasaan bernilai majemuk (kesehatan, belajar, tabungan) saat arus energi sedang tenang.',
-          avoidTip: 'Hindari kehilangan fokus atau berhenti berinovasi hanya karena situasi terasa nyaman.'
-        };
-      }
+      const keys = taiSuiRelations(birthBranchId, pillar.branch.id);
+      const order = ['chong', 'zhi', 'xing', 'hai', 'po', 'liuhe', 'sanhe'].filter(k => keys.includes(k));
+      const relation = { ...TAISUI_TEXT[order[0] || 'none'], also: order.slice(1).map(k => TAISUI_TEXT[k].type) };
       return {
-        year: targetYear,
-        pillar,
-        general: `Siklus ${targetYear} ${pillar.stem.char}${pillar.branch.char} (${pillar.stem.pinyin} ${pillar.branch.pinyin} • ${pillar.branch.animal} ${pillar.stem.element})`,
-        relation: rel
+        year: targetYear, pillar, relation,
+        general: `Siklus ${targetYear} ${pillar.stem.char}${pillar.branch.char} (${pillar.stem.pinyin} ${pillar.branch.pinyin} • ${pillar.branch.animal} ${pillar.stem.element})`
       };
     }
 
-    function computeAstroQi(nama, hanzi, dateStr, tempat) {
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function computeAstroQi(nama, hanzi, dateStr, tempat, jam = '', topik = '', gender = '') {
       const [y, m, d] = dateStr.split('-').map(Number);
-      const city = resolveCity(tempat);
-      const isTransboundary = (m === 1 && d >= 15) || (m === 2 && d <= 20);
-      const cnyStr = CNY_DATES[y] || '';
-      const boundaryLabel = cnyStr ? `Transisi Imlek (${y}-${cnyStr})` : 'Transisi Imlek / Li Chun';
+      const city = resolveCity(tempat, y);
+      const bm = resolveBirthMoment(y, m, d, jam, city);
+      const lunar = solarToLunar(bm.dy, bm.dm, bm.dd);
 
-      const baziYear = (m === 1 || (m === 2 && d < 4)) ? y - 1 : y;
-      const yearPillar = getYearPillar(baziYear);
-      const monthPillar = getMonthPillar(yearPillar.stem.id, m, d);
-      const dayPillar = getDayPillar(y, m, d);
+      const { yearPillar, monthPillar } = getSolarPillars(bm.utc, y);
+      const dayPillar = getDayPillar(bm.dy, bm.dm, bm.dd);
+      const hourPillar = bm.hasHour ? getHourPillar(dayPillar.stem.id, bm.hourIdx) : null;
 
-      let shioYear = y;
-      if (cnyStr) {
-        const [cm, cd] = cnyStr.split('-').map(Number);
-        if (m < cm || (m === cm && d < cd)) shioYear = y - 1;
-      } else if (m === 1 || (m === 2 && d < 4)) {
-        shioYear = y - 1;
-      }
-      const shioPillar = getYearPillar(shioYear);
-      const shioProfile = SHIO_PROFILES[shioPillar.branch.animal];
+      // Tanpa jam lahir: apakah pilar bulan/tahun bisa berbeda pada hari itu?
+      const dayStart = Date.UTC(y, m - 1, d) - bm.off * 60000;
+      const a = getSolarPillars(dayStart, y), z = getSolarPillars(dayStart + 86399000, y);
+      const seasonEdge = !bm.hasHour && (a.monthPillar.branch.id !== z.monthPillar.branch.id);
 
-      const weights = { Kayu: 0, Api: 0, Tanah: 0, Logam: 0, Air: 0 };
-      [yearPillar, monthPillar, dayPillar].forEach(p => {
-        weights[p.stem.element] += 1.0;
-        p.branch.hidden.forEach((h, idx) => { weights[h] += idx === 0 ? 0.7 : 0.35; });
-      });
-      const seasonBranch = monthPillar.branch.id;
-      const seasonName = getSeasonName(seasonBranch);
-      if ([2, 3, 4].includes(seasonBranch)) weights.Kayu += 0.6;
-      else if ([5, 6, 7].includes(seasonBranch)) weights.Api += 0.6;
-      else if ([8, 9, 10].includes(seasonBranch)) weights.Logam += 0.6;
-      else weights.Air += 0.6;
-
-      const sorted = Object.entries(weights).sort((a, b) => b[1] - a[1]);
-      const dominantElem = sorted[0][0];
-      const yongShen = sorted[sorted.length - 1][0];
+      const shioPillar = getYearPillar(lunar.year);
+      const pillars = [yearPillar, { ...monthPillar, isMonth: true }, dayPillar];
+      if (hourPillar) pillars.push(hourPillar);
+      const tenGods = analyseTenGods(pillars, dayPillar.stem);
+      const an = analyseBazi(pillars, monthPillar.branch, dayPillar.stem);
 
       const cleanHanzi = (hanzi || '').trim();
-      const hanziChars = Array.from(cleanHanzi).filter(c => /[\u4e00-\u9fff\u2e80-\u2eff]/.test(c));
+      const hanziChars = Array.from(cleanHanzi).filter(c => /[\u4e00-\u9fff]/.test(c));
       let wuGe = null;
-      if (hanziChars.length > 0) {
+      if (hanziChars.length > 1) {
         const details = hanziChars.map(getStrokeInfo);
-        const firstTwo = hanziChars.slice(0, 2).join('');
-        const isCompound = hanziChars.length >= 3 && COMPOUND_SURNAMES.includes(firstTwo);
-        let tianGe, renGe, diGe, waiGe, zongGe;
-        zongGe = details.reduce((acc, item) => acc + item.stroke, 0);
-        if (isCompound) {
-          const s1 = details[0].stroke, s2 = details[1].stroke, g1 = details[2].stroke, g2 = details[3] ? details[3].stroke : 0;
-          tianGe = s1 + s2; renGe = s2 + g1; diGe = g2 > 0 ? g1 + g2 : g1 + 1; waiGe = g2 > 0 ? s1 + g2 : s1 + 1;
-        } else {
-          const s1 = details[0].stroke, g1 = details[1] ? details[1].stroke : 0, g2 = details[2] ? details[2].stroke : 0;
-          tianGe = s1 + 1; renGe = details.length === 1 ? s1 + 1 : s1 + g1; diGe = details.length >= 3 ? g1 + g2 : (details.length === 2 ? g1 + 1 : 2); waiGe = details.length >= 3 ? g2 + 1 : 2;
-        }
+        const isCompound = hanziChars.length >= 3 && COMPOUND_SURNAMES.includes(hanziChars.slice(0, 2).join(''));
+        const sur = details.slice(0, isCompound ? 2 : 1).map(x => x.stroke), giv = details.slice(isCompound ? 2 : 1).map(x => x.stroke);
+        const sum = arr => arr.reduce((p, c) => p + c, 0);
+        const zongGe = sum(sur) + sum(giv);
+        const tianGe = isCompound ? sum(sur) : sur[0] + 1;
+        const renGe = sur[sur.length - 1] + giv[0];
+        const diGe = giv.length > 1 ? sum(giv) : giv[0] + 1;
+        const waiGe = Math.max(2, zongGe - renGe + (isCompound ? 0 : 1) + (giv.length > 1 ? 0 : 1));
         const sanCai = [numToElement(tianGe), numToElement(renGe), numToElement(diGe)];
         wuGe = {
-          details, isCompound, hasEstimated: details.some(item => !item.exact),
+          details, isCompound, hasUnknown: details.some(i => !i.exact), renGeElement: sanCai[1],
           grids: [
-            { name: 'Tian Ge (天格)', val: tianGe, role: 'Warisan / Lingkungan Awal', info: getShuLiInfo(tianGe) },
-            { name: 'Ren Ge (人格)', val: renGe, role: 'Inti Karakter & Fokus Hidup', info: getShuLiInfo(renGe) },
-            { name: 'Di Ge (地格)', val: diGe, role: 'Masa Muda & Fondasi Emosi', info: getShuLiInfo(diGe) },
-            { name: 'Wai Ge (外格)', val: waiGe, role: 'Relasi Sosial & Citra Luar', info: getShuLiInfo(waiGe) },
-            { name: 'Zong Ge (总格)', val: zongGe, role: 'Kematangan Paruh Akhir', info: getShuLiInfo(zongGe) }
+            { name: 'Tian Ge (天格)', val: tianGe, role: 'Warisan keluarga; dimiliki bersama semarga', info: getShuLiInfo(tianGe) },
+            { name: 'Ren Ge (人格)', val: renGe, role: 'Inti nama; bagian paling utama', info: getShuLiInfo(renGe) },
+            { name: 'Di Ge (地格)', val: diGe, role: 'Masa muda & fondasi emosi', info: getShuLiInfo(diGe) },
+            { name: 'Wai Ge (外格)', val: waiGe, role: 'Pergaulan & dukungan luar', info: getShuLiInfo(waiGe) },
+            { name: 'Zong Ge (总格)', val: zongGe, role: 'Paruh kedua kehidupan', info: getShuLiInfo(zongGe) }
           ],
           sanCai, sanCaiHarmony: evalSanCaiHarmony(sanCai)
         };
@@ -1431,12 +1748,13 @@
       ];
       const daily = hexagrams[seed % hexagrams.length];
 
+      const chart = bm.hasHour ? computeZiWei(lunar, bm.hourIdx) : null;
       return {
-        input: { nama, hanzi: cleanHanzi, dateStr, tempat },
-        meta: { resolved_city: city, transboundary_notice: isTransboundary, boundaryLabel },
-        shio: { yearPillar: shioPillar, profile: shioProfile },
-        bazi: { yearPillar, monthPillar, dayPillar, weightedElems: weights, seasonName, dominantElem, yongShen },
-        ziwei: { siHua: SI_HUA_YEAR[shioPillar.stem.id] },
+        input: { nama, hanzi: cleanHanzi, dateStr, tempat, jam: bm.hasHour ? jam : '', topik, gender },
+        meta: { resolved_city: city, transboundary_notice: seasonEdge || bm.nearEdge, boundaryLabel: seasonEdge ? 'Lahir di hari pergantian musim' : 'Jam lahir dekat batas', seasonEdge, birth: bm, lunar },
+        shio: { yearPillar: shioPillar, profile: SHIO_PROFILES[shioPillar.branch.animal] },
+        bazi: { yearPillar, monthPillar, dayPillar, hourPillar, weightedElems: an.weights, pct: an.pct, support: an.support, strength: an.strength, yongReason: an.reason, yongStem: an.yongStem, tenGods, seasonName: getSeasonName(monthPillar.branch.id), dominantElem: an.dominant, yongShen: an.yong, dayMaster: DAY_MASTER[dayPillar.stem.char] },
+        ziwei: { siHua: SI_HUA_YEAR[shioPillar.stem.id], chart, decade: chart ? currentDecade(chart, lunar.year, gender) : null },
         wuGe, taisuiByYear,
         daily: { ...daily, dateLabel: today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }
       };
@@ -1457,7 +1775,7 @@
       const city = data.meta.resolved_city;
       document.getElementById('bannerNama').textContent = data.input.nama;
       document.getElementById('bannerHanzi').textContent = data.input.hanzi || '';
-      document.getElementById('bannerSub').textContent = `Lahir ${data.input.dateStr} • ${city.label} (${city.tz})`;
+      document.getElementById('bannerSub').textContent = `Lahir ${data.input.dateStr}${data.input.jam ? ' pukul ' + data.input.jam.replace(':', '.') : ''} • ${city.label} (${city.tz})`;
       document.getElementById('bannerCityBadge').textContent = city.confidence;
       const bBadge = document.getElementById('bannerBoundaryBadge');
       bBadge.textContent = data.meta.boundaryLabel;
@@ -1467,6 +1785,7 @@
       document.getElementById('bannerYongShen').textContent = data.bazi.yongShen;
       document.getElementById('bannerTaiSui').textContent = data.taisuiByYear[activeTaiSuiYear].relation.type.split(' (')[0];
 
+      renderLetterPanel(data);
       renderShioPanel(data);
       renderBaziPanel(data);
       renderZiWeiPanel(data);
@@ -1479,109 +1798,226 @@
     }
 
     function runQuickSampleUser() {
-      const sample = { nama: 'Budi Santoso', hanzi: '陳明華', tanggal: '1994-05-18', tempat: 'Jakarta Utara' };
+      const sample = { nama: 'Budi Santoso', hanzi: '陳明華', tanggal: '1994-05-18', jam: '08:30', gender: 'pria', tempat: 'Jakarta Utara' };
       document.getElementById('inputNama').value = sample.nama;
       document.getElementById('inputHanzi').value = sample.hanzi;
       document.getElementById('inputTanggal').value = sample.tanggal;
+      document.getElementById('inputJam').value = sample.jam;
+      document.getElementById('inputGender').value = sample.gender;
       document.getElementById('inputTempat').value = sample.tempat;
-      renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat));
-      activateTab('shio');
+      renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender));
+      activateTab('surat');
       showToast('Menampilkan contoh hasil user: Budi Santoso (陳明華).');
+    }
+
+    const starLabel = s => `${STAR_TEXT[s].id} (${s})`;
+    const starNames = arr => arr.map(starLabel).join(' & ');
+
+    function composeLetter(data) {
+      const b = data.bazi, dm = b.dayMaster, chart = data.ziwei.chart, topik = TOPIK[data.input.topik];
+      const tai = data.taisuiByYear[activeTaiSuiYear], shio = data.shio;
+      const tg = b.tenGods, p = [];
+      p.push(topik ? topik.buka : 'Bacalah pelan-pelan, seperti membaca surat dari orang yang sudah lama memperhatikanmu. Ambil yang terasa benar, dan tinggalkan sisanya.');
+      p.push(`Kamu lahir pada hari <strong>${b.dayPillar.stem.char} ${b.dayPillar.stem.pinyin}</strong>, hari <strong>${dm.nama}</strong>. ${dm.inti}`);
+      p.push(dm.sembunyi);
+      p.push(`Sisi yang paling kuat dalam baganmu adalah <strong>${TEN_GOD_TEXT[tg.rank[0]].nama}</strong>. ${TEN_GOD_TEXT[tg.rank[0]].teks}`);
+      if (chart) {
+        const pal = chart.palaces[topik ? topik.istana : 0];
+        const stars = pal.stars.length ? pal.stars : pal.borrowed;
+        const s = STAR_TEXT[stars[0]];
+        if (pal.idx === 0) p.push(`Di pusat bagan Zi Wei-mu ${pal.stars.length ? 'ada' : 'tidak ada bintang utama, sehingga kamu meminjam cahaya'} <strong>${starNames(stars)}</strong>. ${s.ming} Yang jarang terlihat: ${s.diam}.`);
+        else p.push(`Dalam urusan ${pal.theme.toLowerCase()}, yang memberi warna adalah <strong>${starNames(stars)}</strong>. Kamu masuk ke wilayah ini dengan ${stars.map(x => STAR_TEXT[x].gaya).join(', juga ')}. Di baliknya ada hal yang jarang kamu akui: ${s.diam}.`);
+        p.push(JI_PALACE[chart.huaPalace('ji').idx]);
+        const dec = data.ziwei.decade;
+        if (dec) p.push(`Sekarang kamu berada di fase usia ${dec.from}–${dec.to} (hitungan Tionghoa). ${DECADE_TEXT[dec.palace.idx]}`);
+      } else {
+        p.push(`${shio.profile.shadow.replace(/\.$/, '')}: itu cara Shio ${shio.yearPillar.branch.animal} melindungi diri, dan mungkin kamu mengenalinya.`);
+      }
+      if (b.strength === 'lembut') p.push('Kalau belakangan kamu cepat habis tenaga, jangan buru-buru menyebut dirimu lemah. Baganmu menunjukkan tuntutan yang lebih besar daripada dukungan. Istirahat bukan kemanjaan bagimu.');
+      p.push(`Tentang tahun ${tai.year}: ${tai.relation.desc.charAt(0).toLowerCase()}${tai.relation.desc.slice(1)}`);
+      p.push(`Kalau hanya satu hal yang kamu bawa dari surat ini, biarlah ini: kamu layak mendapat ${dm.butuh}.`);
+      return { paragraf: p, langkah: LANGKAH_KECIL[b.yongShen], kalimat: dm.kalimat, tanya: dm.tanya };
+    }
+
+    function renderLetterPanel(data) {
+      const L = composeLetter(data);
+      const lelah = data.input.topik === 'lelah' || data.input.topik === 'hati' || data.input.topik === 'keluarga';
+      document.getElementById('panel-surat').innerHTML = `
+        <div class="zen-card rounded-3xl p-6 sm:p-9 space-y-6">
+          <div class="max-w-2xl mx-auto space-y-5">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Untuk ${esc(data.input.nama)},</h3>
+            ${L.paragraf.map(t => `<p class="font-serif text-base sm:text-lg text-ink" style="line-height:1.85">${t}</p>`).join('')}
+            <p class="font-serif italic text-lg sm:text-xl text-jade py-2" style="line-height:1.6">"${L.kalimat}"</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm font-semibold text-jade">Satu langkah kecil hari ini</div><p class="text-sm text-ink mt-2 leading-relaxed">${L.langkah}</p></div>
+              <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pertanyaan untuk kamu simpan</div><p class="text-sm text-ink mt-2 leading-relaxed">${L.tanya}</p></div>
+            </div>
+            <div class="no-print pt-4 border-t border-gold/25">
+              <p class="text-sm text-ink">Seberapa mirip surat ini denganmu?</p>
+              <div class="flex flex-wrap gap-2 mt-3">${[['ya', 'Sangat mirip'], ['sebagian', 'Sebagian'], ['tidak', 'Kurang pas']].map(([k, t]) => `<button onclick="answerLetter('${k}')" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-ink hover:bg-gold-soft transition">${t}</button>`).join('')}</div>
+              <div id="letterReply" class="text-sm text-ink leading-relaxed mt-4" aria-live="polite"></div>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">Surat ini disusun dari baganmu sebagai bahan refleksi, bukan ramalan yang pasti atau diagnosis. Kamu yang paling mengenal dirimu.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
+          </div>
+        </div>`;
+    }
+
+    function answerLetter(k) {
+      const b = currentData.bazi, alt = TEN_GOD_TEXT[b.tenGods.rank[1]];
+      const second = `Sisi kedua dalam baganmu adalah <strong>${alt.nama}</strong>. ${alt.teks}`;
+      document.getElementById('letterReply').innerHTML = k === 'ya'
+        ? 'Simpan satu kalimat yang paling mengena, lalu tanyakan kepada dirimu: sejak kapan aku merasa begitu?'
+        : k === 'sebagian' ? `Itu wajar. Mungkin sisi ini melengkapinya. ${second}`
+        : `Kamu lebih mengenal dirimu daripada bagan mana pun. Coba bandingkan dengan sisi lain ini. ${second}${currentData.input.jam ? '' : ' Menambahkan jam lahir juga bisa mengubah pembacaannya.'}`;
     }
 
     function renderShioPanel(data) {
       const { yearPillar, profile } = data.shio;
+      const beda = data.bazi.yearPillar.branch.id !== yearPillar.branch.id;
       document.getElementById('panel-shio').innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Shio ${yearPillar.branch.animal} (${yearPillar.stem.element})</h3>
-              <p class="text-xs sm:text-sm text-muted mt-1">Siklus 60 Jiazi: <span class="font-hanzi text-ink">${yearPillar.stem.char}${yearPillar.branch.char}</span> (${yearPillar.stem.pinyin} ${yearPillar.branch.pinyin}) • Arketipe: <strong>${profile.archetype}</strong></p>
-            </div>
-            <span class="text-xs px-3 py-1 rounded-full bg-jade-soft text-jade border border-jade/25 font-medium">Deterministik</span>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Shio ${yearPillar.branch.animal} (${yearPillar.stem.element})</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">Siklus 60 Jiazi: <span class="font-hanzi text-ink">${yearPillar.stem.char}${yearPillar.branch.char}</span> (${yearPillar.stem.pinyin} ${yearPillar.branch.pinyin}) • <strong>${profile.archetype}</strong></p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold uppercase tracking-wide text-jade">Kebutuhan Inti Inner Child</div><p class="text-sm text-ink mt-2 leading-relaxed">${profile.coreNeed}</p></div>
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold uppercase tracking-wide text-cinnabar">Sisi Bayangan (Defense)</div><p class="text-sm text-ink mt-2 leading-relaxed">${profile.shadow}</p></div>
-            <div class="p-5 rounded-2xl bg-gold-soft/70 border border-gold/40"><div class="text-xs font-semibold uppercase tracking-wide text-ink">Afirmasi Penerimaan</div><p class="font-serif italic text-sm text-ink mt-2 leading-relaxed">"${profile.reparenting}"</p></div>
+            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-jade">Kebutuhan Utama</div><p class="text-sm text-ink mt-2 leading-relaxed">${profile.coreNeed}</p></div>
+            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-cinnabar">Pola Saat Tertekan</div><p class="text-sm text-ink mt-2 leading-relaxed">${profile.shadow}</p></div>
+            <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pengingat Diri</div><p class="font-serif italic text-sm text-ink mt-2 leading-relaxed">"${profile.reparenting}"</p></div>
           </div>
-        </div>
-      `;
+          <p class="text-sm text-muted leading-relaxed">${YEAR_ELEMENT_TEXT[yearPillar.stem.element]} Shio menggambarkan warna angkatanmu, karena dimiliki semua orang yang lahir di tahun yang sama. Bagian yang lebih pribadi ada di Bazi dan Zi Wei.</p>
+          ${beda ? `<p class="text-sm text-ink leading-relaxed p-4 rounded-2xl bg-parchment border border-gold/35">Shio di sini mengikuti Imlek, sedangkan pilar tahun Bazi mengikuti Li Chun (sekitar 4 Februari). Karena kamu lahir di antara keduanya, Bazi-mu memakai tahun <strong>${data.bazi.yearPillar.branch.animal}</strong>. Sebagian aliran akan menyebut shiomu demikian juga.</p>` : ''}
+        </div>`;
     }
 
     function renderBaziPanel(data) {
-      const { yearPillar, monthPillar, dayPillar, weightedElems, seasonName, dominantElem, yongShen } = data.bazi;
-      const maxVal = Math.max(...Object.values(weightedElems), 1);
-      const dayMeta = ELEMENT_META[dayPillar.stem.element];
-      const pillarCard = (label, p) => `
-        <div class="p-4 rounded-2xl bg-ivory border border-gold/30 text-center">
-          <div class="text-[11px] uppercase tracking-wider text-muted mb-2">${label}</div>
-          <div class="font-hanzi text-3xl font-bold text-ink">${p.stem.char}</div>
-          <div class="text-xs text-jade font-medium mt-0.5">${p.stem.element} (${p.stem.polarity})</div>
+      const b = data.bazi, dm = b.dayMaster, st = STRENGTH_TEXT[b.strength], bm = data.meta.birth;
+      const maxVal = Math.max(...Object.values(b.pct));
+      const pillarCard = (label, p, inti) => `
+        <div class="p-3 sm:p-4 rounded-2xl ${inti ? 'bg-jade-soft border-jade/40' : 'bg-ivory border-gold/30'} border text-center">
+          <div class="text-xs text-muted mb-2">${label}</div>
+          ${p ? `<div class="font-hanzi text-3xl font-bold text-ink">${p.stem.char}</div>
+          <div class="text-xs text-jade font-medium mt-0.5">${p.stem.element} ${p.stem.polarity}</div>
           <div class="my-2 border-t border-gold/25"></div>
           <div class="font-hanzi text-3xl font-bold text-ink">${p.branch.char}</div>
-          <div class="text-xs text-muted mt-0.5">${p.branch.animal} • ${p.branch.element}</div>
-        </div>
-      `;
+          <div class="text-xs text-muted mt-0.5">${p.branch.animal}</div>` : `<div class="font-hanzi text-3xl text-muted">—</div><p class="text-xs text-muted mt-2 leading-snug">Isi jam lahir untuk membuka pilar ini</p>`}
+        </div>`;
+      const notes = [];
+      if (bm.hasHour) notes.push(`Jam ${data.input.jam.replace(':', '.')} diubah menjadi waktu matahari ${bm.solarLabel} di ${esc(data.meta.resolved_city.label)}, sehingga jatuh pada jam ${b.hourPillar.branch.char} (${b.hourPillar.branch.pinyin}).`);
+      if (bm.nearEdge) notes.push('Waktu ini hanya beberapa menit dari batas jam. Jika jam lahirmu perkiraan, coba juga jam sebelum atau sesudahnya.');
+      if (data.meta.seasonEdge) notes.push('Kamu lahir di hari pergantian bulan Bazi. Tanpa jam lahir, pilar bulan (dan mungkin tahun) masih bisa berbeda.');
       document.getElementById('panel-bazi').innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bazi — 3 Pilar Akurat</h3>
-              <p class="text-xs sm:text-sm text-muted mt-1">Day Master (Inti Diri): <strong>${dayPillar.stem.element} ${dayPillar.stem.polarity} (${dayPillar.stem.char})</strong> • ${seasonName}</p>
-            </div>
-            <span class="text-xs px-3 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">3 Pilar (Tanpa Jam)</span>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kamu adalah ${dm.nama}</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">Day Master ${b.dayPillar.stem.char} (${b.dayPillar.stem.pinyin}, ${b.dayPillar.stem.element} ${b.dayPillar.stem.polarity}) • lahir di ${b.seasonName} • ${b.hourPillar ? '4 pilar lengkap' : '3 pilar, tanpa jam lahir'}</p>
           </div>
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">${pillarCard('Tahun (年)', yearPillar)}${pillarCard('Bulan (月)', monthPillar)}${pillarCard('Hari / Inti (日)', dayPillar)}</div>
+          <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed"><p>${dm.inti}</p><p>${dm.sembunyi}</p></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${pillarCard('Tahun 年', b.yearPillar)}${pillarCard('Bulan 月', b.monthPillar)}${pillarCard('Hari 日 (dirimu)', b.dayPillar, true)}${pillarCard('Jam 时', b.hourPillar)}</div>
+          ${notes.length ? `<p class="text-xs sm:text-sm text-muted leading-relaxed">${notes.join(' ')}</p>` : ''}
           <div class="space-y-3 pt-2">
-            <h4 class="font-serif text-base font-bold text-ink">Bobot 5 Elemen (Cang Gan + Penyesuaian Musim)</h4>
-            ${Object.entries(weightedElems).map(([el, val]) => {
-              const pct = Math.round((val / maxVal) * 100);
-              return `<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-medium text-ink">${el}${el===dominantElem?'<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-cinnabar-soft text-cinnabar">Dominan</span>':''}${el===yongShen?'<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-jade-soft text-jade">Yong Shen</span>':''}</span><span class="font-mono text-muted">${val.toFixed(2)}</span></div><div class="w-full h-2.5 rounded-full bg-ivory border border-gold/25 overflow-hidden"><div class="h-full rounded-full ${ELEMENT_META[el].color}" style="width:${pct}%"></div></div></div>`;
-            }).join('')}
+            <h4 class="font-serif text-base font-bold text-ink">Dua sisi terkuatmu (十神)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${b.tenGods.rank.slice(0, 2).map(g => `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${TEN_GOD_TEXT[g].nama} <span class="text-xs font-normal text-muted">${TEN_GOD_TEXT[g].id} ${g}</span></div><p class="text-sm text-ink mt-2 leading-relaxed">${TEN_GOD_TEXT[g].teks}</p></div>`).join('')}</div>
+            ${b.tenGods.missing >= 0 ? `<p class="text-sm text-ink leading-relaxed">${MISSING_TEXT[b.tenGods.missing]}</p>` : ''}
           </div>
-          <div class="p-4 rounded-2xl bg-ivory border border-gold/30 text-xs sm:text-sm text-muted leading-relaxed"><strong class="text-ink">Wu Zhi (5 Emosi Huangdi Neijing) untuk Day Master ${dayPillar.stem.element}:</strong> Fokus kewaspadaan batin berada pada emosi <strong>${dayMeta.wuzhi}</strong> (organ terkait: ${dayMeta.organ}). Untuk menyeimbangkan dominasi <strong>${dominantElem}</strong>, disarankan menguatkan energi <strong>${yongShen}</strong>: ${ELEMENT_META[yongShen].tips}</div>
-        </div>
-      `;
+          <div class="space-y-3 pt-2">
+            <h4 class="font-serif text-base font-bold text-ink">Sebaran 5 elemen</h4>
+            ${Object.entries(b.pct).map(([el, v]) => `<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-medium text-ink">${el}${el === b.dominantElem ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-cinnabar-soft text-cinnabar">Terkuat</span>' : ''}${el === b.yongShen ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-jade-soft text-jade">Penyeimbang</span>' : ''}</span><span class="text-muted">${Math.round(v * 100)}%</span></div><div class="w-full h-2.5 rounded-full bg-ivory border border-gold/25 overflow-hidden"><div class="h-full rounded-full ${ELEMENT_META[el].color}" style="width:${Math.round(v / maxVal * 100)}%"></div></div></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${st.label}</div><p class="text-sm text-ink mt-2 leading-relaxed">${st.teks}</p></div>
+            <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="font-serif text-base font-bold text-jade">Elemen penyeimbang: ${b.yongShen}</div><p class="text-sm text-ink mt-2 leading-relaxed">${b.yongReason === 'utama' ? `Untuk ${dm.nama} yang lahir di ${b.seasonName}, kitab Qiong Tong Bao Jian mendahulukan ${b.yongStem} (${b.yongShen}).` : `Untuk ${dm.nama} yang lahir di ${b.seasonName}, pilihan pertama kitab Qiong Tong Bao Jian sudah banyak dalam baganmu, sehingga dipakai pilihan berikutnya: ${b.yongStem} (${b.yongShen}).`}</p><p class="text-sm text-ink mt-2 leading-relaxed">${LANGKAH_KECIL[b.yongShen]}</p></div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">Elemen penyeimbang (Yong Shen) di sini mengikuti tabel musim dari kitab tersebut. Aliran lain, atau praktisi yang membaca seluruh bagan, bisa memilih elemen berbeda.</p>
+        </div>`;
     }
 
+    const HUA_META = { lu: ['Hua Lu 化禄', 'text-jade', 'Aliran bakat dan kemudahan'], quan: ['Hua Quan 化权', 'text-cinnabar', 'Daya kendali dan tekad'], ke: ['Hua Ke 化科', 'text-ink', 'Kejernihan dan nama baik'], ji: ['Hua Ji 化忌', 'text-cinnabar', 'Titik lembut dan pelajaran'] };
+
     function renderZiWeiPanel(data) {
-      const sh = data.ziwei.siHua;
-      const items = [
-        { title: 'Hua Lu (化禄) — Aliran Bakat', star: sh.lu, color: 'text-jade', desc: 'Sumber kelimpahan alami, peluang, dan rasa syukur dalam hidup.' },
-        { title: 'Hua Quan (化权) — Daya Kendali', star: sh.quan, color: 'text-cinnabar', desc: 'Dorongan kepemimpinan, keberanian mengambil keputusan, dan ambisi.' },
-        { title: 'Hua Ke (化科) — Kejernihan', star: sh.ke, color: 'text-ink', desc: 'Area kebijaksanaan, reputasi baik, dan dukungan penyembuhan/mentor.' },
-        { title: 'Hua Ji (化忌) — Pelajaran Jiwa', star: sh.ji, color: 'text-gold', desc: 'Ruang pertumbuhan terpenting yang menuntut kesadaran dan penerimaan.' }
-      ];
-      document.getElementById('panel-ziwei').innerHTML = `
+      const { siHua, chart } = data.ziwei;
+      const panel = document.getElementById('panel-ziwei');
+      const huaCards = ['lu', 'quan', 'ke', 'ji'].map(k => {
+        const pal = chart && chart.huaPalace(k);
+        const extra = pal ? (k === 'lu' ? LU_PALACE[pal.idx] : k === 'ji' ? JI_PALACE[pal.idx] : HUA_META[k][2] + ' paling terasa di wilayah ini.') : HUA_META[k][2] + '.';
+        return `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold ${HUA_META[k][1]}">${HUA_META[k][0]}</div><div class="font-serif text-base font-bold text-ink mt-1">${siHua[k]}${pal ? ` di ${pal.theme}` : ''}</div><p class="text-sm text-muted mt-1.5 leading-relaxed">${extra}</p></div>`;
+      }).join('');
+      if (!chart) {
+        panel.innerHTML = `
+          <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
+            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Zi Wei Dou Shu membutuhkan jam lahir</h3>
+            <p class="text-sm text-ink mt-2 leading-relaxed">Letak 12 istana berubah setiap dua jam. Tanpa jam lahir, isinya hanya tebakan, jadi kami tidak menampilkannya. Coba cek akta lahir, buku KIA, atau tanyakan kepada orang tua.</p></div>
+            <button onclick="resetToForm()" class="px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-medium hover:bg-jade/90 transition">Isi jam lahir</button>
+            <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Yang sudah bisa dibaca dari tahun lahirmu</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${huaCards}</div></div>
+          </div>`;
+        return;
+      }
+      const ming = chart.palaces[0], body = chart.palaces.find(p => p.isBody);
+      const stars = ming.stars.length ? ming.stars : ming.borrowed;
+      const highlight = idx => {
+        const p = chart.palaces[idx], s = p.stars.length ? p.stars : p.borrowed;
+        return `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-jade">${p.theme}</div><div class="font-serif text-base font-bold text-ink mt-1">${starNames(s)}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">Di sini kamu membawa ${s.map(x => STAR_TEXT[x].gaya).join(', juga ')}.${p.stars.length ? '' : ' Istana ini kosong, jadi pengaruhnya dipinjam dari istana seberang.'}</p></div>`;
+      };
+      panel.innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Zi Wei Dou Shu — Si Hua &amp; 12 Istana</h3><p class="text-xs sm:text-sm text-muted mt-1">Peta 4 Transformasi Energi Jiwa dari Batang Langit tahun lahir &amp; gambaran 12 Istana Kehidupan.</p></div>
-            <span class="text-xs px-3 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">Estimasi Jam Wu (12:00)</span>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bintang pusatmu: ${starNames(stars)}</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">Tanggal lunar ${data.meta.lunar.day}/${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}/${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
           </div>
-          <div class="p-4 rounded-2xl bg-parchment border border-gold/35 text-xs text-muted leading-relaxed"><strong class="text-ink">Catatan Transparansi:</strong> Tanpa jam lahir, penempatan rinci 12 Istana bersifat estimasi menggunakan titik referensi tengah hari (<strong>Jam Wu / 12:00</strong>). Namun, <strong>4 Transformasi (Si Hua)</strong> tetap stabil karena murni diturunkan dari Batang Langit tahun lahir.</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${items.map(it => `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold ${it.color}">${it.title}</div><div class="font-serif text-lg font-bold text-ink mt-1">${it.star}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">${it.desc}</p></div>`).join('')}</div>
-          <div class="pt-2 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-serif text-base font-bold text-ink">Ringkasan 12 Istana Kehidupan (十二宫)</h4><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gold-soft text-ink border border-gold/40">Referensi Jam Wu 12:00</span></div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">${TWELVE_PALACES.map((p, i) => `<div class="p-3 rounded-xl bg-ivory border border-gold/30"><div class="flex items-center justify-between"><span class="font-hanzi text-sm font-bold text-jade">${p.hanzi}</span><span class="text-[10px] text-muted font-mono">#${i + 1}</span></div><div class="text-xs font-semibold text-ink mt-1">${p.name}</div><div class="text-[11px] text-muted mt-0.5 leading-snug">${p.theme}</div></div>`).join('')}</div>
+          <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed">
+            ${ming.stars.length ? '' : '<p>Istana dirimu tidak berisi bintang utama. Dalam tradisi, bintang dari istana seberang dipinjam, sering dibaca sebagai pribadi yang luwes dan mudah dibentuk pengalaman.</p>'}
+            ${stars.map(s => `<p><strong>${STAR_TEXT[s].arti}.</strong> ${STAR_TEXT[s].ming} Yang jarang terlihat: ${STAR_TEXT[s].diam}. ${lightText(s, ming.stars.length ? ming.branch.id : mod(ming.branch.id + 6, 12))}</p>`).join('')}
+            <p>Istana tubuhmu (身宫) berada di <strong>${body.theme}</strong>. ${body.idx === 0 ? 'Karena menyatu dengan istana diri, siapa kamu di dalam dan apa yang kamu lakukan cenderung sejalan.' : 'Seiring usia, wilayah ini biasanya makin penting bagimu.'}</p>
           </div>
-        </div>
-      `;
+          ${data.ziwei.decade ? `<div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="font-serif text-base font-bold text-ink">Fase hidupmu sekarang: usia ${data.ziwei.decade.from}–${data.ziwei.decade.to} di istana ${data.ziwei.decade.palace.theme}</div><p class="text-sm text-ink mt-2 leading-relaxed">${DECADE_TEXT[data.ziwei.decade.palace.idx]}</p><p class="text-xs text-muted mt-2">Memakai usia Tionghoa: tahun lahir dihitung sebagai usia 1.</p></div>` : '<p class="text-sm text-muted leading-relaxed">Isi jenis kelamin di formulir untuk melihat fase 10 tahun yang sedang kamu jalani.</p>'}
+          <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Hubungan, karya, uang, dan batinmu</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${[2, 8, 4, 10].map(highlight).join('')}</div></div>
+          <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Empat transformasi dan letaknya</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${huaCards}</div></div>
+          <div class="space-y-3">
+            <h4 class="font-serif text-base font-bold text-ink">12 istana dalam baganmu</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">${chart.palaces.map(p => `<div class="p-3 rounded-xl ${p.idx === 0 ? 'bg-jade-soft border-jade/40' : 'bg-ivory border-gold/30'} border"><div class="flex items-center justify-between"><span class="font-hanzi text-sm font-bold text-jade">${p.hanzi}${p.isBody ? ' · 身' : ''}</span><span class="font-hanzi text-xs text-muted">${p.stem.char}${p.branch.char}</span></div><div class="text-xs text-muted mt-0.5 leading-snug">${p.theme}</div><div class="text-sm font-semibold text-ink mt-1.5 leading-snug">${p.stars.length ? p.stars.map(s => `${STAR_TEXT[s].id} <span class="font-hanzi font-normal">${s}</span>`).join('<br>') : '<span class="font-normal text-muted">Kosong</span>'}</div>${p.minor.length ? `<div class="text-xs text-muted mt-1" title="${p.minor.map(s => MINOR_TEXT[s]).join('; ')}">${p.minor.map(s => MINOR_TEXT[s].split(' —')[0]).join(', ')}</div>` : ''}${p.hua.length ? `<div class="text-xs mt-1">${p.hua.map(h => `<span class="${HUA_META[h.kind][1]}">${HUA_META[h.kind][0]}</span>`).join(' ')}</div>` : ''}</div>`).join('')}</div>
+            <p class="text-xs text-muted leading-relaxed">Memuat 14 bintang utama dan 4 bintang pendamping. Bintang-bintang kecil lainnya belum dihitung.</p>
+          </div>
+        </div>`;
     }
+
+    function renderTaiSuiPanel(data) {
+      const cur = data.taisuiByYear[activeTaiSuiYear], r = cur.relation;
+      const badgeClass = r.tone === 'cinnabar' ? 'bg-cinnabar-soft text-cinnabar border-cinnabar/30' : r.tone === 'jade' ? 'bg-jade-soft text-jade border-jade/30' : 'bg-gold-soft text-ink border-gold/40';
+      const btn = (yr, label) => `<button onclick="switchTaiSuiYear(${yr})" class="px-3.5 py-2 font-medium transition ${activeTaiSuiYear === yr ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">${label} (${yr})</button>`;
+      document.getElementById('panel-taisui').innerHTML = `
+        <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25">
+            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Tai Sui / Liu Nian (${cur.year})</h3><p class="text-xs sm:text-sm text-muted mt-1">${cur.general}</p></div>
+            <div class="inline-flex rounded-xl overflow-hidden border border-gold/40 text-xs">${btn(BASE_YEAR, 'Tahun ini')}${btn(NEXT_YEAR, 'Berikutnya')}</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-gold/30 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2"><div class="font-serif text-lg sm:text-xl font-bold text-ink">${r.type}</div><span class="text-xs px-3 py-1 rounded-full border font-medium ${badgeClass}">${r.badge}</span></div>
+            <p class="text-xs text-muted">${r.rule}${r.also.length ? `. Juga: ${r.also.join(', ')}` : ''}</p>
+            <p class="text-sm sm:text-base text-ink leading-relaxed pt-1">${r.desc}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm font-semibold text-jade">Yang menolongmu</div><p class="text-sm text-ink mt-2 leading-relaxed">${r.doTip}</p></div>
+            <div class="p-5 rounded-2xl bg-cinnabar-soft border border-cinnabar/30"><div class="text-sm font-semibold text-cinnabar">Yang perlu dijaga</div><p class="text-sm text-ink mt-2 leading-relaxed">${r.avoidTip}</p></div>
+          </div>
+        </div>`;
+    }
+
+
 
     function renderWuGePanel(data) {
       const panel = document.getElementById('panel-wuge');
       if (!data.wuGe) {
-        panel.innerHTML = `<div class="zen-card rounded-3xl p-8 text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-2xl bg-gold-soft text-gold flex items-center justify-center font-hanzi text-2xl font-bold">名</div><h3 class="font-serif text-xl font-bold text-ink">Modul Wu Ge (Opsional)</h3><p class="text-sm text-muted max-w-md mx-auto leading-relaxed">Anda belum mengisi kolom <strong>Nama Hanzi</strong>. Keempat metode lainnya tetap berjalan penuh.</p><div class="flex flex-wrap items-center justify-center gap-2 pt-1"><button onclick="tryExampleHanzi('陳明華')" class="px-4 py-2 rounded-xl bg-jade text-ivory text-xs font-medium hover:bg-jade/90 transition shadow-sm">Coba Contoh: <span class="font-hanzi">陳明華</span></button><button onclick="resetToForm()" class="px-4 py-2 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">Isi Hanzi Sendiri</button></div></div>`;
+        panel.innerHTML = `<div class="zen-card rounded-3xl p-8 text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-2xl bg-gold-soft text-gold flex items-center justify-center font-hanzi text-2xl font-bold">名</div><h3 class="font-serif text-xl font-bold text-ink">Modul Wu Ge (Opsional)</h3><p class="text-sm text-muted max-w-md mx-auto leading-relaxed">Isi <strong>Nama Hanzi</strong> lengkap (marga dan nama) untuk membukanya. Keempat metode lainnya tetap berjalan penuh.</p><div class="flex flex-wrap items-center justify-center gap-2 pt-1"><button onclick="tryExampleHanzi('陳明華')" class="px-4 py-2 rounded-xl bg-jade text-ivory text-xs font-medium hover:bg-jade/90 transition shadow-sm">Coba Contoh: <span class="font-hanzi">陳明華</span></button><button onclick="resetToForm()" class="px-4 py-2 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">Isi Hanzi Sendiri</button></div></div>`;
         return;
       }
-      const { details, hasEstimated, isCompound, grids, sanCai, sanCaiHarmony } = data.wuGe;
+      const { details, hasUnknown, isCompound, grids, sanCai, sanCaiHarmony } = data.wuGe;
       panel.innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Wu Ge — Analisis Guratan <span class="font-hanzi text-jade">${data.input.hanzi}</span></h3><p class="text-xs text-muted mt-1">Catatan historis: dirumuskan Kumazaki Ken'o (1918) &amp; diadaptasi Bai Yuguang (1936)${isCompound ? ' • Mode Marga Ganda' : ''}.</p></div>
-            <span class="text-xs px-3 py-1 rounded-full ${hasEstimated ? 'bg-gold-soft text-ink border-gold/40' : 'bg-jade-soft text-jade border-jade/25'} border font-medium">${hasEstimated ? 'Ada Estimasi Deterministik' : 'Terverifikasi Kamus Kangxi'}</span>
+            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Wu Ge — Analisis Guratan <span class="font-hanzi text-jade">${esc(data.input.hanzi)}</span></h3><p class="text-xs text-muted mt-1">Catatan historis: dirumuskan Kumazaki Ken'o (1918) &amp; diadaptasi Bai Yuguang (1936)${isCompound ? ' • Mode Marga Ganda' : ''}.</p></div>
+            <span class="text-xs px-3 py-1 rounded-full ${hasUnknown ? 'bg-gold-soft text-ink border-gold/40' : 'bg-jade-soft text-jade border-jade/25'} border font-medium">${hasUnknown ? 'Ada karakter tidak dikenal' : 'Guratan Kangxi (data Unihan)'}</span>
           </div>
+          <p class="text-sm sm:text-base text-ink leading-relaxed">${RENGE_TEXT[data.wuGe.renGeElement]} Nama adalah doa pertama yang kamu terima. Angka di bawah hanya salah satu cara membacanya.</p>
           <div class="flex flex-wrap gap-2">${details.map(d => `<div class="px-3.5 py-2 rounded-xl bg-ivory border border-gold/30 text-xs flex items-center gap-2"><span class="font-hanzi text-xl text-ink">${d.char}</span><div><div class="font-semibold text-ink">${d.stroke} guratan</div><div class="text-[10px] text-muted">${d.rule}</div></div></div>`).join('')}</div>
           <div class="p-4 rounded-2xl border ${sanCaiHarmony.cls} space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-semibold uppercase tracking-wide">Konfigurasi San Cai (Langit – Manusia – Bumi)</span><span class="font-serif text-base font-bold text-ink">${sanCai.join(' → ')}</span></div><div class="text-xs font-semibold">${sanCaiHarmony.label}</div><p class="text-xs opacity-90 leading-relaxed">${sanCaiHarmony.note}</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${grids.map(g => `<div class="p-4 rounded-2xl bg-ivory border border-gold/30"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-ink">${g.name}</span><span class="font-mono text-sm font-bold text-jade">${g.val}</span></div><div class="text-[11px] text-muted mt-0.5">${g.role}</div><div class="mt-2 pt-2 border-t border-gold/20 text-xs"><span class="font-semibold text-ink">Shu Li #${g.info.num} (${g.info.rating}):</span> <span class="text-muted">${g.info.text}</span></div></div>`).join('')}</div>
@@ -1589,31 +2025,12 @@
       `;
     }
 
-    function renderTaiSuiPanel(data) {
-      const cur = data.taisuiByYear[activeTaiSuiYear];
-      const badgeClass = cur.relation.tone === 'cinnabar' ? 'bg-cinnabar-soft text-cinnabar border-cinnabar/30' : cur.relation.tone === 'jade' ? 'bg-jade-soft text-jade border-jade/30' : 'bg-gold-soft text-ink border-gold/40';
-      document.getElementById('panel-taisui').innerHTML = `
-        <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25">
-            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Tai Sui / Liu Nian (${cur.year})</h3><p class="text-xs sm:text-sm text-muted mt-1">${cur.general}</p></div>
-            <div class="inline-flex rounded-xl overflow-hidden border border-gold/40 text-xs">
-              <button onclick="switchTaiSuiYear(${BASE_YEAR})" class="px-3.5 py-2 font-medium transition ${activeTaiSuiYear === BASE_YEAR ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">Tahun Ini (${BASE_YEAR})</button>
-              <button onclick="switchTaiSuiYear(${NEXT_YEAR})" class="px-3.5 py-2 font-medium transition ${activeTaiSuiYear === NEXT_YEAR ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">Berikutnya (${NEXT_YEAR})</button>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-ivory border border-gold/30 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2"><div class="font-serif text-lg sm:text-xl font-bold text-ink">${cur.relation.type}</div><span class="text-xs px-3 py-1 rounded-full border font-medium ${badgeClass}">${cur.relation.badge}</span></div>
-            <p class="text-xs text-muted">Aturan Cabang Bumi: <em>${cur.relation.rule}</em></p>
-            <p class="text-sm text-ink leading-relaxed pt-1">${cur.relation.desc}</p>
-          </div>
-        </div>
-      `;
-    }
 
     function switchTaiSuiYear(yr) {
       if (!currentData) return;
       activeTaiSuiYear = yr;
       document.getElementById('bannerTaiSui').textContent = currentData.taisuiByYear[yr].relation.type.split(' (')[0];
+      renderLetterPanel(currentData);
       renderTaiSuiPanel(currentData);
       renderSynthesisPanel(currentData);
     }
@@ -1633,14 +2050,14 @@
       document.getElementById('panel-synthesis').innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Sintesis Lintas-Metode (${activeTaiSuiYear})</h3><p class="text-xs sm:text-sm text-muted mt-1">Merangkum langkah praktis dari Yong Shen, Tai Sui, dan Inner Child Anda.</p></div>
+            <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Sintesis Lintas-Metode (${activeTaiSuiYear})</h3><p class="text-xs sm:text-sm text-muted mt-1">Merangkum langkah praktis dari elemen penyeimbang, Tai Sui, dan karakter shio.</p></div>
             <span class="text-xs px-3 py-1 rounded-full bg-jade-soft text-jade border border-jade/25">${city.confidence}</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-jade uppercase">1. Jangkar Elemen</div><div class="font-serif text-lg font-bold text-ink mt-1">${yong}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">${yongMeta.tips}</p></div>
             <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-cinnabar uppercase">2. Navigasi Tahun</div><div class="font-serif text-lg font-bold text-ink mt-1">${tai.type.split(' (')[0]}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">${tai.desc}</p></div>
-            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-ink uppercase">3. Inner Child</div><div class="font-serif text-lg font-bold text-ink mt-1">${shio.archetype}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">"${shio.reparenting}"</p></div>
+            <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-xs font-semibold text-ink uppercase">3. Karakter Shio</div><div class="font-serif text-lg font-bold text-ink mt-1">${shio.archetype}</div><p class="text-xs text-muted mt-1.5 leading-relaxed">"${shio.reparenting}"</p></div>
           </div>
 
           <!-- Bagian Masukan & Hindari Lintas-Metode -->
@@ -1672,7 +2089,7 @@
           <details class="rounded-2xl bg-parchment border border-gold/30 p-4 text-xs">
             <summary class="font-semibold text-ink cursor-pointer">Mengapa Hasil Ini Muncul? (Audit Metodologi &amp; Riset)</summary>
             <ul class="mt-2.5 space-y-1 text-muted list-disc pl-4 leading-relaxed">
-              <li><strong>Keseimbangan Bazi (<em>Di Tian Sui</em>):</strong> Penguatan <strong>${yong}</strong> menyeimbangkan dominasi <strong>${dom}</strong> agar aliran <em>Qi</em> tidak berlebihan di satu titik.</li>
+              <li><strong>Keseimbangan Bazi (<em>Di Tian Sui</em>):</strong> Penguatan <strong>${yong}</strong> menyeimbangkan dominasi <strong>${dom}</strong> dengan mempertimbangkan kekuatan diri dan musim lahir.</li>
               <li><strong>Psikologi <em>Wu Zhi</em> (<em>Huangdi Neijing</em>):</strong> Dominasi <strong>${dom}</strong> berkaitan dengan kecenderungan emosi <strong>${domMeta.wuzhi}</strong>.</li>
               <li><strong>Dinamika Tai Sui ${activeTaiSuiYear}:</strong> Interaksi cabang bumi Anda dengan tahun berjalan berada pada pola <strong>${tai.type}</strong> (${tai.rule}).</li>
               <li>Lokasi: <strong>${city.label}</strong> (${city.region}, bujur ${city.lon}°E, ${city.tz}).</li>
@@ -1712,7 +2129,7 @@
     function tryExampleHanzi(sample) {
       if (!currentData) return;
       document.getElementById('inputHanzi').value = sample;
-      renderDashboard(computeAstroQi(currentData.input.nama, sample, currentData.input.dateStr, currentData.input.tempat));
+      renderDashboard(computeAstroQi(currentData.input.nama, sample, currentData.input.dateStr, currentData.input.tempat, currentData.input.jam, currentData.input.topik, currentData.input.gender));
       activateTab('wuge');
       showToast(`Contoh Hanzi ${sample} diterapkan.`);
     }
@@ -1760,7 +2177,8 @@
         `Nama: ${d.input.nama}${d.input.hanzi ? ` (${d.input.hanzi})` : ''}`,
         `Lahir: ${d.input.dateStr} • ${d.meta.resolved_city.label} (${d.meta.resolved_city.tz})`,
         `Shio: ${d.shio.yearPillar.branch.animal} (${d.shio.yearPillar.stem.element})`,
-        `Bazi 3 Pilar: Dominan ${d.bazi.dominantElem} | Yong Shen ${d.bazi.yongShen}`,
+        `Bazi: ${d.bazi.dayMaster.nama} (${d.bazi.dayPillar.stem.char}) | Penyeimbang ${d.bazi.yongShen}`,
+        `Untuk diingat: ${d.bazi.dayMaster.kalimat}`,
         `Tai Sui ${tai.year}: ${tai.relation.type} — ${tai.relation.badge}`,
         `Masukan: ${ELEMENT_META[d.bazi.yongShen].doList[0]}`,
         `Hindari: ${ELEMENT_META[d.bazi.dominantElem].avoidList[0]}`,
@@ -1786,7 +2204,7 @@
     function saveProfileHistory(data) {
       try {
         const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        const entry = { nama: data.input.nama, hanzi: data.input.hanzi || '', tanggal: data.input.dateStr, tempat: data.input.tempat, shio: data.shio.yearPillar.branch.animal, branchId: data.shio.yearPillar.branch.id, yongShen: data.bazi.yongShen };
+        const entry = { nama: data.input.nama, hanzi: data.input.hanzi || '', tanggal: data.input.dateStr, tempat: data.input.tempat, jam: data.input.jam, gender: data.input.gender, shio: data.shio.yearPillar.branch.animal, branchId: data.shio.yearPillar.branch.id, yongShen: data.bazi.yongShen };
         const deduped = [entry, ...list.filter(i => !(i.nama === entry.nama && i.tanggal === entry.tanggal && i.tempat === entry.tempat))].slice(0, 6);
         localStorage.setItem(HISTORY_KEY, JSON.stringify(deduped));
         renderProfileHistory();
@@ -1804,12 +2222,12 @@
           if (cmpSec) cmpSec.classList.add('hidden');
           return;
         }
-        box.innerHTML = items.map((it, i) => `<div class="p-3 rounded-xl bg-ivory border border-gold/30 flex items-center justify-between gap-2"><button onclick="loadHistory(${i})" class="text-left flex-1 min-w-0"><div class="font-semibold text-ink truncate">${it.nama} ${it.hanzi ? `<span class="font-hanzi text-jade">${it.hanzi}</span>` : ''}</div><div class="text-[11px] text-muted truncate">${it.tanggal} • ${it.tempat} • Shio ${it.shio}</div></button><button onclick="deleteHistory(${i})" class="text-cinnabar/80 hover:text-cinnabar px-1.5" title="Hapus">✕</button></div>`).join('');
+        box.innerHTML = items.map((it, i) => `<div class="p-3 rounded-xl bg-ivory border border-gold/30 flex items-center justify-between gap-2"><button onclick="loadHistory(${i})" class="text-left flex-1 min-w-0"><div class="font-semibold text-ink truncate">${esc(it.nama)} ${it.hanzi ? `<span class="font-hanzi text-jade">${esc(it.hanzi)}</span>` : ''}</div><div class="text-[11px] text-muted truncate">${it.tanggal} • ${esc(it.tempat)} • Shio ${it.shio}</div></button><button onclick="deleteHistory(${i})" class="text-cinnabar/80 hover:text-cinnabar px-1.5" title="Hapus">✕</button></div>`).join('');
         if (cmpSec) {
           if (items.length >= 2) {
             cmpSec.classList.remove('hidden');
             const selA = document.getElementById('compareA'), selB = document.getElementById('compareB');
-            const opts = items.map((it, i) => `<option value="${i}">${it.nama} (${it.shio})</option>`).join('');
+            const opts = items.map((it, i) => `<option value="${i}">${esc(it.nama)} (${it.shio})</option>`).join('');
             selA.innerHTML = opts; selB.innerHTML = opts; selA.value = '0'; selB.value = '1';
             renderComparison();
           } else { cmpSec.classList.add('hidden'); }
@@ -1825,15 +2243,15 @@
         const a = items[Number(document.getElementById('compareA').value)];
         const b = items[Number(document.getElementById('compareB').value)];
         if (!a || !b) return;
-        const resA = computeAstroQi(a.nama, a.hanzi || '', a.tanggal, a.tempat);
-        const resB = computeAstroQi(b.nama, b.hanzi || '', b.tanggal, b.tempat);
+        const resA = computeAstroQi(a.nama, a.hanzi || '', a.tanggal, a.tempat, a.jam);
+        const resB = computeAstroQi(b.nama, b.hanzi || '', b.tanggal, b.tempat, b.jam);
         const ba = resA.shio.yearPillar.branch.id, bb = resB.shio.yearPillar.branch.id;
         let shioRel = 'Netral & Saling Belajar';
         if (ba === bb) shioRel = 'Serupa (Cermin Energi yang Kuat)';
         else if ((ba + 6) % 12 === bb) shioRel = 'Oposisi (Chong — Saling Menantang untuk Bertumbuh)';
         else if ((ba % 4) === (bb % 4)) shioRel = 'Harmoni Trine (San He — Satu Frekuensi)';
         const ya = resA.bazi.yongShen, yb = resB.bazi.yongShen;
-        const elemNote = ya === yb ? `Keduanya sama-sama dikuatkan oleh elemen <strong>${ya}</strong>.` : `<strong>${a.nama}</strong> butuh <strong>${ya}</strong> sedangkan <strong>${b.nama}</strong> butuh <strong>${yb}</strong> — bisa saling melengkapi ritme harian.`;
+        const elemNote = ya === yb ? `Keduanya sama-sama dikuatkan oleh elemen <strong>${ya}</strong>.` : `<strong>${esc(a.nama)}</strong> butuh <strong>${ya}</strong> sedangkan <strong>${esc(b.nama)}</strong> butuh <strong>${yb}</strong> — bisa saling melengkapi ritme harian.`;
         box.innerHTML = `<div><strong>Dinamika Shio:</strong> ${resA.shio.yearPillar.branch.animal} × ${resB.shio.yearPillar.branch.animal} — <span class="text-jade font-semibold">${shioRel}</span></div><div class="mt-1"><strong>Perbandingan Yong Shen:</strong> ${elemNote}</div>`;
       } catch (_) {}
     }
@@ -1844,8 +2262,10 @@
       document.getElementById('inputNama').value = it.nama;
       document.getElementById('inputHanzi').value = it.hanzi || '';
       document.getElementById('inputTanggal').value = it.tanggal;
+      document.getElementById('inputJam').value = it.jam || '';
+      document.getElementById('inputGender').value = it.gender || '';
       document.getElementById('inputTempat').value = it.tempat;
-      renderDashboard(computeAstroQi(it.nama, it.hanzi || '', it.tanggal, it.tempat));
+      renderDashboard(computeAstroQi(it.nama, it.hanzi || '', it.tanggal, it.tempat, it.jam, '', it.gender));
     }
 
     function deleteHistory(idx) {
@@ -1858,7 +2278,7 @@
       localStorage.removeItem(HISTORY_KEY); renderProfileHistory(); showToast('Riwayat profil dihapus.');
     }
 
-    const TAB_ORDER = ['shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'synthesis', 'yijing'];
+    const TAB_ORDER = ['surat', 'shio', 'bazi', 'ziwei', 'wuge', 'taisui', 'synthesis', 'yijing'];
     let currentTabIndex = 0;
 
     function activateTab(tabKey) {
@@ -1998,11 +2418,11 @@
 
       ctx.fillStyle = 'rgba(212, 175, 106, 0.9)';
       ctx.font = '600 28px "Inter", sans-serif';
-      ctx.fillText('AFIRMASI INNER CHILD', W / 2, 1230);
+      ctx.fillText(`${currentData.bazi.dayMaster.nama.toUpperCase()}`, W / 2, 1230);
 
       ctx.fillStyle = '#F1ECE1';
       ctx.font = 'italic 44px "Noto Serif", Georgia, serif';
-      wrapCanvasText(ctx, `"${currentData.shio.profile.reparenting}"`, W / 2, 1320, W - 240, 68);
+      wrapCanvasText(ctx, `"${currentData.bazi.dayMaster.kalimat}"`, W / 2, 1320, W - 240, 68);
 
       ctx.fillStyle = 'rgba(212, 175, 106, 0.75)';
       ctx.font = '400 28px "Inter", sans-serif';
@@ -2056,9 +2476,9 @@
       const tanggal = document.getElementById('inputTanggal').value;
       const tempat = document.getElementById('inputTempat').value.trim();
       if (!nama || !tanggal || !tempat) return;
-      const result = computeAstroQi(nama, hanzi, tanggal, tempat);
+      const result = computeAstroQi(nama, hanzi, tanggal, tempat, document.getElementById('inputJam').value, document.getElementById('inputTopik').value, document.getElementById('inputGender').value);
       renderDashboard(result);
-      activateTab('shio');
+      activateTab('surat');
       if (typeof window.saveSubmissionToCloud === 'function') {
         window.saveSubmissionToCloud(result);
       }

@@ -67,6 +67,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .text-xs { font-size: .8125rem !important; }
+    @media (max-width: 639px) { select.tgl, input.tgl { padding-left: .7rem; padding-right: .5rem; } body.di-hasil #themeToggleBtn, body.di-hasil header h1 + p { display: none; } }
+    select.tgl { padding-right: .4rem; }
+    @media (max-width: 359px) { #dashboardView .grid-cols-3 .text-xs { font-size: .6875rem !important; } body.di-hasil header .gold-emblem { display: none; } }
+    .bar-logam { background: #4A524E; } .bar-air { background: #22394A; }
+    body.night-zen .bar-logam { background: #AEB7B2; } body.night-zen .bar-air { background: #6FA3C7; }
+    .tab-panel p { max-width: 42em; }
+    .lengkap > summary { list-style: none; } .lengkap > summary::-webkit-details-marker { display: none; }
+    .lengkap[open] .buka, .lengkap:not([open]) .tutup { display: none; }
+    @media (min-width: 640px) { .lengkap > summary { display: none; } }
     #heroSign > * { transition: opacity .22s ease-out, transform .22s ease-out; }
     #heroSign.ganti > * { opacity: 0; transform: translateY(6px); }
     #heroHanzi { font-size: clamp(9rem, 23vw, 17rem); line-height: 1; }
@@ -78,7 +88,7 @@
 
     .sticky-tabs {
       position: sticky;
-      top: 64px;
+      top: 72px;
       z-index: 20;
       background: linear-gradient(to bottom, rgba(244, 239, 230, 0.96) 75%, rgba(244, 239, 230, 0));
       backdrop-filter: blur(6px);
@@ -87,7 +97,7 @@
     }
     @media (min-width: 640px) {
       .sticky-tabs {
-        top: 69px;
+        top: 72px;
       }
     }
 
@@ -144,7 +154,7 @@
       header > div > div:last-child, #headerActions { flex-wrap: wrap; }
     }
   </style>
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-4{row-gap:1rem}.gap-y-5{row-gap:1.25rem}.gap-y-6{row-gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cinnabar{--tw-border-opacity:1;border-color:rgb(166 58 50/var(--tw-border-opacity,1))}.border-cinnabar\/25{border-color:rgba(166,58,50,.25)}.border-cinnabar\/30{border-color:rgba(166,58,50,.3)}.border-gold{--tw-border-opacity:1;border-color:rgb(182 145 84/var(--tw-border-opacity,1))}.border-gold\/20{border-color:rgba(182,145,84,.2)}.border-gold\/25{border-color:rgba(182,145,84,.25)}.border-gold\/30{border-color:rgba(182,145,84,.3)}.border-gold\/35{border-color:rgba(182,145,84,.35)}.border-gold\/40{border-color:rgba(182,145,84,.4)}.border-gold\/50{border-color:rgba(182,145,84,.5)}.border-jade{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.border-jade\/25{border-color:rgba(46,94,78,.25)}.border-jade\/30{border-color:rgba(46,94,78,.3)}.border-jade\/40{border-color:rgba(46,94,78,.4)}.bg-cinnabar{--tw-bg-opacity:1;background-color:rgb(166 58 50/var(--tw-bg-opacity,1))}.bg-cinnabar-soft{--tw-bg-opacity:1;background-color:rgb(245 228 226/var(--tw-bg-opacity,1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(182 145 84/var(--tw-bg-opacity,1))}.bg-gold-soft{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(31 36 33/var(--tw-bg-opacity,1))}.bg-ink\/70{background-color:rgba(31,36,33,.7)}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/85{background-color:hsla(40,43%,97%,.85)}.bg-jade{--tw-bg-opacity:1;background-color:rgb(46 94 78/var(--tw-bg-opacity,1))}.bg-jade-soft{--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-hanzi{font-family:Noto Serif SC,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:Noto Serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-cinnabar{--tw-text-opacity:1;color:rgb(166 58 50/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(182 145 84/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.text-ivory{--tw-text-opacity:1;color:rgb(251 249 245/var(--tw-text-opacity,1))}.text-jade{--tw-text-opacity:1;color:rgb(46 94 78/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(94 102 97/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-jade{accent-color:#2e5e4e}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring-jade{--tw-ring-opacity:1;--tw-ring-color:rgb(46 94 78/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-jade\/20 ::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20 ::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:bg-jade\/20::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.placeholder\:font-sans::-moz-placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:font-sans::placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:text-sm::-moz-placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-sm::placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-muted\/60::-moz-placeholder{color:rgba(94,102,97,.6)}.placeholder\:text-muted\/60::placeholder{color:rgba(94,102,97,.6)}.first\:border-0:first-child{border-width:0}.hover\:bg-gold-soft:hover{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.hover\:bg-gold-soft\/60:hover{background-color:hsla(39,48%,89%,.6)}.hover\:bg-gold-soft\/80:hover{background-color:hsla(39,48%,89%,.8)}.hover\:bg-jade\/90:hover{background-color:rgba(46,94,78,.9)}.hover\:bg-parchment:hover{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.focus\:border-jade:focus{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-jade\/40:focus{--tw-ring-color:rgba(46,94,78,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-5{grid-column:span 5/span 5}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:mt-0{margin-top:0}.sm\:mt-16{margin-top:4rem}.sm\:mt-20{margin-top:5rem}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:grid{display:grid}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-4{row-gap:1rem}.gap-y-5{row-gap:1.25rem}.gap-y-6{row-gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cinnabar{--tw-border-opacity:1;border-color:rgb(166 58 50/var(--tw-border-opacity,1))}.border-cinnabar\/25{border-color:rgba(166,58,50,.25)}.border-cinnabar\/30{border-color:rgba(166,58,50,.3)}.border-gold{--tw-border-opacity:1;border-color:rgb(182 145 84/var(--tw-border-opacity,1))}.border-gold\/20{border-color:rgba(182,145,84,.2)}.border-gold\/25{border-color:rgba(182,145,84,.25)}.border-gold\/30{border-color:rgba(182,145,84,.3)}.border-gold\/35{border-color:rgba(182,145,84,.35)}.border-gold\/40{border-color:rgba(182,145,84,.4)}.border-gold\/50{border-color:rgba(182,145,84,.5)}.border-jade{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.border-jade\/25{border-color:rgba(46,94,78,.25)}.border-jade\/30{border-color:rgba(46,94,78,.3)}.border-jade\/40{border-color:rgba(46,94,78,.4)}.bg-cinnabar{--tw-bg-opacity:1;background-color:rgb(166 58 50/var(--tw-bg-opacity,1))}.bg-cinnabar-soft{--tw-bg-opacity:1;background-color:rgb(245 228 226/var(--tw-bg-opacity,1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(182 145 84/var(--tw-bg-opacity,1))}.bg-gold-soft{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(31 36 33/var(--tw-bg-opacity,1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/85{background-color:hsla(40,43%,97%,.85)}.bg-jade{--tw-bg-opacity:1;background-color:rgb(46 94 78/var(--tw-bg-opacity,1))}.bg-jade-soft{--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-7{padding-top:1.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-hanzi{font-family:Noto Serif SC,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:Noto Serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-cinnabar{--tw-text-opacity:1;color:rgb(166 58 50/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(182 145 84/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.text-ivory{--tw-text-opacity:1;color:rgb(251 249 245/var(--tw-text-opacity,1))}.text-jade{--tw-text-opacity:1;color:rgb(46 94 78/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(94 102 97/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-jade{accent-color:#2e5e4e}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring-jade{--tw-ring-opacity:1;--tw-ring-color:rgb(46 94 78/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-jade\/20 ::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20 ::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:bg-jade\/20::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.placeholder\:font-sans::-moz-placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:font-sans::placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:text-sm::-moz-placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-sm::placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-muted\/60::-moz-placeholder{color:rgba(94,102,97,.6)}.placeholder\:text-muted\/60::placeholder{color:rgba(94,102,97,.6)}.first\:border-0:first-child{border-width:0}.hover\:bg-gold-soft:hover{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.hover\:bg-gold-soft\/60:hover{background-color:hsla(39,48%,89%,.6)}.hover\:bg-gold-soft\/80:hover{background-color:hsla(39,48%,89%,.8)}.hover\:bg-jade\/90:hover{background-color:rgba(46,94,78,.9)}.hover\:bg-parchment:hover{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.focus\:border-jade:focus{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-jade\/40:focus{--tw-ring-color:rgba(46,94,78,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-5{grid-column:span 5/span 5}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:mt-0{margin-top:0}.sm\:mt-16{margin-top:4rem}.sm\:mt-20{margin-top:5rem}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:grid{display:grid}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:pt-0{padding-top:0}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style>
   <style media="screen">#printSheet { display: none; }</style>
   <style media="print">
     @page { size: A4; margin: 0; }
@@ -178,7 +188,7 @@
   <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-gold/25 bg-ivory/85 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <a href="/" onclick="event.preventDefault(); wantForecast = false; showView('introView')" title="Ke halaman depan" class="flex items-center gap-3 rounded-xl">
         <div class="w-10 h-10 rounded-xl gold-emblem flex items-center justify-center">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9.5" opacity="0.65" />
@@ -188,19 +198,19 @@
         </div>
         <div>
           <h1 class="font-serif text-lg sm:text-xl font-bold text-ink leading-tight">AstroQi</h1>
-          <p class="text-[11px] sm:text-xs text-muted tracking-wide">Peta Diri Tionghoa</p>
+          <p class="text-xs text-muted tracking-wide">Peta Diri Tionghoa</p>
         </div>
-      </div>
+      </a>
 
       <div class="flex items-center gap-2 no-print">
-        <button id="themeToggleBtn" onclick="toggleNightZen()" title="Ganti Tema Siang / Night Zen" class="w-8 h-8 rounded-lg border border-gold/40 bg-ivory text-ink hover:bg-gold-soft/60 transition flex items-center justify-center text-sm">
+        <button id="themeToggleBtn" onclick="toggleNightZen()" title="Ganti mode terang atau gelap" aria-label="Ganti mode terang atau gelap" class="w-11 h-11 shrink-0 rounded-lg border border-gold/40 bg-ivory text-ink hover:bg-gold-soft/60 transition flex items-center justify-center text-sm">
           <span id="themeIcon">🌙</span>
         </button>
 
         <div id="headerActions" class="hidden flex items-center gap-2">
-          <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap bg-jade text-ivory hover:bg-jade/90">Bagikan</button>
-          <button onclick="window.print()" class="hidden sm:inline-block px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Cetak</button>
-          <button onclick="resetToForm()" class="px-3.5 py-2 text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Ganti data</button>
+          <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap bg-jade text-ivory hover:bg-jade/90">Bagikan</button>
+          <button onclick="window.print()" class="hidden sm:inline-block px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Cetak</button>
+          <button onclick="resetToForm()" class="px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Ganti data</button>
         </div>
       </div>
     </div>
@@ -218,11 +228,11 @@
           <p class="text-base sm:text-lg text-muted mt-5 max-w-lg" style="line-height:1.7;text-wrap:pretty">
             Mulailah dari hari kamu lahir. Lima tradisi Tionghoa membacanya menjadi satu peta: kekuatanmu, dan hal yang diam-diam kamu pikul.
           </p>
-          <form id="heroForm" class="mt-8 max-w-lg" novalidate>
+          <form id="heroForm" class="mt-8 max-w-xl">
             <label for="heroDate" class="block text-sm font-medium text-ink mb-2">Tanggal lahirmu</label>
             <div class="flex flex-col sm:flex-row gap-3">
               <input id="heroDate" type="date" min="1901-01-01" class="w-full sm:flex-1 px-4 py-4 rounded-xl bg-ivory border border-gold/50 text-ink text-base focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade" />
-              <button type="submit" class="shrink-0 px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Buka peta diriku</button>
+              <button type="submit" class="shrink-0 px-6 py-3.5 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Buka peta diriku</button>
             </div>
           </form>
           <p class="text-sm text-muted mt-4 leading-relaxed">Gratis dan tanpa daftar. <button type="button" onclick="runQuickSampleUser()" class="underline underline-offset-4 text-jade font-medium">Lihat contohnya</button></p>
@@ -350,15 +360,15 @@
       <div class="mb-4 flex items-center justify-between gap-2">
         <button
           type="button"
-          onclick="goToIntroStep()"
-          class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink transition"
+          onclick="kembali()"
+          class="inline-flex items-center gap-1.5 min-h-[44px] pr-4 text-sm font-medium text-muted hover:text-ink transition"
         >
           <span>←</span> Kembali
         </button>
         <button
           type="button"
           onclick="runQuickSampleUser()"
-          class="inline-flex items-center gap-1 text-[11px] font-medium px-3 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 hover:bg-gold-soft/80 transition"
+          class="inline-flex items-center gap-1 min-h-[44px] text-sm font-medium px-4 rounded-full bg-gold-soft text-ink border border-gold/40 hover:bg-gold-soft/80 transition"
         >
           Lihat contoh
         </button>
@@ -412,7 +422,7 @@
               name="jam"
               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
             />
-            <p class="text-xs text-muted mt-1.5">Biasanya ada di buku KIA atau catatan rumah sakit. Kosongkan jika tidak tahu.</p>
+            <p class="text-xs text-muted mt-1.5">Format 24 jam, misalnya jam 8 malam = 20. Biasanya ada di buku KIA atau catatan rumah sakit. Kosongkan jika tidak tahu.</p>
           </div>
 
           <div>
@@ -434,7 +444,7 @@
 
           <div>
             <label for="inputTopik" class="block text-sm font-medium text-ink mb-1.5">
-              Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(opsional, tidak disimpan)</span>
+              Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(opsional, tidak dikirim)</span>
             </label>
             <select id="inputTopik" name="topik" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
               <option value="">Tidak ada yang khusus</option>
@@ -477,12 +487,16 @@
             </div>
           </details>
 
-          <label class="flex items-start gap-3 p-4 rounded-xl bg-jade-soft border border-jade/25 cursor-pointer text-sm text-ink leading-relaxed">
-            <input type="checkbox" id="inputSetuju" class="mt-1 accent-jade" />
-            <span>
-              <strong>Boleh kami simpan ringkasanmu?</strong> (Opsional) Yang disimpan: nama, tahun lahir, kota dan provinsi, shio, elemen, lambang diri, sisi terkuatmu, dan apakah jam lahir diisi (ya/tidak), untuk statistik pembuat AstroQi. Tanggal lengkap, jam lahirmu, dan perasaanmu tidak ikut. Tanpa centang pun hasilmu tetap lengkap. <a href="/privasi.html" target="_blank" class="underline text-jade">Baca kebijakan privasi</a>.
-            </span>
-          </label>
+          <div class="p-4 rounded-xl bg-jade-soft border border-jade/25 text-sm text-ink leading-relaxed">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="inputSetuju" class="mt-0.5 w-5 h-5 shrink-0 accent-jade" />
+              <span><strong>Boleh kami simpan ringkasanmu?</strong> Hanya nama, tahun lahir, kota, dan ringkasan hasilmu, untuk statistik. Boleh dilewati.</span>
+            </label>
+            <details class="mt-1" style="padding-left:2rem">
+              <summary class="py-2 cursor-pointer font-medium text-jade">Lihat rinciannya</summary>
+              <p class="pb-1">Yang disimpan: nama, tahun lahir, kota dan provinsi, shio, elemen, lambang diri, sisi terkuatmu, dan apakah jam lahir diisi (ya/tidak). Tanggal lengkap, jam lahirmu, dan perasaanmu tidak ikut. Tanpa centang pun hasilmu tetap lengkap. <a href="/privasi.html" target="_blank" class="underline text-jade">Baca kebijakan privasi</a>.</p>
+            </details>
+          </div>
 
           <button
             type="submit"
@@ -493,7 +507,7 @@
           </button>
         </form>
 
-        <p class="text-[11px] text-muted text-center mt-5 leading-relaxed">
+        <p class="text-sm text-muted text-center mt-5 leading-relaxed">
           Semua perhitungan berjalan di perangkatmu. Data hanya dikirim jika kamu mencentang persetujuan di atas. Tanpa jam lahir, Bazi dihitung dari tiga pilar dan bagan Zi Wei tidak ditampilkan.
         </p>
       </div>
@@ -503,7 +517,7 @@
     <!-- KECOCOKAN -->
     <section id="bondView" class="hidden fade-in">
       <div class="max-w-3xl mx-auto">
-        <button type="button" onclick="showView(currentData ? 'dashboardView' : 'introView')" class="text-sm font-medium text-muted hover:text-ink transition">← Kembali</button>
+        <button type="button" onclick="kembali()" class="inline-flex items-center min-h-[44px] pr-4 text-sm font-medium text-muted hover:text-ink transition">← Kembali</button>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-5" style="letter-spacing:-0.02em;text-wrap:balance">Kamu dan dia</h2>
         <p class="text-base text-muted mt-3 leading-relaxed">Lihat apa yang mendekatkan kalian dan apa yang perlu dijaga. Data kalian berdua tidak dikirim ke mana pun.</p>
         <form id="bondForm" class="zen-card rounded-3xl p-6 sm:p-8 mt-7 space-y-6">
@@ -533,28 +547,33 @@
     <section id="dashboardView" class="hidden fade-in">
       <div class="zen-card rounded-3xl p-6 sm:p-7 mb-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="bannerCityBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium"></span>
               <span id="bannerBoundaryBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">Transisi Imlek / Li Chun</span>
             </div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+            <div class="flex items-center gap-4 sm:gap-5 mt-2">
+            <div id="bannerLambang" class="font-hanzi font-bold shrink-0 flex items-center justify-center rounded-2xl" style="width:5rem;height:5rem;font-size:3.1rem;line-height:1;color:#FBF9F5" lang="zh" aria-hidden="true"></div>
+            <div class="min-w-0">
+            <h2 class="text-base font-medium text-muted break-words">
               <span id="bannerNama">-</span>
-              <span id="bannerHanzi" class="font-hanzi text-jade ml-2"></span>
+              <span id="bannerHanzi" class="font-hanzi text-jade ml-2 whitespace-nowrap"></span>
             </h2>
-            <p id="bannerSub" class="text-xs sm:text-sm text-muted mt-1"></p>
+            <p id="bannerDiri" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight"></p>
+            <p id="bannerSub" class="text-sm text-muted mt-1"></p>
+            </div></div>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
-            <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
+            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
               <div class="text-xs text-muted">Shio</div>
               <div id="bannerShio" class="font-serif text-sm sm:text-base font-bold text-ink mt-0.5">-</div>
             </div>
-            <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
+            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
               <div class="text-xs text-muted">Penyeimbang</div>
               <div id="bannerYongShen" class="font-serif text-sm sm:text-base font-bold text-jade mt-0.5">-</div>
             </div>
-            <div class="p-3 rounded-2xl bg-ivory border border-gold/30">
+            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
               <div class="text-xs text-muted">Tahun ini</div>
               <div id="bannerTaiSui" class="font-serif text-sm sm:text-base font-bold text-cinnabar mt-0.5">-</div>
             </div>
@@ -570,6 +589,9 @@
           <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
             <span id="tabTahun">Ramalan</span>
+          </button>
+          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">总</span> Ringkasan
           </button>
           <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
@@ -587,9 +609,6 @@
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             Wu Ge
           </button>
-          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">总</span> Ringkasan
-          </button>
         </div>
       </nav>
 
@@ -606,11 +625,11 @@
       <p id="storageNote" class="no-print text-sm text-muted leading-relaxed mt-4"></p>
 
       <div class="no-print mt-6 flex items-center justify-between gap-3">
-        <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-xs sm:text-sm font-medium text-ink hover:bg-gold-soft transition disabled:opacity-40 disabled:pointer-events-none">
+        <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory min-h-[44px] text-sm font-medium text-ink hover:bg-gold-soft transition disabled:opacity-40 disabled:pointer-events-none">
           ← Sebelumnya
         </button>
         <div id="tabStepLabel" class="text-xs text-muted font-medium">1 / 7</div>
-        <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2.5 rounded-xl bg-jade text-ivory text-xs sm:text-sm font-medium hover:bg-jade/90 transition disabled:opacity-40 disabled:pointer-events-none shadow-sm">
+        <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2.5 rounded-xl bg-jade text-ivory min-h-[44px] text-sm font-medium hover:bg-jade/90 transition disabled:opacity-40 disabled:pointer-events-none shadow-sm">
           Berikutnya →
         </button>
       </div>
@@ -618,8 +637,8 @@
 
   </main>
   <footer class="no-print max-w-5xl mx-auto px-4 sm:px-6 pb-10">
-    <div class="border-t border-gold/30 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-muted"><p>AstroQi, Peta Diri Tionghoa</p>
-    <p><a href="/privasi.html" class="underline hover:text-ink">Kebijakan privasi</a> &nbsp; <a href="mailto:doyanstudio@gmail.com" class="underline hover:text-ink">doyanstudio@gmail.com</a></p></div>
+    <div class="border-t border-gold/30 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-muted"><p>AstroQi, Peta Diri Tionghoa</p>
+    <p><a href="/privasi.html" class="inline-block py-2.5 underline hover:text-ink">Kebijakan privasi</a> &nbsp; <a href="mailto:doyanstudio@gmail.com" class="inline-block py-2.5 underline hover:text-ink">doyanstudio@gmail.com</a></p></div>
   </footer>
   </div>
 
@@ -854,7 +873,7 @@
       Babi: { archetype: 'Pemberi yang Hangat & Murah Hati', coreNeed: 'Keharmonisan, kenyamanan fisik-batin, dan penerimaan tanpa syarat.', shadow: 'Sulit berkata tidak atau mencari pelarian kenyamanan saat kewalahan.', reparenting: 'Berkata tidak dengan lembut adalah bentuk rasa hormat pada diriku.' }
     };
 
-    const ELEMENT_META = { Kayu: { color: 'bg-jade' }, Api: { color: 'bg-cinnabar' }, Tanah: { color: 'bg-gold' }, Logam: { color: 'bg-ink/70' }, Air: { color: 'bg-ink' } };
+    const ELEMENT_META = { Kayu: { color: 'bg-jade' }, Api: { color: 'bg-cinnabar' }, Tanah: { color: 'bg-gold' }, Logam: { color: 'bar-logam' }, Air: { color: 'bar-air' } };
 
     const TWELVE_PALACES = [
       { hanzi: '命宫', name: 'Ming Gong', theme: 'Diri & Karakter Inti' },
@@ -1071,14 +1090,14 @@
     };
 
     const TAISUI_TEXT = {
-      chong: { type: 'Chong Tai Sui (冲太岁)', badge: 'Tahun Perubahan', tone: 'cinnabar', rule: 'Cabang shio berhadapan dengan cabang tahun', desc: 'Tahun ini cenderung menggoyang yang sudah lama diam: pekerjaan, tempat tinggal, atau cara lama menjalani hubungan. Terasa tidak stabil bukan berarti kamu salah langkah.', doTip: 'Pilih sendiri satu perubahan yang memang kamu inginkan, dan siapkan dana serta waktu cadangan.', avoidTip: 'Mempertahankan sesuatu hanya karena takut pada kosongnya.' },
-      zhi: { type: 'Zhi Tai Sui (值太岁)', badge: 'Ben Ming Nian • Tahun Cermin', tone: 'cinnabar', rule: 'Cabang shio sama dengan cabang tahun', desc: 'Dua belas tahun sekali, kamu bertemu cerminmu. Pertanyaan lama bisa muncul lagi: apakah ini hidup yang kumau? Tidak perlu dijawab sekaligus.', doTip: 'Tinjau ulang arah hidupmu pelan-pelan, dan dahulukan kesehatan serta tidur.', avoidTip: 'Mengambil keputusan besar hanya supaya rasa gelisahnya cepat hilang.' },
-      xing: { type: 'Xing Tai Sui (刑太岁)', badge: 'Tahun Menjaga Batas', tone: 'gold', rule: 'Hubungan gesekan antarcabang (刑)', desc: 'Gesekan kecil bisa terasa lebih besar dari biasanya, baik dengan aturan, orang lain, maupun dirimu sendiri. Batas yang jelas akan menyelamatkan banyak tenaga.', doTip: 'Baca ulang perjanjian, tuliskan kesepakatan, dan beri jeda sebelum membalas.', avoidTip: 'Menghukum diri sendiri atas kesalahan yang sudah kamu perbaiki.' },
-      hai: { type: 'Hai Tai Sui (害太岁)', badge: 'Tahun Kejujuran Halus', tone: 'gold', rule: 'Hubungan salah paham antarcabang (害)', desc: 'Yang perlu dijaga tahun ini adalah komunikasi. Banyak luka datang bukan dari niat buruk, tetapi dari hal yang tidak pernah ditanyakan.', doTip: 'Tanyakan langsung dan tuliskan kesepakatan penting.', avoidTip: 'Menebak isi hati orang lain, lalu bersedih karena tebakan itu.' },
-      po: { type: 'Po Tai Sui (破太岁)', badge: 'Tahun Menambal', tone: 'gold', rule: 'Hubungan retak antarcabang (破)', desc: 'Ada kebocoran kecil yang meminta perhatian: pengeluaran, waktu, atau hubungan yang mulai renggang. Diperbaiki sekarang, ia tetap kecil.', doTip: 'Cek pengeluaran bulanan dan hubungi satu orang yang mulai jauh.', avoidTip: 'Menunda hal kecil sampai menjadi besar.' },
-      liuhe: { type: 'Harmonis (Liu He 六合)', badge: 'Tahun Ditemani', tone: 'jade', rule: 'Pasangan harmonis dengan cabang tahun (六合)', desc: 'Tahun ini lebih mudah menemukan orang yang sejalan. Kamu tidak harus mengerjakan semuanya sendirian.', doTip: 'Terima ajakan bekerja sama dan ucapkan apa yang kamu butuhkan.', avoidTip: 'Menolak bantuan hanya karena terbiasa mandiri.' },
-      sanhe: { type: 'Harmonis (San He 三合)', badge: 'Tahun Didukung', tone: 'jade', rule: 'Satu kelompok harmoni dengan cabang tahun (三合)', desc: 'Arusnya searah denganmu. Usaha yang selama ini terasa berat bisa mulai menemukan irama.', doTip: 'Mulai hal yang sudah lama kamu tunda, bersama orang yang kamu percaya.', avoidTip: 'Terlena sehingga lupa menjaga kebiasaan baik.' },
-      none: { type: 'Netral & Stabil (平和)', badge: 'Tahun Merawat', tone: 'jade', rule: 'Tidak ada hubungan khusus dengan cabang tahun', desc: 'Tidak ada dorongan besar dari tahun ini, dan itu kabar baik. Ada ruang untuk merawat yang sudah ada.', doTip: 'Bangun satu kebiasaan kecil dan jaga sepanjang tahun.', avoidTip: 'Mengira hidupmu tertinggal hanya karena sedang tenang.' }
+      chong: { type: 'Chong Tai Sui (冲太岁)', badge: 'Tahun Perubahan', tone: 'cinnabar', rule: 'Shiomu berhadapan dengan shio tahun tersebut', desc: 'Tahun ini cenderung menggoyang yang sudah lama diam: pekerjaan, tempat tinggal, atau cara lama menjalani hubungan. Terasa tidak stabil bukan berarti kamu salah langkah.', doTip: 'Pilih sendiri satu perubahan yang memang kamu inginkan, dan siapkan dana serta waktu cadangan.', avoidTip: 'Mempertahankan sesuatu hanya karena takut pada kosongnya.' },
+      zhi: { type: 'Zhi Tai Sui (值太岁)', badge: 'Ben Ming Nian • Tahun Cermin', tone: 'cinnabar', rule: 'Shiomu sama dengan shio tahun tersebut', desc: 'Dua belas tahun sekali, kamu bertemu cerminmu. Pertanyaan lama bisa muncul lagi: apakah ini hidup yang kumau? Tidak perlu dijawab sekaligus.', doTip: 'Tinjau ulang arah hidupmu pelan-pelan, dan dahulukan kesehatan serta tidur.', avoidTip: 'Mengambil keputusan besar hanya supaya rasa gelisahnya cepat hilang.' },
+      xing: { type: 'Xing Tai Sui (刑太岁)', badge: 'Tahun Menjaga Batas', tone: 'gold', rule: 'Shiomu mudah bergesekan dengan shio tahun tersebut (刑)', desc: 'Gesekan kecil bisa terasa lebih besar dari biasanya, baik dengan aturan, orang lain, maupun dirimu sendiri. Batas yang jelas akan menyelamatkan banyak tenaga.', doTip: 'Baca ulang perjanjian, tuliskan kesepakatan, dan beri jeda sebelum membalas.', avoidTip: 'Menghukum diri sendiri atas kesalahan yang sudah kamu perbaiki.' },
+      hai: { type: 'Hai Tai Sui (害太岁)', badge: 'Tahun Kejujuran Halus', tone: 'gold', rule: 'Shiomu mudah salah paham dengan shio tahun tersebut (害)', desc: 'Yang perlu dijaga tahun ini adalah komunikasi. Banyak luka datang bukan dari niat buruk, tetapi dari hal yang tidak pernah ditanyakan.', doTip: 'Tanyakan langsung dan tuliskan kesepakatan penting.', avoidTip: 'Menebak isi hati orang lain, lalu bersedih karena tebakan itu.' },
+      po: { type: 'Po Tai Sui (破太岁)', badge: 'Tahun Menambal', tone: 'gold', rule: 'Hubungan shiomu dengan shio tahun tersebut agak renggang (破)', desc: 'Ada kebocoran kecil yang meminta perhatian: pengeluaran, waktu, atau hubungan yang mulai renggang. Diperbaiki sekarang, ia tetap kecil.', doTip: 'Cek pengeluaran bulanan dan hubungi satu orang yang mulai jauh.', avoidTip: 'Menunda hal kecil sampai menjadi besar.' },
+      liuhe: { type: 'Harmonis (Liu He 六合)', badge: 'Tahun Ditemani', tone: 'jade', rule: 'Shiomu berpasangan baik dengan shio tahun tersebut (六合)', desc: 'Tahun ini lebih mudah menemukan orang yang sejalan. Kamu tidak harus mengerjakan semuanya sendirian.', doTip: 'Terima ajakan bekerja sama dan ucapkan apa yang kamu butuhkan.', avoidTip: 'Menolak bantuan hanya karena terbiasa mandiri.' },
+      sanhe: { type: 'Harmonis (San He 三合)', badge: 'Tahun Didukung', tone: 'jade', rule: 'Shiomu sekelompok dengan shio tahun tersebut (三合)', desc: 'Arusnya searah denganmu. Usaha yang selama ini terasa berat bisa mulai menemukan irama.', doTip: 'Mulai hal yang sudah lama kamu tunda, bersama orang yang kamu percaya.', avoidTip: 'Terlena sehingga lupa menjaga kebiasaan baik.' },
+      none: { type: 'Netral & Stabil (平和)', badge: 'Tahun Merawat', tone: 'jade', rule: 'Shiomu tidak punya hubungan khusus dengan shio tahun tersebut', desc: 'Tidak ada dorongan besar dari tahun ini, dan itu kabar baik. Ada ruang untuk merawat yang sudah ada.', doTip: 'Bangun satu kebiasaan kecil dan jaga sepanjang tahun.', avoidTip: 'Mengira hidupmu tertinggal hanya karena sedang tenang.' }
     };
 
     // ===== Tiao Hou (Qiong Tong Bao Jian): batang yang dianjurkan per Day Master × bulan 寅…丑 =====
@@ -1299,12 +1318,14 @@
     }
 
     let currentData = null;
+    const tanggalPanjang = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     let activeTaiSuiYear = BASE_YEAR;
     // Riwayat profil sudah ditiadakan; bersihkan sisa dari versi lama
     try { localStorage.removeItem('astroqi_profiles_v2'); } catch (_) {}
 
-    function renderDashboard(data) {
+    function renderDashboard(data, contoh = false) {
       document.getElementById('storageNote').textContent = '';
+      ingat('sesi', JSON.stringify({ input: data.input, contoh })); ingat('catatan', '');
       currentData = data;
       activeTaiSuiYear = FOCUS_YEAR;
       document.getElementById('tabTahun').textContent = `Ramalan ${FOCUS_YEAR}`;
@@ -1313,7 +1334,11 @@
       const city = data.meta.resolved_city;
       document.getElementById('bannerNama').textContent = data.input.nama;
       document.getElementById('bannerHanzi').textContent = data.input.hanzi || '';
-      document.getElementById('bannerSub').textContent = `Lahir ${data.input.dateStr}${data.input.jam ? ' pukul ' + data.input.jam.replace(':', '.') : ''} • ${city.label}, ${city.tz.split(' (')[0]}`;
+      document.getElementById('bannerSub').textContent = `Lahir ${tanggalPanjang(data.input.dateStr)}${data.input.jam ? ', pukul ' + data.input.jam.replace(':', '.') : ''}. ${city.label}, ${city.tz.split(' (')[0]}`;
+      const lambang = document.getElementById('bannerLambang');
+      lambang.textContent = data.bazi.dayPillar.stem.char;
+      lambang.style.background = ELEMENT_SHEET[data.bazi.dayPillar.stem.element].warna;
+      document.getElementById('bannerDiri').textContent = data.bazi.dayMaster.nama;
       const cBadge = document.getElementById('bannerCityBadge');
       cBadge.textContent = 'Kota belum dikenal, zona waktu diperkirakan';
       cBadge.classList.toggle('hidden', !city.isFallback);
@@ -1325,6 +1350,9 @@
       document.getElementById('bannerYongShen').textContent = data.bazi.yongShen;
       paintTaiSui(data.taisuiByYear[activeTaiSuiYear]);
 
+      // Wu Ge hanya tampil kalau nama Hanzi diisi
+      TAB_ORDER = data.input.hanzi ? TAB_SEMUA : TAB_SEMUA.filter(t => t !== 'wuge');
+      document.querySelector('[data-tab="wuge"]').classList.toggle('hidden', !data.input.hanzi);
       renderLetterPanel(data);
       renderShioPanel(data);
       renderBaziPanel(data);
@@ -1338,7 +1366,7 @@
 
     function runQuickSampleUser() {
       const sample = { nama: 'Budi Santoso', hanzi: '陳明華', tanggal: '1994-05-18', jam: '08:30', gender: 'pria', tempat: 'Jakarta Utara' };
-      renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender));
+      renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender), true);
       activateTab('surat');
       showToast('Ini contoh hasil untuk Budi Santoso.');
     }
@@ -1494,17 +1522,17 @@
       const na = A.input.nama, nb = B.input.nama, sa = A.bazi.dayPillar.stem, sb = B.bazi.dayPillar.stem;
       const dekat = [], jaga = [];
       let nilai = 0;
-      if (Math.abs(sa.id - sb.id) === 5) { nilai += 2; dekat.push(`${A.bazi.dayMaster.nama} dan ${B.bazi.dayMaster.nama} adalah pasangan yang saling tertarik dalam tradisi Bazi (五合). Ada rasa akrab yang sulit dijelaskan.`); }
+      if (Math.abs(sa.id - sb.id) === 5) { nilai += 2; dekat.push(`${A.bazi.dayMaster.nama} dan ${B.bazi.dayMaster.nama} saling tertarik dalam tradisi Bazi. Ada rasa akrab yang sulit dijelaskan.`); }
       const branch = (a, b, baik, buruk, sama) => {
         const r = taiSuiRelations(a, b), h = r.includes('liuhe') || r.includes('sanhe'), k = r.some(x => ['chong', 'xing', 'hai', 'po'].includes(x)) && a !== b;
         if (h) { nilai += k ? 0 : 1; dekat.push(baik); } else if (k) { nilai -= 1; jaga.push(buruk[r.includes('chong') ? 0 : 1]); } else if (a === b) dekat.push(sama);
       };
       const za = A.shio.yearPillar.branch, zb = B.shio.yearPillar.branch;
       branch(za.id, zb.id, `Shio ${za.animal} dan ${zb.animal} harmonis. Ritme dasar kalian mudah bertemu.`, [`Shio ${za.animal} dan ${zb.animal} berhadapan. Kebiasaan yang wajar bagi yang satu bisa mengagetkan yang lain.`, `Shio ${za.animal} dan ${zb.animal} mudah salah paham dalam hal kecil. Bertanyalah sebelum menyimpulkan.`], `Kalian sama-sama Shio ${za.animal}, jadi mudah merasa satu suara.`);
-      branch(A.bazi.dayPillar.branch.id, B.bazi.dayPillar.branch.id, 'Cabang hari kalian selaras. Dalam keseharian, kalian mudah menemukan kebiasaan bersama.', ['Cabang hari kalian berhadapan. Soal jadwal, uang, dan kerapian perlu disepakati, bukan ditebak.', 'Cabang hari kalian bergesekan halus. Lelah yang tidak diucapkan mudah berubah menjadi jarak.'], 'Cabang hari kalian sama. Cara kalian menjalani hari cenderung mirip.');
-      const beri = (P, Q) => { if (Q.bazi.pct[P.bazi.yongShen] >= 0.22) { nilai += 1; dekat.push(`${esc(Q.input.nama)} membawa banyak unsur ${P.bazi.yongShen}, elemen yang menyeimbangkan ${esc(P.input.nama)}.`); } };
+      branch(A.bazi.dayPillar.branch.id, B.bazi.dayPillar.branch.id, 'Hari lahir kalian selaras. Dalam keseharian, kalian mudah menemukan kebiasaan bersama.', ['Hari lahir kalian membawa irama yang berlawanan. Soal jadwal, uang, dan kerapian perlu disepakati, bukan ditebak.', 'Hari lahir kalian mudah bergesekan dalam hal kecil. Lelah yang tidak diucapkan mudah berubah menjadi jarak.'], 'Hari lahir kalian membawa irama yang sama. Cara kalian menjalani hari cenderung mirip.');
+      const beri = (P, Q) => { if (Q.bazi.pct[P.bazi.yongShen] >= 0.22) { nilai += 1; dekat.push(`Kehadiran ${esc(Q.input.nama)} bisa menyeimbangkan ${esc(P.input.nama)}, karena ia membawa banyak unsur ${P.bazi.yongShen}.`); } };
       beri(A, B); beri(B, A);
-      if (!dekat.length) dekat.push('Tidak ada tarikan besar dari bagan kalian. Kedekatan ini dibangun oleh pilihan dan waktu, dan itu justru kuat.');
+      if (!dekat.length) dekat.push('Hari lahir kalian tidak menunjukkan tarikan yang besar. Kedekatan ini dibangun oleh pilihan dan waktu, dan itu justru kuat.');
       jaga.push(`Saat tertekan, ${esc(na)} cenderung ${lowerFirst(TEN_SHORT[A.bazi.tenGods.rank[0]][2])}`, `Saat tertekan, ${esc(nb)} cenderung ${lowerFirst(TEN_SHORT[B.bazi.tenGods.rank[0]][2])}`);
       const nada = nilai >= 2 ? ['Mudah seirama', 'Banyak hal di antara kalian mengalir tanpa harus dipaksa. Jaga supaya yang mudah tidak dianggap biasa.'] : nilai >= 0 ? ['Saling melengkapi', 'Ada yang mudah di antara kalian, dan ada yang perlu dipelajari. Dari situlah kalian saling melengkapi.'] : ['Butuh banyak bicara', 'Kalian berbeda cara, bukan berbeda niat. Hubungan seperti ini bisa sangat dalam, asal perasaan diucapkan sebelum menumpuk.'];
       return { na, nb, ca: A.bazi.dayMaster.nama, cb: B.bazi.dayMaster.nama, ha: sa.char, hb: sb.char, ea: sa.element, eb: sb.element, nada, jenis: JENIS[jenis][0],
@@ -1513,8 +1541,24 @@
     const lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
     let bondBlob = null, bondUrl = '', bondData = null, bondRun = 0;
 
-    function showView(id) {
+    // Setiap layar masuk riwayat browser, supaya tombol Kembali di HP tidak keluar dari website
+    const layarAwal = history.state && history.state.layar;
+    let layar = layarAwal || 'introView';
+    if (!layarAwal) history.replaceState({ layar }, '');
+    // Hasil diingat selama tab ini terbuka, tidak dikirim ke mana pun
+    const ingat = (k, v) => { try { sessionStorage.setItem('astroqi_' + k, v); } catch (_) {} };
+    const ambilIngatan = k => { try { return sessionStorage.getItem('astroqi_' + k) || ''; } catch (_) { return ''; } };
+    window.addEventListener('popstate', e => {
+      let id = (e.state && e.state.layar) || 'introView';
+      if (id === 'dashboardView' && !currentData) id = 'introView';
+      if (id === 'introView') wantForecast = false;
+      showView(id, false);
+    });
+    function showView(id, catat = true) {
+      if (catat && id !== layar) history.pushState({ layar: id }, '');
+      layar = id;
       ['introView', 'formView', 'dashboardView', 'bondView'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+      document.body.classList.toggle('di-hasil', id === 'dashboardView');
       document.getElementById('headerActions').classList.toggle('hidden', id !== 'dashboardView');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1523,7 +1567,9 @@
     function openBond() {
       if (currentData) {
         const i = currentData.input;
-        [['bNamaA', i.nama], ['bTglA', i.dateStr], ['bJamA', i.jam]].forEach(([k, v]) => { document.getElementById(k).value = v || ''; });
+        isiTanggal('bTglA', i.dateStr);
+        isiJam('bJamA', i.jam);
+        document.getElementById('bNamaA').value = i.nama;
       }
       showView('bondView');
     }
@@ -1858,6 +1904,7 @@
       if (!ok) { sentRecords.delete(key); showToast('Ringkasan belum tersimpan, tetapi hasilmu tetap lengkap.'); return; }
       const note = document.getElementById('storageNote');
       if (note && currentData === data) note.textContent = `Ringkasanmu tersimpan dengan kode ${kode}. Catat kode ini. Untuk menghapusnya, hubungi ${STORAGE_CONTACT} dan sebutkan kodenya.`;
+      if (currentData === data && note) ingat('catatan', note.textContent);
     }
 
     // ===== Lembar cetak A4: rangkuman kelima metode =====
@@ -1867,7 +1914,7 @@
       const li = (a, m, k) => a.map(t => `<li><b style="color:${k}">${m}</b><span>${t}</span></li>`).join('');
       const ent = Object.entries(b.pct).filter(e => e[1] >= 0.005).sort((x, y) => y[1] - x[1]);
       const pilar = [b.yearPillar, b.monthPillar, b.dayPillar, b.hourPillar].filter(Boolean).map(p => p.stem.char + p.branch.char).join(' ');
-      const tgl = new Date(`${data.input.dateStr}T00:00:00Z`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const tgl = tanggalPanjang(data.input.dateStr);
       let zw = 'Isi jam lahir untuk membuka peta bintang kelahiranmu.';
       if (chart) {
         const m = chart.palaces[0], st = m.stars.length ? m.stars : m.borrowed, ji = chart.huaPalace('ji'), lu = chart.huaPalace('lu');
@@ -1953,7 +2000,6 @@
 
     function renderBaziPanel(data) {
       const b = data.bazi, dm = b.dayMaster, st = STRENGTH_TEXT[b.strength], bm = data.meta.birth;
-      const maxVal = Math.max(...Object.values(b.pct));
       const pillarCard = (label, p, inti) => `
         <div class="p-3 sm:p-4 rounded-2xl ${inti ? 'bg-jade-soft border-jade/40' : 'bg-ivory border-gold/30'} border text-center">
           <div class="text-xs text-muted mb-2">${label}</div>
@@ -1971,7 +2017,7 @@
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
           <div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kamu adalah ${dm.nama}</h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">Day Master ${b.dayPillar.stem.char} (${b.dayPillar.stem.pinyin}, ${b.dayPillar.stem.element} ${b.dayPillar.stem.polarity}) • lahir di ${b.seasonName} • ${b.hourPillar ? '4 pilar lengkap' : '3 pilar, tanpa jam lahir'}</p>
+            <p class="text-xs sm:text-sm text-muted mt-1">Lambang hari ${b.dayPillar.stem.char} (${b.dayPillar.stem.pinyin}, ${b.dayPillar.stem.element} ${b.dayPillar.stem.polarity}) • lahir di ${b.seasonName} • ${b.hourPillar ? '4 pilar lengkap' : '3 pilar, tanpa jam lahir'}</p>
           </div>
           <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed"><p>${dm.inti}</p><p>${dm.sembunyi}</p></div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${pillarCard('Tahun 年', b.yearPillar)}${pillarCard('Bulan 月', b.monthPillar)}${pillarCard('Hari 日 (dirimu)', b.dayPillar, true)}${pillarCard('Jam 时', b.hourPillar)}</div>
@@ -1983,7 +2029,7 @@
           </div>
           <div class="space-y-3 pt-2">
             <h4 class="font-serif text-base font-bold text-ink">Sebaran 5 elemen</h4>
-            ${Object.entries(b.pct).map(([el, v]) => `<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-medium text-ink">${el}${el === b.dominantElem ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-cinnabar-soft text-cinnabar">Terkuat</span>' : ''}${el === b.yongShen ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-jade-soft text-jade">Penyeimbang</span>' : ''}</span><span class="text-muted">${Math.round(v * 100)}%</span></div><div class="w-full h-2.5 rounded-full bg-ivory border border-gold/25 overflow-hidden"><div class="h-full rounded-full ${ELEMENT_META[el].color}" style="width:${Math.round(v / maxVal * 100)}%"></div></div></div>`).join('')}
+            ${Object.entries(b.pct).map(([el, v]) => `<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-medium text-ink">${el}${el === b.dominantElem ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-cinnabar-soft text-cinnabar">Terkuat</span>' : ''}${el === b.yongShen ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-jade-soft text-jade">Penyeimbang</span>' : ''}</span><span class="text-muted">${Math.round(v * 100)}%</span></div><div class="w-full h-2.5 rounded-full bg-ivory border border-gold/25 overflow-hidden"><div class="h-full rounded-full ${ELEMENT_META[el].color}" style="width:${Math.round(v * 100)}%"></div></div></div>`).join('')}
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${st.label}</div><p class="text-sm text-ink mt-2 leading-relaxed">${st.teks}</p></div>
@@ -2023,7 +2069,7 @@
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
           <div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bintang pusatmu: ${starNames(stars)}</h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">Tanggal lunar ${data.meta.lunar.day}/${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}/${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
+            <p class="text-xs sm:text-sm text-muted mt-1">Kalender lunar: hari ke-${data.meta.lunar.day}, bulan ke-${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}, tahun ${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
           </div>
           <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed">
             ${ming.stars.length ? '' : '<p>Istana dirimu tidak berisi bintang utama. Dalam tradisi, bintang dari istana seberang dipinjam, sering dibaca sebagai pribadi yang luwes dan mudah dibentuk pengalaman.</p>'}
@@ -2093,6 +2139,10 @@
     }
 
     let yearBlob = null, yearUrl = '', yearRun = 0;
+    // Di HP, bagian rinci dibuka lewat tombol; di layar lebar selalu tampil
+    const lebar = window.matchMedia('(min-width: 640px)');
+    let ramalanTerbuka = false;
+    lebar.addEventListener('change', () => { const d = document.getElementById('yearMore'); if (d) d.open = lebar.matches || ramalanTerbuka; });
     async function renderTaiSuiPanel(data) {
       const yr = activeTaiSuiYear, f = yearForecast(data, yr), run = ++yearRun, share = canShareImage();
       yearBlob = null;
@@ -2113,6 +2163,7 @@
             <div class="p-5 sm:p-6 rounded-2xl bg-jade-soft border border-jade/30"><h4 class="font-serif text-lg font-bold text-jade">Yang perlu dilakukan</h4><ul class="mt-3 space-y-3 text-sm sm:text-base text-ink leading-relaxed">${list(f.lakukan, '✓', 'text-jade')}</ul></div>
             <div class="p-5 sm:p-6 rounded-2xl bg-cinnabar-soft border border-cinnabar/30"><h4 class="font-serif text-lg font-bold text-cinnabar">Yang perlu dihindari</h4><ul class="mt-3 space-y-3 text-sm sm:text-base text-ink leading-relaxed">${list(f.hindari, '✕', 'text-cinnabar')}</ul></div>
           </div>
+          <details id="yearMore" class="lengkap" ${lebar.matches || ramalanTerbuka ? 'open' : ''}><summary class="px-5 py-3.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold text-center cursor-pointer"><span class="buka">Baca selengkapnya</span><span class="tutup">Tutup sebagian</span></summary><div class="space-y-7 pt-7 sm:pt-0">
           <div><h4 class="font-serif text-lg font-bold text-ink">Empat bidang hidupmu di ${yr}</h4>
             <dl class="mt-2">${['Hubungan', 'Pekerjaan', 'Keuangan', 'Dirimu'].map((k, i) => `<div class="sm:grid sm:grid-cols-5 sm:gap-6 py-4 border-t border-gold/30"><dt class="font-serif text-base font-bold text-jade">${k}</dt><dd class="text-sm sm:text-base text-ink leading-relaxed mt-1 sm:mt-0 sm:col-span-4">${f.area[i]}</dd></div>`).join('')}</dl></div>
           ${f.sorot ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${box('bg-gold-soft border-gold/40', 'Paling disorot', f.sorot.theme, 'Wilayah ini akan paling sering meminta perhatianmu.')}${f.buka ? box('bg-jade-soft border-jade/30', 'Lebih terbuka', f.buka.theme, OPEN_AREA[f.buka.idx]) : ''}${f.pelan ? box('bg-cinnabar-soft border-cinnabar/30', 'Perlu lebih sabar', f.pelan.theme, SLOW_AREA[f.pelan.idx]) : ''}</div>` : `<p class="text-sm text-muted leading-relaxed">Isi jam lahir untuk melihat bidang hidup yang paling disorot di ${yr}.</p>`}
@@ -2122,6 +2173,7 @@
           </div>
           <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-serif text-lg font-bold text-ink">Tai Sui: ${f.t.type}</h4><span class="text-xs px-3 py-1 rounded-full border font-medium ${badge}">${f.t.badge}</span></div>
             <p class="text-sm sm:text-base text-ink leading-relaxed mt-2">${f.t.desc}</p><p class="text-xs text-muted mt-2">${f.t.rule}${f.t.also.length ? `. Juga: ${f.t.also.join(', ')}` : ''}</p></div>
+          </div></details>
           <p class="text-xs text-muted leading-relaxed">Anggap bacaan ini teman seperjalanan sepanjang tahun. Langkahnya tetap kamu yang menentukan. Untuk urusan kesehatan, hukum, dan keuangan, tetap tanyakan kepada ahlinya.</p>
         </div>
         <div class="no-print zen-card rounded-3xl p-6 sm:p-7 mt-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
@@ -2129,6 +2181,7 @@
           <div class="w-full"><h4 class="font-serif text-xl font-bold text-ink">Simpan ramalan ${yr} milikmu</h4><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar berisi tema tahunmu, yang perlu dilakukan, dan yang perlu dihindari.</p>
           <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${share ? '<button onclick="shareYear()" class="px-5 py-3 rounded-xl text-sm font-semibold bg-jade text-ivory hover:bg-jade/90 transition">Bagikan</button>' : ''}<button onclick="downloadYear()" class="px-5 py-3 rounded-xl text-sm font-semibold transition ${share ? 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft' : 'bg-jade text-ivory hover:bg-jade/90'}">Unduh gambar</button></div></div>
         </div>`;
+      document.getElementById('yearMore').addEventListener('toggle', e => { if (!lebar.matches) ramalanTerbuka = e.target.open; });
       await loadFonts(JSON.stringify([f.judul, f.teks, f.lakukan, f.hindari, data.input.nama, '0123456789']), f.p.branch.char);
       const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
       const ctx = cv.getContext('2d');
@@ -2178,7 +2231,7 @@
             <span class="text-xs px-3 py-1 rounded-full ${hasUnknown ? 'bg-gold-soft text-ink border-gold/40' : 'bg-jade-soft text-jade border-jade/25'} border font-medium">${hasUnknown ? 'Ada karakter tidak dikenal' : 'Guratan Kangxi (data Unihan)'}</span>
           </div>
           <p class="text-sm sm:text-base text-ink leading-relaxed">${RENGE_TEXT[data.wuGe.renGeElement]} Nama adalah doa pertama yang kamu terima. Angka di bawah hanya salah satu cara membacanya.</p>
-          <div class="flex flex-wrap gap-2">${details.map(d => `<div class="px-3.5 py-2 rounded-xl bg-ivory border border-gold/30 text-xs flex items-center gap-2"><span class="font-hanzi text-xl text-ink">${d.char}</span><div><div class="font-semibold text-ink">${d.stroke} guratan</div><div class="text-[10px] text-muted">${d.rule}</div></div></div>`).join('')}</div>
+          <div class="flex flex-wrap gap-2">${details.map(d => `<div class="px-3.5 py-2 rounded-xl bg-ivory border border-gold/30 text-xs flex items-center gap-2"><span class="font-hanzi text-xl text-ink">${d.char}</span><div><div class="font-semibold text-ink">${d.stroke} guratan</div><div class="text-xs text-muted">${d.rule}</div></div></div>`).join('')}</div>
           <div class="p-4 rounded-2xl border ${sanCaiHarmony.cls} space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-semibold uppercase tracking-wide">Konfigurasi San Cai (Langit – Manusia – Bumi)</span><span class="font-serif text-base font-bold text-ink">${sanCai.join(' → ')}</span></div><div class="text-xs font-semibold">${sanCaiHarmony.label}</div><p class="text-xs opacity-90 leading-relaxed">${sanCaiHarmony.note}</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${grids.map(g => `<div class="p-4 rounded-2xl bg-ivory border border-gold/30"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-ink">${g.name}</span><span class="font-mono text-sm font-bold text-jade">${g.val}</span></div><div class="text-[11px] text-muted mt-0.5">${g.role}</div><div class="mt-2 pt-2 border-t border-gold/20 text-xs"><span class="font-semibold text-ink">Shu Li #${g.info.num} (${g.info.rating}):</span> <span class="text-muted">${g.info.text}</span></div></div>`).join('')}</div>
         </div>
@@ -2214,7 +2267,7 @@
 
     function goToFormStep() { showView('formView'); }
 
-    function goToIntroStep() { wantForecast = false; showView('introView'); }
+    function kembali() { history.back(); }
 
     function showToast(msg) {
       const toast = document.getElementById('astroqiToast');
@@ -2224,13 +2277,15 @@
       toast._t = setTimeout(() => toast.classList.add('opacity-0'), 2400);
     }
 
-    const TAB_ORDER = ['surat', 'taisui', 'shio', 'bazi', 'ziwei', 'wuge', 'ringkasan'];
+    const TAB_SEMUA = ['surat', 'taisui', 'ringkasan', 'shio', 'bazi', 'ziwei', 'wuge'];
+    let TAB_ORDER = TAB_SEMUA;
     let currentTabIndex = 0;
 
     function activateTab(tabKey) {
       const idx = TAB_ORDER.indexOf(tabKey);
       if (idx === -1) return;
       currentTabIndex = idx;
+      ingat('tab', tabKey);
       document.querySelectorAll('.tab-btn').forEach(b => {
         const isActive = b.getAttribute('data-tab') === tabKey;
         b.classList.toggle('active', isActive);
@@ -2261,16 +2316,76 @@
       const next = !document.body.classList.contains('night-zen');
       applyNightZen(next);
       try { localStorage.setItem(THEME_KEY, next ? '1' : '0'); } catch (_) {}
-      showToast(next ? 'Night Zen Mode aktif.' : 'Mode Siang (Ivory) aktif.');
+      showToast(next ? 'Mode gelap aktif.' : 'Mode terang aktif.');
     }
 
     try { if (localStorage.getItem(THEME_KEY) === '1') applyNightZen(true); } catch (_) {}
 
+    // Setelah berganti tab, tampilkan awal isinya, bukan bagian tengah
+    function keAwalIsi(paksa = false) {
+      const nav = document.querySelector('.sticky-tabs');
+      const atas = Math.round(nav.nextElementSibling.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 72);
+      if (paksa || window.scrollY > atas) window.scrollTo({ top: atas, behavior: 'instant' });
+    }
+
     function stepTab(dir) {
       const nextIdx = Math.max(0, Math.min(TAB_ORDER.length - 1, currentTabIndex + dir));
       activateTab(TAB_ORDER[nextIdx]);
-      window.scrollTo({ top: 140, behavior: 'smooth' });
+      keAwalIsi(true);
     }
+
+    // ===== Tanggal lahir: tanggal, bulan, tahun terpisah supaya urutannya tidak tertukar =====
+    const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const HARI_INI = (t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`)(new Date());
+    document.querySelectorAll('input[type="date"]').forEach(inp => {
+      const wajib = inp.required, label = document.querySelector(`label[for="${inp.id}"]`), kelas = 'w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade min-w-0';
+      const box = document.createElement('div');
+      box.className = 'grid gap-2 w-full sm:flex-1';
+      box.style.gridTemplateColumns = 'minmax(0,5.3rem) minmax(0,1fr) minmax(0,5.4rem)';
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Tanggal lahir');
+      box.innerHTML = `<select id="${inp.id}Hari" aria-label="Tanggal" class="${kelas} tgl"><option value="">Tgl</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}</select>
+        <select id="${inp.id}Bulan" aria-label="Bulan" class="${kelas} tgl"><option value="">Bulan</option>${BULAN.map((b, i) => `<option value="${i + 1}">${b}</option>`).join('')}</select>
+        <input id="${inp.id}Tahun" aria-label="Tahun" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Tahun" class="${kelas} tgl" />`;
+      inp.required = false; inp.type = 'hidden'; inp.after(box);
+      if (label) label.htmlFor = `${inp.id}Hari`;
+      const [h, b, t] = box.children, semua = [h, b, t];
+      semua.forEach(el => { el.required = wajib; });
+      const gabung = () => {
+        t.value = t.value.replace(/\D/g, '');
+        semua.forEach(el => el.setCustomValidity(''));
+        const y = +t.value, m = +b.value, d = +h.value, isian = semua.filter(el => el.value).length;
+        const iso = `${t.value}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        let ok = false;
+        if (isian && isian < 3) semua.find(el => !el.value).setCustomValidity('Lengkapi tanggal, bulan, dan tahun lahir.');
+        else if (isian === 3) {
+          if (t.value.length < 4 || y < 1901 || iso > HARI_INI) t.setCustomValidity('Periksa lagi tahunnya. Contoh: 1994');
+          else if (d > new Date(Date.UTC(y, m, 0)).getUTCDate()) h.setCustomValidity(`${BULAN[m - 1]} ${y} tidak punya tanggal ${d}.`);
+          else ok = true;
+        }
+        const nilai = ok ? iso : '';
+        if (nilai !== inp.value) { inp.value = nilai; inp.dispatchEvent(new Event('input')); }
+      };
+      semua.forEach(el => el.addEventListener('input', gabung));
+      inp.isiTanggal = v => { const p = v ? v.split('-') : ['', '', '']; t.value = p[0]; b.value = v ? +p[1] : ''; h.value = v ? +p[2] : ''; gabung(); };
+      gabung();
+    });
+    document.querySelectorAll('input[type="time"]').forEach(inp => {
+      const label = document.querySelector(`label[for="${inp.id}"]`), kelas = 'w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade min-w-0 tgl', dua = n => String(n).padStart(2, '0');
+      const box = document.createElement('div');
+      box.className = 'grid grid-cols-2 gap-2'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Jam lahir, format 24 jam');
+      const pilih = (nama, n) => `<select id="${inp.id}${nama}" aria-label="${nama}" class="${kelas}"><option value="">${nama}</option>${Array.from({ length: n }, (_, i) => `<option>${dua(i)}</option>`).join('')}</select>`;
+      box.innerHTML = pilih('Jam', 24) + pilih('Menit', 60);
+      inp.type = 'hidden'; inp.after(box);
+      if (label) label.htmlFor = `${inp.id}Jam`;
+      const [j, m] = box.children;
+      const gabung = () => { inp.value = j.value && m.value ? `${j.value}:${m.value}` : ''; };
+      j.addEventListener('input', () => { if (!j.value) m.value = ''; else if (!m.value) m.value = '00'; gabung(); });
+      m.addEventListener('input', () => { j.setCustomValidity(m.value && !j.value ? 'Pilih jamnya juga, atau kosongkan menitnya.' : ''); gabung(); });
+      j.addEventListener('input', () => j.setCustomValidity(''));
+      inp.isiJam = v => { const p = v ? v.split(':') : ['', '']; j.value = p[0] && dua(+p[0]); m.value = p[1] || ''; j.setCustomValidity(''); gabung(); };
+    });
+    const isiJam = (id, v) => document.getElementById(id).isiJam(v);
+    const isiTanggal = (id, v) => document.getElementById(id).isiTanggal(v);
 
     renderHeroSheet();
     document.getElementById('cityList').innerHTML = CITY_NAMES.map(n => `<option value="${esc(n)}"></option>`).join('');
@@ -2294,9 +2409,7 @@
       el('heroInti').textContent = milikmu ? m.inti.replace(/-/g, '\u2011') : 'Isi tanggal lahirmu untuk melihat lambangmu sendiri.';
     }
     {
-      const t = new Date(), p = n => String(n).padStart(2, '0');
-      const kini = `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`;
-      heroDate.max = kini; paintHero(kini, false);
+      heroDate.max = HARI_INI; paintHero(HARI_INI, false);
       let shown = '', timer;
       heroDate.addEventListener('input', () => {
         const v = heroDate.value;
@@ -2308,7 +2421,7 @@
       });
       document.getElementById('heroForm').addEventListener('submit', e => {
         e.preventDefault();
-        if (heroValid(heroDate.value)) document.getElementById('inputTanggal').value = heroDate.value;
+        if (heroValid(heroDate.value)) isiTanggal('inputTanggal', heroDate.value);
         goToFormStep();
       });
     }
@@ -2331,8 +2444,27 @@
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
+      btn.addEventListener('click', () => { activateTab(btn.getAttribute('data-tab')); keAwalIsi(); });
     });
+
+    // Halaman di-refresh: kembalikan hasil dan layar terakhir
+    if (layarAwal) {
+      const tab = ambilIngatan('tab'), catatan = ambilIngatan('catatan');
+      let sesi = null;
+      try { sesi = JSON.parse(ambilIngatan('sesi')); } catch (_) {}
+      if (sesi && sesi.input) {
+        const n = sesi.input;
+        layar = 'dashboardView';
+        renderDashboard(computeAstroQi(n.nama, n.hanzi, n.dateStr, n.tempat, n.jam, n.topik, n.gender), sesi.contoh);
+        activateTab(TAB_ORDER.includes(tab) ? tab : 'surat');
+        document.getElementById('storageNote').textContent = catatan; ingat('catatan', catatan);
+        if (!sesi.contoh) {
+          [['inputNama', n.nama], ['inputHanzi', n.hanzi], ['inputTempat', n.tempat], ['inputTopik', n.topik], ['inputGender', n.gender]].forEach(([k, v]) => { document.getElementById(k).value = v || ''; });
+          isiTanggal('inputTanggal', n.dateStr); isiJam('inputJam', n.jam);
+        }
+      }
+      showView(layarAwal === 'dashboardView' && !currentData ? 'introView' : layarAwal, false);
+    }
 
   </script>
 </body>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="sRpV2-fTLyUVswehTsgu2ya5u51qHVroP-E8IPy6GIM" />
      <meta name="google-site-verification" content="wL6o6h5L2zL-Z09X79p9j2rH0Y36j1r1W9i9B2r1a4w" />
-  <title>AstroQi: Hitung Bazi, Shio &amp; Zi Wei Online</title>
-  <meta name="description" content="AstroQi: hitung Shio, Bazi, Zi Wei Dou Shu, Wu Ge, dan Tai Sui dari tanggal lahirmu, lalu cek kecocokan dan peruntungan 2027. Gratis, dalam bahasa Indonesia." />
+  <title>AstroQi: Bazi, Shio &amp; Zi Wei Gratis, 5 Metode dalam 1 Peta</title>
+  <meta name="description" content="Hitung Bazi, Shio, Zi Wei Dou Shu, Wu Ge, dan Tai Sui sekaligus dari tanggal lahirmu. Lima metode Tionghoa dalam satu peta, bahasa Indonesia yang mudah dimengerti. Gratis, tanpa daftar." />
   <link rel="canonical" href="https://astroqi.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AstroQi" />
@@ -88,6 +88,9 @@
     .muka { flex: none; width: 4rem; height: 4rem; border-radius: .9rem; position: relative; }
     .dua .huruf { position: absolute; width: 62%; height: 62%; font-size: 1.45rem; line-height: 1; border-radius: .6rem; display: flex; align-items: center; justify-content: center; color: #FBF9F5; }
     @media (min-width: 1024px) { .lekat { position: sticky; top: 7rem; } }
+    body.night-zen .hover\:bg-gold-soft:hover { background-color: #2C332E; }
+    .rinci > summary { list-style: none; } .rinci > summary::-webkit-details-marker { display: none; }
+    .rinci[open] .buka, .rinci:not([open]) .tutup { display: none; }
     .petak { display: block; position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 1rem; background: #F6F1E8; box-shadow: 0 0 0 1px rgba(182,145,84,.35); transition: box-shadow .18s ease-out; }
     .petak img { position: absolute; width: 400%; max-width: none; height: 300%; }
     a:hover > .petak, a:focus-visible > .petak { box-shadow: 0 0 0 2px #2E5E4E; }
@@ -101,8 +104,7 @@
       position: sticky;
       top: 72px;
       z-index: 20;
-      background: linear-gradient(to bottom, rgba(244, 239, 230, 0.96) 75%, rgba(244, 239, 230, 0));
-      backdrop-filter: blur(6px);
+      background: #F4EFE6;
       padding-top: 8px;
       padding-bottom: 10px;
     }
@@ -159,13 +161,13 @@
       border-color: rgba(212, 175, 106, 0.28);
     }
     body.night-zen .sticky-tabs {
-      background: linear-gradient(to bottom, rgba(20, 26, 24, 0.96) 75%, rgba(20, 26, 24, 0));
+      background: #141A18;
     }
     @media (max-width: 639px) {
       header > div > div:last-child, #headerActions { flex-wrap: wrap; }
     }
   </style>
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.gap-8{gap:2rem}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-1{row-gap:.25rem}.gap-y-3{row-gap:.75rem}.gap-y-4{row-gap:1rem}.gap-y-5{row-gap:1.25rem}.gap-y-6{row-gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cinnabar{--tw-border-opacity:1;border-color:rgb(166 58 50/var(--tw-border-opacity,1))}.border-cinnabar\/25{border-color:rgba(166,58,50,.25)}.border-cinnabar\/30{border-color:rgba(166,58,50,.3)}.border-gold{--tw-border-opacity:1;border-color:rgb(182 145 84/var(--tw-border-opacity,1))}.border-gold\/20{border-color:rgba(182,145,84,.2)}.border-gold\/25{border-color:rgba(182,145,84,.25)}.border-gold\/30{border-color:rgba(182,145,84,.3)}.border-gold\/35{border-color:rgba(182,145,84,.35)}.border-gold\/40{border-color:rgba(182,145,84,.4)}.border-gold\/50{border-color:rgba(182,145,84,.5)}.border-jade{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.border-jade\/25{border-color:rgba(46,94,78,.25)}.border-jade\/30{border-color:rgba(46,94,78,.3)}.border-jade\/40{border-color:rgba(46,94,78,.4)}.bg-cinnabar{--tw-bg-opacity:1;background-color:rgb(166 58 50/var(--tw-bg-opacity,1))}.bg-cinnabar-soft{--tw-bg-opacity:1;background-color:rgb(245 228 226/var(--tw-bg-opacity,1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(182 145 84/var(--tw-bg-opacity,1))}.bg-gold-soft{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(31 36 33/var(--tw-bg-opacity,1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/85{background-color:hsla(40,43%,97%,.85)}.bg-jade{--tw-bg-opacity:1;background-color:rgb(46 94 78/var(--tw-bg-opacity,1))}.bg-jade-soft{--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-7{padding-top:1.75rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-hanzi{font-family:Noto Serif SC,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:Noto Serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-cinnabar{--tw-text-opacity:1;color:rgb(166 58 50/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(182 145 84/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.text-ivory{--tw-text-opacity:1;color:rgb(251 249 245/var(--tw-text-opacity,1))}.text-jade{--tw-text-opacity:1;color:rgb(46 94 78/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(94 102 97/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-jade{accent-color:#2e5e4e}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring-jade{--tw-ring-opacity:1;--tw-ring-color:rgb(46 94 78/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-jade\/20 ::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20 ::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:bg-jade\/20::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.placeholder\:font-sans::-moz-placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:font-sans::placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:text-sm::-moz-placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-sm::placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-muted\/60::-moz-placeholder{color:rgba(94,102,97,.6)}.placeholder\:text-muted\/60::placeholder{color:rgba(94,102,97,.6)}.first\:border-0:first-child{border-width:0}.hover\:bg-gold-soft:hover{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.hover\:bg-gold-soft\/60:hover{background-color:hsla(39,48%,89%,.6)}.hover\:bg-gold-soft\/80:hover{background-color:hsla(39,48%,89%,.8)}.hover\:bg-jade\/90:hover{background-color:rgba(46,94,78,.9)}.hover\:bg-parchment:hover{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.focus\:border-jade:focus{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-jade\/40:focus{--tw-ring-color:rgba(46,94,78,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}.has-\[\:checked\]\:border-jade:has(:checked){--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.has-\[\:checked\]\:bg-jade-soft:has(:checked){--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-5{grid-column:span 5/span 5}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:col-span-9{grid-column:span 9/span 9}.sm\:ml-2{margin-left:.5rem}.sm\:mt-0{margin-top:0}.sm\:mt-16{margin-top:4rem}.sm\:mt-20{margin-top:5rem}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:grid{display:grid}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:pt-0{padding-top:0}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:order-2{order:2}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:mx-auto{margin-left:auto;margin-right:auto}.lg\:mt-6{margin-top:1.5rem}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:items-center{align-items:center}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.gap-8{gap:2rem}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-1{row-gap:.25rem}.gap-y-3{row-gap:.75rem}.gap-y-4{row-gap:1rem}.gap-y-5{row-gap:1.25rem}.gap-y-6{row-gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cinnabar{--tw-border-opacity:1;border-color:rgb(166 58 50/var(--tw-border-opacity,1))}.border-cinnabar\/25{border-color:rgba(166,58,50,.25)}.border-cinnabar\/30{border-color:rgba(166,58,50,.3)}.border-gold{--tw-border-opacity:1;border-color:rgb(182 145 84/var(--tw-border-opacity,1))}.border-gold\/20{border-color:rgba(182,145,84,.2)}.border-gold\/25{border-color:rgba(182,145,84,.25)}.border-gold\/30{border-color:rgba(182,145,84,.3)}.border-gold\/35{border-color:rgba(182,145,84,.35)}.border-gold\/40{border-color:rgba(182,145,84,.4)}.border-gold\/50{border-color:rgba(182,145,84,.5)}.border-jade{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.border-jade\/25{border-color:rgba(46,94,78,.25)}.border-jade\/30{border-color:rgba(46,94,78,.3)}.border-jade\/40{border-color:rgba(46,94,78,.4)}.bg-cinnabar{--tw-bg-opacity:1;background-color:rgb(166 58 50/var(--tw-bg-opacity,1))}.bg-cinnabar-soft{--tw-bg-opacity:1;background-color:rgb(245 228 226/var(--tw-bg-opacity,1))}.bg-gold{--tw-bg-opacity:1;background-color:rgb(182 145 84/var(--tw-bg-opacity,1))}.bg-gold-soft{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(31 36 33/var(--tw-bg-opacity,1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/85{background-color:hsla(40,43%,97%,.85)}.bg-jade{--tw-bg-opacity:1;background-color:rgb(46 94 78/var(--tw-bg-opacity,1))}.bg-jade-soft{--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:.25rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-7{padding-top:1.75rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-hanzi{font-family:Noto Serif SC,serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:Noto Serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-cinnabar{--tw-text-opacity:1;color:rgb(166 58 50/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(182 145 84/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.text-ivory{--tw-text-opacity:1;color:rgb(251 249 245/var(--tw-text-opacity,1))}.text-jade{--tw-text-opacity:1;color:rgb(46 94 78/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(94 102 97/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-jade{accent-color:#2e5e4e}.opacity-0{opacity:0}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring-jade{--tw-ring-opacity:1;--tw-ring-color:rgb(46 94 78/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-jade\/20 ::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20 ::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:bg-jade\/20::-moz-selection{background-color:rgba(46,94,78,.2)}.selection\:bg-jade\/20::selection{background-color:rgba(46,94,78,.2)}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.placeholder\:font-sans::-moz-placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:font-sans::placeholder{font-family:Inter,system-ui,sans-serif}.placeholder\:text-sm::-moz-placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-sm::placeholder{font-size:.875rem;line-height:1.25rem}.placeholder\:text-muted\/60::-moz-placeholder{color:rgba(94,102,97,.6)}.placeholder\:text-muted\/60::placeholder{color:rgba(94,102,97,.6)}.first\:border-0:first-child{border-width:0}.hover\:bg-gold-soft:hover{--tw-bg-opacity:1;background-color:rgb(241 232 215/var(--tw-bg-opacity,1))}.hover\:bg-gold-soft\/60:hover{background-color:hsla(39,48%,89%,.6)}.hover\:bg-jade\/90:hover{background-color:rgba(46,94,78,.9)}.hover\:bg-parchment:hover{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 36 33/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}.focus\:border-jade:focus{--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-jade\/40:focus{--tw-ring-color:rgba(46,94,78,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}.has-\[\:checked\]\:border-jade:has(:checked){--tw-border-opacity:1;border-color:rgb(46 94 78/var(--tw-border-opacity,1))}.has-\[\:checked\]\:bg-jade-soft:has(:checked){--tw-bg-opacity:1;background-color:rgb(227 236 232/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-5{grid-column:span 5/span 5}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:col-span-9{grid-column:span 9/span 9}.sm\:mt-0{margin-top:0}.sm\:mt-16{margin-top:4rem}.sm\:mt-20{margin-top:5rem}.sm\:inline-block{display:inline-block}.sm\:flex{display:flex}.sm\:grid{display:grid}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:pt-0{padding-top:0}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:order-2{order:2}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:mx-auto{margin-left:auto;margin-right:auto}.lg\:mt-6{margin-top:1.5rem}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:items-center{align-items:center}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style>
   <style media="screen">#printSheet { display: none; }</style>
   <style media="print">
     @page { size: A4; margin: 0; }
@@ -192,6 +194,12 @@
     .ps-end { text-align: center; padding-top: 5mm; }
     .ps-end .sf { font-size: 13.5pt; font-style: italic; font-weight: 600; line-height: 1.4; }
   </style>
+  <!-- Penghitung pengunjung Vercel: tanpa cookie. Bagian setelah tanda # dibuang karena link ajakan memuat nama -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', function (e) { return Object.assign({}, e, { url: e.url.split('#')[0] }); });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-jade/20 selection:text-ink">
 
@@ -219,7 +227,7 @@
         </button>
 
         <div id="headerActions" class="hidden flex items-center gap-2">
-          <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap bg-jade text-ivory hover:bg-jade/90">Bagikan</button>
+          <button id="bagikanAtas" onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap bg-jade text-ivory hover:bg-jade/90">Bagikan</button>
           <button onclick="window.print()" class="hidden sm:inline-block px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Cetak</button>
           <button onclick="resetToForm()" class="px-3.5 min-h-[44px] text-sm font-medium rounded-lg transition whitespace-nowrap border border-gold/50 text-ink hover:bg-gold-soft">Ganti data</button>
         </div>
@@ -234,9 +242,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 lg:py-6">
         <div class="lg:col-span-5"><div class="lekat">
           <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink" style="line-height:1.16;letter-spacing:-0.02em;text-wrap:balance">Pahami dirimu, sebelum memahami semua orang.</h2>
-          <p class="text-base sm:text-lg text-muted mt-5 max-w-lg" style="line-height:1.7;text-wrap:pretty">Lima metode Tionghoa membaca hari lahirmu menjadi satu peta: kekuatanmu, dan hal yang diam-diam kamu pikul.</p>
-          <button type="button" onclick="showView('metodeView')" class="mt-7 w-full sm:w-auto px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Buka peta diriku</button>
-          <p class="text-sm text-muted mt-4 leading-relaxed">Gratis dan tanpa daftar. <button type="button" onclick="runQuickSampleUser()" class="underline underline-offset-4 text-jade font-medium">Lihat contoh hasilnya</button></p>
+          <p class="text-lg text-ink mt-6 max-w-lg" style="line-height:1.7;text-wrap:pretty">AstroQi adalah peta diri berdasarkan tradisi Tionghoa. Dari hari lahirmu, lima metode dibaca bersama untuk mengenali siapa dirimu, apa kekuatanmu, dan hal yang diam-diam kamu pikul.</p>
+          <p class="text-base text-muted mt-4 max-w-lg" style="line-height:1.7;text-wrap:pretty">Hasilnya satu gambaran yang utuh, supaya kamu lebih mengerti dirimu sendiri.</p>
         </div></div>
         <div class="lg:col-span-7">
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink" style="text-wrap:balance">5 Metode Peta Diri Tionghoa</h2>
@@ -285,7 +292,7 @@
             </div>
             <div class="flex-1">
               <h3 class="leading-snug"><span class="block font-serif text-lg sm:text-xl font-bold text-ink">Zi Wei Dou Shu</span><span class="block text-sm font-medium text-jade mt-0.5">Peta Bintang Kelahiran</span></h3>
-              <p class="text-base text-ink leading-relaxed mt-1">Peta cinta, karya, rumah, dan batinmu.</p>
+              <p class="text-base text-ink leading-relaxed mt-1">Peta cinta, karya, dan batinmu.</p>
             </div>
           </li>
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
@@ -319,7 +326,8 @@
             </div>
           </li>
         </ul>
-          <button type="button" onclick="showView('metodeView')" class="mt-7 w-full sm:w-auto px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Mulai dari tanggal lahirku</button>
+          <button type="button" onclick="showView('metodeView')" class="mt-7 w-full sm:w-auto px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Lanjut isi data diriku</button>
+          <p class="text-sm text-muted mt-4 leading-relaxed">Gratis dan tanpa daftar. <button type="button" onclick="runQuickSampleUser()" class="underline underline-offset-4 text-jade font-medium">Lihat contoh hasilnya</button></p>
         </div>
       </div>
       <div class="mt-14 sm:mt-16 pt-8 border-t border-gold/30">
@@ -428,20 +436,13 @@
         >
           <span>←</span> Kembali
         </button>
-        <button
-          type="button"
-          onclick="runQuickSampleUser()"
-          class="inline-flex items-center gap-1 min-h-[44px] text-sm font-medium px-4 rounded-full bg-gold-soft text-ink border border-gold/40 hover:bg-gold-soft/80 transition"
-        >
-          Lihat contoh
-        </button>
       </div>
       <div class="text-center mb-8">
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-          Ceritakan sedikit tentangmu
+          Lengkapi petamu
         </h2>
         <p id="formPengantar" class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
-          Nama, tanggal, dan tempat lahir sudah cukup. Semakin lengkap, semakin dalam hasilnya.
+          Nama, tanggal, dan kota lahir sudah cukup.
         </p>
       </div>
 
@@ -449,7 +450,7 @@
         <form id="astroForm" class="space-y-5">
           <div>
             <label for="inputNama" class="block text-sm font-medium text-ink mb-1.5">
-              Nama Lengkap / Panggilan <span class="text-cinnabar">*</span>
+              Nama <span class="text-cinnabar">*</span>
             </label>
             <input
               type="text"
@@ -461,9 +462,10 @@
             />
           </div>
 
-          <div>
+          <div id="tglRingkas" class="hidden flex items-center justify-between gap-3 px-4 py-2 rounded-xl bg-jade-soft"><p class="text-base text-ink">Lahir <strong id="tglRingkasTeks"></strong></p><button type="button" onclick="ringkasTanggal(false)" class="text-sm font-medium text-jade underline underline-offset-4 px-2 min-h-[44px]">Ubah</button></div>
+          <div id="tglLengkap">
             <label for="inputTanggal" class="block text-sm font-medium text-ink mb-1.5">
-              Tanggal Lahir <span class="text-cinnabar">*</span>
+              Tanggal lahir <span class="text-cinnabar">*</span>
             </label>
             <input
               type="date"
@@ -477,7 +479,7 @@
 
           <div>
             <label for="inputJam" class="block text-sm font-medium text-ink mb-1.5">
-              Jam Lahir <span class="text-xs font-normal text-muted">(kalau tahu, hasilnya jauh lebih lengkap)</span>
+              Jam lahir <span class="text-xs font-normal text-muted">(kalau tahu, membuka Zi Wei)</span>
             </label>
             <input
               type="time"
@@ -485,12 +487,12 @@
               name="jam"
               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
             />
-            <p class="text-xs text-muted mt-1.5">Format 24 jam, misalnya jam 8 malam = 20. Biasanya ada di buku KIA atau catatan rumah sakit. Kosongkan jika tidak tahu.</p>
+            <p class="text-xs text-muted mt-1.5">Format 24 jam, misalnya jam 8 malam = 20. Boleh kosong.</p>
           </div>
 
           <div>
             <label for="inputTempat" class="block text-sm font-medium text-ink mb-1.5">
-              Tempat Lahir (Kota/Kabupaten) <span class="text-cinnabar">*</span>
+              Kota lahir <span class="text-cinnabar">*</span>
             </label>
             <input
               type="text"
@@ -502,26 +504,11 @@
               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition"
             />
             <datalist id="cityList"></datalist>
-            <p id="cityHint" class="text-xs mt-1.5 text-muted" aria-live="polite">Pilih dari 514 kabupaten/kota, atau ketik nama ibu kotanya.</p>
-          </div>
-
-          <div>
-            <label for="inputTopik" class="block text-sm font-medium text-ink mb-1.5">
-              Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(opsional, tidak dikirim)</span>
-            </label>
-            <select id="inputTopik" name="topik" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
-              <option value="">Tidak ada yang khusus</option>
-              <option value="arah">Bingung menentukan arah</option>
-              <option value="hati">Soal hati / hubungan</option>
-              <option value="kerja">Pekerjaan / karya</option>
-              <option value="uang">Keuangan / rasa aman</option>
-              <option value="keluarga">Keluarga / rumah</option>
-              <option value="lelah">Lelah / butuh jeda</option>
-            </select>
+            <p id="cityHint" class="text-xs mt-1.5 text-muted" aria-live="polite"></p>
           </div>
 
           <details class="rounded-xl border border-gold/40 bg-ivory">
-            <summary class="px-4 py-3.5 text-sm font-semibold text-jade cursor-pointer">Tambah detail (opsional)</summary>
+            <summary class="px-4 py-3.5 text-sm font-semibold text-jade cursor-pointer">Punya nama Hanzi? Tambah detail <span class="font-normal text-muted">(opsional)</span></summary>
             <div class="px-4 pb-5 pt-2 space-y-5">
           <div>
             <label for="inputHanzi" class="block text-sm font-medium text-ink mb-1.5">
@@ -544,6 +531,21 @@
               <option value="" hidden>Pilih jenis kelamin</option>
               <option value="wanita">Perempuan</option>
               <option value="pria">Laki-laki</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inputTopik" class="block text-sm font-medium text-ink mb-1.5">
+              Apa yang sedang paling kamu rasakan? <span class="text-xs font-normal text-muted">(opsional, tidak dikirim)</span>
+            </label>
+            <select id="inputTopik" name="topik" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
+              <option value="">Tidak ada yang khusus</option>
+              <option value="arah">Bingung menentukan arah</option>
+              <option value="hati">Soal hati / hubungan</option>
+              <option value="kerja">Pekerjaan / karya</option>
+              <option value="uang">Keuangan / rasa aman</option>
+              <option value="keluarga">Keluarga / rumah</option>
+              <option value="lelah">Lelah / butuh jeda</option>
             </select>
           </div>
 
@@ -571,8 +573,7 @@
         </form>
 
         <p class="text-sm text-muted text-center mt-5 leading-relaxed">
-          Semua perhitungan berjalan di perangkatmu. Data hanya dikirim jika kamu mencentang persetujuan di atas. Tanpa jam lahir, Bazi dihitung dari tiga pilar dan bagan Zi Wei tidak ditampilkan.
-        </p>
+          Dihitung di perangkatmu. Data hanya dikirim kalau kamu mencentang persetujuan di atas.</p>
       </div>
 
     </section>
@@ -630,35 +631,26 @@
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
-            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-xs text-muted">Shio</div>
+            <div class="px-1 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30 min-w-0">
+              <div class="text-muted" style="letter-spacing:-.01em;font-size:clamp(.58rem,2.9vw,.75rem);line-height:1.4">Shio</div>
               <div id="bannerShio" class="font-serif text-sm sm:text-base font-bold text-ink mt-0.5">-</div>
             </div>
-            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-xs text-muted">Penyeimbang</div>
+            <div class="px-1 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30 min-w-0">
+              <div class="text-muted" style="letter-spacing:-.01em;font-size:clamp(.58rem,2.9vw,.75rem);line-height:1.4">Penyeimbang</div>
               <div id="bannerYongShen" class="font-serif text-sm sm:text-base font-bold text-jade mt-0.5">-</div>
             </div>
-            <div class="px-1.5 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30">
-              <div class="text-xs text-muted">Tahun ini</div>
+            <div class="px-1 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30 min-w-0">
+              <div class="text-muted" style="letter-spacing:-.01em;font-size:clamp(.58rem,2.9vw,.75rem);line-height:1.4">Tahun ini</div>
               <div id="bannerTaiSui" class="font-serif text-sm sm:text-base font-bold text-cinnabar mt-0.5">-</div>
             </div>
           </div>
         </div>
+        <p id="bannerInti" class="font-serif text-base sm:text-lg text-ink mt-5 pt-5 border-t border-gold/25" style="line-height:1.7;text-wrap:pretty"></p>
       </div>
 
       <nav class="no-print sticky-tabs mb-4 overflow-x-auto no-scrollbar">
         <div class="inline-flex sm:flex flex-nowrap gap-2 min-w-full sm:min-w-0">
-          <button data-tab="surat" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">心</span> Tentangmu
-          </button>
-          <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
-            <span id="tabTahun">Ramalan</span>
-          </button>
-          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">总</span> Ringkasan
-          </button>
-          <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="shio" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
             Shio
           </button>
@@ -668,23 +660,34 @@
           </button>
           <button data-tab="ziwei" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="M12 6.5l1.2 4.3 4.3 1.2-4.3 1.2-1.2 4.3-1.2-4.3-4.3-1.2 4.3-1.2z"/></svg>
-            Zi Wei Dou Shu
+            Zi Wei
           </button>
           <button data-tab="wuge" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             Wu Ge
           </button>
+          <button data-tab="tahunan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
+            Tai Sui
+          </button>
+          <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">年</span>
+            <span id="tabTahun">Ramalan</span>
+          </button>
+          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">总</span> Ringkasan
+          </button>
         </div>
       </nav>
 
       <div class="space-y-6">
-        <div id="panel-surat" class="tab-panel fade-in"></div>
-        <div id="panel-shio" class="tab-panel hidden fade-in"></div>
+        <div id="panel-shio" class="tab-panel fade-in"></div>
         <div id="panel-bazi" class="tab-panel hidden fade-in"></div>
         <div id="panel-ziwei" class="tab-panel hidden fade-in"></div>
         <div id="panel-wuge" class="tab-panel hidden fade-in"></div>
+        <div id="panel-tahunan" class="tab-panel hidden fade-in"></div>
         <div id="panel-taisui" class="tab-panel hidden fade-in"></div>
-        <div id="panel-ringkasan" class="tab-panel hidden fade-in"></div>
+        <div id="panel-ringkasan" class="tab-panel hidden fade-in"><div id="isiRingkasan"></div><div id="penutup"></div></div>
       </div>
 
       <p id="storageNote" class="no-print text-sm text-muted leading-relaxed mt-4"></p>
@@ -1404,6 +1407,7 @@
       lambang.textContent = data.bazi.dayPillar.stem.char;
       lambang.style.background = ELEMENT_SHEET[data.bazi.dayPillar.stem.element].warna;
       document.getElementById('bannerDiri').textContent = data.bazi.dayMaster.nama;
+      document.getElementById('bannerInti').textContent = data.bazi.dayMaster.inti;
       const cBadge = document.getElementById('bannerCityBadge');
       cBadge.textContent = 'Kota belum dikenal, zona waktu diperkirakan';
       cBadge.classList.toggle('hidden', !city.isFallback);
@@ -1415,14 +1419,12 @@
       document.getElementById('bannerYongShen').textContent = data.bazi.yongShen;
       paintTaiSui(data.taisuiByYear[activeTaiSuiYear]);
 
-      // Wu Ge hanya tampil kalau nama Hanzi diisi
-      TAB_ORDER = data.input.hanzi ? TAB_SEMUA : TAB_SEMUA.filter(t => t !== 'wuge');
-      document.querySelector('[data-tab="wuge"]').classList.toggle('hidden', !data.input.hanzi);
       renderLetterPanel(data);
       renderShioPanel(data);
       renderBaziPanel(data);
       renderZiWeiPanel(data);
       renderWuGePanel(data);
+      renderTahunanPanel(data);
       renderTaiSuiPanel(data);
       renderSheetPanel(data);
       renderPrintSheet(data);
@@ -1432,7 +1434,7 @@
     function runQuickSampleUser() {
       const sample = { nama: 'Budi Santoso', hanzi: '陳明華', tanggal: '1994-05-18', jam: '08:30', gender: 'pria', tempat: 'Jakarta Utara' };
       renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender), true);
-      activateTab('surat');
+      activateTab('shio');
       showToast('Ini contoh hasil untuk Budi Santoso.');
     }
 
@@ -1622,7 +1624,11 @@
       showView(id, false);
     });
     function showView(id, catat = true) {
-      if (catat && id !== layar) history.pushState({ layar: id }, '');
+      if (id !== layar) {
+        if (catat) history.pushState({ layar: id }, '');
+        const langkah = { metodeView: 'isi-tanggal', cepatView: 'hasil-singkat', formView: 'isi-lengkap', dashboardView: 'hasil-lengkap', bondView: 'kecocokan', shioView: 'ramalan-shio' }[id];
+        if (langkah && window.va) window.va('pageview', { path: '/langkah/' + langkah });
+      }
       layar = id;
       ['introView', 'metodeView', 'shioView', 'cepatView', 'formView', 'dashboardView', 'bondView'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
       document.body.classList.toggle('di-hasil', id === 'dashboardView');
@@ -1733,31 +1739,6 @@
       showToast('Gambar diunduh.');
     }
 
-    function composeLetter(data) {
-      const b = data.bazi, dm = b.dayMaster, chart = data.ziwei.chart, topik = TOPIK[data.input.topik];
-      const tai = data.taisuiByYear[activeTaiSuiYear], shio = data.shio;
-      const tg = b.tenGods, p = [];
-      p.push(topik ? topik.buka : 'Bacalah pelan-pelan, seperti mendengar seseorang yang sudah lama memperhatikanmu. Ambil yang terasa benar, dan tinggalkan sisanya.');
-      p.push(`Kamu lahir pada hari <strong>${b.dayPillar.stem.char} ${b.dayPillar.stem.pinyin}</strong>, hari <strong>${dm.nama}</strong>. ${dm.inti}`);
-      p.push(dm.sembunyi);
-      p.push(`Sisi yang paling kuat dalam baganmu adalah <strong>${TEN_GOD_TEXT[tg.rank[0]].nama}</strong>. ${TEN_GOD_TEXT[tg.rank[0]].teks}`);
-      if (chart) {
-        const pal = chart.palaces[topik ? topik.istana : 0];
-        const stars = pal.stars.length ? pal.stars : pal.borrowed;
-        const s = STAR_TEXT[stars[0]];
-        if (pal.idx === 0) p.push(`Di pusat bagan Zi Wei-mu ${pal.stars.length ? 'ada' : 'tidak ada bintang utama, sehingga kamu meminjam cahaya'} <strong>${starNames(stars)}</strong>. ${s.ming} Yang jarang terlihat: ${s.diam}.`);
-        else p.push(`Dalam urusan ${pal.theme.toLowerCase()}, yang memberi warna adalah <strong>${starNames(stars)}</strong>. Kamu masuk ke wilayah ini dengan ${stars.map(x => STAR_TEXT[x].gaya).join(', juga ')}. Di baliknya ada hal yang jarang kamu akui: ${s.diam}.`);
-        p.push(JI_PALACE[chart.huaPalace('ji').idx]);
-        const dec = data.ziwei.decade;
-        if (dec) p.push(`Sekarang kamu berada di fase usia ${dec.from}–${dec.to} (hitungan Tionghoa). ${DECADE_TEXT[dec.palace.idx]}`);
-      } else {
-        p.push(`${shio.profile.shadow.replace(/\.$/, '')}: itu cara Shio ${shio.yearPillar.branch.animal} melindungi diri, dan mungkin kamu mengenalinya.`);
-      }
-      if (b.strength === 'lembut') p.push('Kalau belakangan kamu cepat habis tenaga, jangan buru-buru menyebut dirimu lemah. Baganmu menunjukkan tuntutan yang lebih besar daripada dukungan. Istirahat bukan kemanjaan bagimu.');
-      p.push(`Tentang tahun ${tai.year}: ${tai.relation.desc.charAt(0).toLowerCase()}${tai.relation.desc.slice(1)}`);
-      p.push(`Kalau hanya satu hal yang kamu bawa hari ini, biarlah yang ini: kamu layak mendapat ${dm.butuh}.`);
-      return { paragraf: p, langkah: LANGKAH_KECIL[b.yongShen], kalimat: dm.kalimat, tanya: dm.tanya };
-    }
 
     // ===== Lembar ringkasan 1 halaman (gambar siap dibagikan) =====
     const TEN_SHORT = {
@@ -1883,22 +1864,16 @@
       const run = ++sheetRun, c = sheetContent(data);
       const canShare = canShareImage();
       const btn = 'px-5 py-3 rounded-xl text-sm font-semibold transition';
-      const primary = 'bg-jade text-ivory hover:bg-jade/90', second = 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft';
-      document.getElementById('panel-ringkasan').innerHTML = `
+      const primary = 'bg-jade text-ivory hover:bg-jade/90';
+      document.getElementById('isiRingkasan').innerHTML = `
         <div class="zen-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center lg:items-start justify-center">
             <img id="sheetImg" alt="" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
             <div class="no-print w-full lg:w-72 space-y-4">
               <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ringkasanmu dalam 1 lembar</h3>
-              <p class="text-sm text-muted mt-2 leading-relaxed">Yang tampil hanya namamu dan ringkasan bagan. Tanggal lahir dan isi bagian Tentangmu tidak dicantumkan.</p></div>
-              <div class="flex flex-col gap-2.5">
-                ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary}">Bagikan</button>` : ''}
-                <button onclick="downloadSheet()" class="${btn} ${canShare ? second : primary}">Unduh gambar</button>
-                ${canShare ? '' : `<button onclick="shareWhatsApp()" class="${btn} ${second}">Kirim link lewat WhatsApp</button>`}
-                <button onclick="window.print()" class="${btn} ${second}">Cetak 1 lembar</button>
-                <button onclick="copySiteLink()" class="${btn} ${second}">Salin link website</button>
-              </div>
-              ${canShare ? '' : '<p class="text-xs text-muted leading-relaxed">Browser ini belum bisa mengirim gambar langsung. Unduh dulu, lalu lampirkan di WhatsApp atau Instagram.</p>'}
+              <p class="text-sm text-muted mt-2 leading-relaxed">Tanggal lahirmu tidak dicantumkan.</p></div>
+              ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Bagikan</button>
+              <p class="text-center"><button onclick="downloadSheet()" class="text-sm font-medium text-jade underline underline-offset-4 px-3 min-h-[44px]">Simpan gambar</button></p>` : `<button onclick="downloadSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Unduh gambar</button>`}
             </div>
           </div>
         </div>
@@ -1950,10 +1925,6 @@
     const shareText = () => `Aku ${currentData.bazi.dayMaster.nama} di AstroQi. Kamu apa?`;
     const shareSheet = () => shareImage(sheetBlob, sheetName(), shareText(), downloadSheet);
     function downloadSheet() { saveImage(sheetBlob, sheetUrl, sheetName()); }
-    function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText()} ${SITE_URL}`)}`, '_blank', 'noopener'); }
-    async function copySiteLink() {
-      try { await navigator.clipboard.writeText(SITE_URL); showToast('Link disalin.'); } catch (_) { showToast(SITE_URL); }
-    }
 
     // ===== Penyimpanan dengan persetujuan (Google Sheet pembuat) =====
     const STORAGE_URL = "https://script.google.com/macros/s/AKfycbzPURnGzlFHx3evMkG_G0_53mZMRODEXyC50P18u27x0e-m5ICe-1hH2l5hzbwxk06P/exec";
@@ -2014,28 +1985,36 @@
     }
 
     function renderLetterPanel(data) {
-      const L = composeLetter(data);
-      const lelah = data.input.topik === 'lelah' || data.input.topik === 'hati' || data.input.topik === 'keluarga';
-      document.getElementById('panel-surat').innerHTML = `
-        <div class="zen-card rounded-3xl p-6 sm:p-9 space-y-6">
+      const dm = data.bazi.dayMaster, topik = TOPIK[data.input.topik], lelah = ['lelah', 'hati', 'keluarga'].includes(data.input.topik);
+      document.getElementById('penutup').innerHTML = `
+        <div class="zen-card rounded-3xl p-6 sm:p-9 mt-6">
           <div class="max-w-2xl mx-auto space-y-5">
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Untuk ${esc(data.input.nama)},</h3>
-            ${L.paragraf.map(t => `<p class="font-serif text-base sm:text-lg text-ink" style="line-height:1.85">${t}</p>`).join('')}
-            <p class="font-serif italic text-lg sm:text-xl text-jade py-2" style="line-height:1.6">"${L.kalimat}"</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm font-semibold text-jade">Satu langkah kecil hari ini</div><p class="text-sm text-ink mt-2 leading-relaxed">${L.langkah}</p></div>
-              <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pertanyaan untuk kamu simpan</div><p class="text-sm text-ink mt-2 leading-relaxed">${L.tanya}</p></div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Untuk ${esc(data.input.nama)}</h3>
+            ${topik ? `<p class="text-base text-ink leading-relaxed">${topik.buka}</p>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm font-semibold text-jade">Satu langkah kecil hari ini</div><p class="text-sm text-ink mt-2 leading-relaxed">${LANGKAH_KECIL[data.bazi.yongShen]}</p></div>
+              <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pertanyaan untuk kamu simpan</div><p class="text-sm text-ink mt-2 leading-relaxed">${dm.tanya}</p></div>
             </div>
+            ${lelah ? '<p class="text-sm text-muted leading-relaxed">Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.</p>' : ''}
             <div class="no-print pt-4 border-t border-gold/25">
-              <p class="text-sm text-ink">Seberapa mirip bacaan ini denganmu? <span class="text-muted">Jawabanmu dikirim tanpa nama, untuk memperbaiki tulisan ini.</span></p>
+              <p class="text-sm text-ink">Seberapa mirip bacaan ini denganmu? <span class="text-muted">Jawabanmu dikirim tanpa nama.</span></p>
               <div class="flex flex-wrap gap-2 mt-3">${[['ya', 'Sangat mirip'], ['sebagian', 'Sebagian'], ['tidak', 'Kurang pas']].map(([k, t]) => `<button onclick="answerLetter('${k}')" class="px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-ink hover:bg-gold-soft transition">${t}</button>`).join('')}</div>
               <div id="letterReply" class="text-sm text-ink leading-relaxed mt-4" aria-live="polite"></div>
             </div>
-            <button onclick="activateTab('ringkasan'); window.scrollTo({ top: 0, behavior: 'smooth' })" class="no-print w-full sm:w-auto px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Lihat ringkasan 1 lembar dan bagikan</button>
-            <button onclick="openBond()" class="no-print w-full sm:w-auto sm:ml-2 px-5 py-3 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold hover:bg-gold-soft transition">Ajak dia cek kecocokan</button>
-            <p class="text-xs text-muted leading-relaxed">Tulisan ini lahir dari baganmu, untuk menemanimu merenung. Simpan bagian yang memelukmu, lepaskan yang tidak. Kisah selanjutnya tetap kamu yang menulis.${lelah ? ' Kalau yang kamu rasakan terus berat, ceritakan kepada orang yang kamu percaya atau tenaga profesional. Kamu tidak harus membawanya sendirian.' : ''}</p>
           </div>
         </div>` + dailyCard(data);
+    }
+
+    // Metode kelima: hubungan shio dengan tahun ini dan tahun depan
+    function renderTahunanPanel(data) {
+      document.getElementById('panel-tahunan').innerHTML = `
+        <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Shio ${data.shio.yearPillar.branch.animal} dan tahun yang berjalan</h3>
+          <p class="text-sm text-muted mt-1 leading-relaxed">Tai Sui membaca hubungan shiomu dengan shio setiap tahun.</p></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${[BASE_YEAR, NEXT_YEAR].map(y => { const r = data.taisuiByYear[y].relation, w = r.tone === 'cinnabar' ? 'text-cinnabar' : r.tone === 'jade' ? 'text-jade' : 'text-ink', p = getYearPillar(y);
+            return `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm text-muted">${y}, Tahun ${p.branch.animal} ${p.stem.element}</div><div class="font-serif text-lg font-bold ${w} mt-1">${r.badge.split(' • ').pop()}</div><p class="text-sm sm:text-base text-ink mt-2 leading-relaxed">${r.desc}</p><p class="text-xs text-muted mt-3 leading-relaxed">${r.type}. ${r.rule}${r.also.length ? `. Juga: ${r.also.join(', ')}` : ''}</p></div>`; }).join('')}</div>
+          <button onclick="activateTab('taisui'); keAwalIsi(true)" class="no-print w-full sm:w-auto px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Lanjut ke Ramalan ${FOCUS_YEAR}</button>
+        </div>`;
     }
 
     let lastFeedback = null;
@@ -2091,27 +2070,25 @@
       if (data.meta.seasonEdge) notes.push('Kamu lahir di hari pergantian bulan Bazi. Tanpa jam lahir, pilar bulan (dan mungkin tahun) masih bisa berbeda.');
       document.getElementById('panel-bazi').innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kamu adalah ${dm.nama}</h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">Lambang hari ${b.dayPillar.stem.char} (${b.dayPillar.stem.pinyin}, ${b.dayPillar.stem.element} ${b.dayPillar.stem.polarity}) • lahir di ${b.seasonName} • ${b.hourPillar ? '4 pilar lengkap' : '3 pilar, tanpa jam lahir'}</p>
-          </div>
-          <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed"><p>Kekuatan utamamu ada pada ${dm.kekuatan}. Kamu paling bisa menjadi diri sendiri ketika mendapat ${dm.butuh}.</p></div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kamu adalah ${dm.nama}</h3>
+          <p class="text-base text-ink leading-relaxed max-w-3xl">${dm.sembunyi}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${b.tenGods.rank.slice(0, 2).map((g, i) => `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm text-muted">${i ? 'Sisi keduamu' : 'Sisi terkuatmu'}</div><div class="font-serif text-lg font-bold text-ink mt-0.5">${TEN_GOD_TEXT[g].nama}</div><p class="text-sm sm:text-base text-ink mt-1.5 leading-relaxed">${TEN_SHORT[g][0]}</p></div>`).join('')}
+            <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="text-sm text-muted">Elemen penyeimbangmu</div><div class="font-serif text-lg font-bold text-jade mt-0.5">${b.yongShen}</div><p class="text-sm sm:text-base text-ink mt-1.5 leading-relaxed">${LANGKAH_KECIL[b.yongShen]}</p></div></div>
+          <details class="rinci"><summary class="px-5 py-3.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold text-center cursor-pointer"><span class="buka">Lihat rincian bagan</span><span class="tutup">Tutup rincian</span></summary><div class="space-y-6 pt-6">
+            <p class="text-xs sm:text-sm text-muted">Lambang hari ${b.dayPillar.stem.char} (${b.dayPillar.stem.pinyin}, ${b.dayPillar.stem.element} ${b.dayPillar.stem.polarity}) • lahir di ${b.seasonName} • ${b.hourPillar ? '4 pilar lengkap' : '3 pilar, tanpa jam lahir'}</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${pillarCard('Tahun 年', b.yearPillar)}${pillarCard('Bulan 月', b.monthPillar)}${pillarCard('Hari 日 (dirimu)', b.dayPillar, true)}${pillarCard('Jam 时', b.hourPillar)}</div>
           ${notes.length ? `<p class="text-xs sm:text-sm text-muted leading-relaxed">${notes.join(' ')}</p>` : ''}
-          <div class="space-y-3 pt-2">
-            <h4 class="font-serif text-base font-bold text-ink">Dua sisi terkuatmu (十神)</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${b.tenGods.rank.slice(0, 2).map((g, i) => `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${TEN_GOD_TEXT[g].nama} <span class="text-xs font-normal text-muted">${TEN_GOD_TEXT[g].id} ${g}</span></div><p class="text-sm text-ink mt-2 leading-relaxed">${i ? TEN_GOD_TEXT[g].teks : `${TEN_SHORT[g][0]} Yang menolongmu: ${lowerFirst(TEN_SHORT[g][1])} Yang perlu dijaga: ${lowerFirst(TEN_SHORT[g][2])}`}</p></div>`).join('')}</div>
+          <p class="text-sm sm:text-base text-ink leading-relaxed">Kekuatan utamamu ada pada ${dm.kekuatan}. Kamu paling bisa menjadi diri sendiri ketika mendapat ${dm.butuh}.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${b.tenGods.rank.slice(0, 2).map(g => `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${TEN_GOD_TEXT[g].nama} <span class="text-xs font-normal text-muted">${TEN_GOD_TEXT[g].id} ${g}</span></div><p class="text-sm text-ink mt-2 leading-relaxed">Yang menolongmu: ${lowerFirst(TEN_SHORT[g][1])} Yang perlu dijaga: ${lowerFirst(TEN_SHORT[g][2])}</p></div>`).join('')}</div>
             ${b.tenGods.missing >= 0 ? `<p class="text-sm text-ink leading-relaxed">${MISSING_TEXT[b.tenGods.missing]}</p>` : ''}
-          </div>
           <div class="space-y-3 pt-2">
             <h4 class="font-serif text-base font-bold text-ink">Sebaran 5 elemen</h4>
             ${Object.entries(b.pct).map(([el, v]) => `<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-medium text-ink">${el}${el === b.dominantElem ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-cinnabar-soft text-cinnabar">Terkuat</span>' : ''}${el === b.yongShen ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-jade-soft text-jade">Penyeimbang</span>' : ''}</span><span class="text-muted">${Math.round(v * 100)}%</span></div><div class="w-full h-2.5 rounded-full bg-ivory border border-gold/25 overflow-hidden"><div class="h-full rounded-full ${ELEMENT_META[el].color}" style="width:${Math.round(v * 100)}%"></div></div></div>`).join('')}
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="font-serif text-base font-bold text-ink">${st.label}</div><p class="text-sm text-ink mt-2 leading-relaxed">${st.teks}</p></div>
-            <div class="p-5 rounded-2xl bg-jade-soft border border-jade/30"><div class="font-serif text-base font-bold text-jade">Elemen penyeimbang: ${b.yongShen}</div><p class="text-sm text-ink mt-2 leading-relaxed">${b.yongReason === 'utama' ? `Untuk ${dm.nama} yang lahir di ${b.seasonName}, kitab Qiong Tong Bao Jian mendahulukan ${b.yongStem} (${b.yongShen}).` : `Untuk ${dm.nama} yang lahir di ${b.seasonName}, pilihan pertama kitab Qiong Tong Bao Jian sudah banyak dalam baganmu, sehingga dipakai pilihan berikutnya: ${b.yongStem} (${b.yongShen}).`}</p><p class="text-sm text-ink mt-2 leading-relaxed">${LANGKAH_KECIL[b.yongShen]}</p></div>
-          </div>
+          <p class="text-sm text-ink leading-relaxed">${b.yongReason === 'utama' ? `Untuk ${dm.nama} yang lahir di ${b.seasonName}, kitab Qiong Tong Bao Jian mendahulukan ${b.yongStem} (${b.yongShen}).` : `Untuk ${dm.nama} yang lahir di ${b.seasonName}, pilihan pertama kitab Qiong Tong Bao Jian sudah banyak dalam baganmu, sehingga dipakai pilihan berikutnya: ${b.yongStem} (${b.yongShen}).`}</p>
           <p class="text-xs text-muted leading-relaxed">Elemen penyeimbang (Yong Shen) di sini mengikuti tabel musim dari kitab tersebut. Aliran lain, atau praktisi yang membaca seluruh bagan, bisa memilih elemen berbeda.</p>
+          </div></details>
         </div>`;
     }
 
@@ -2137,29 +2114,27 @@
       }
       const ming = chart.palaces[0], body = chart.palaces.find(p => p.isBody);
       const stars = ming.stars.length ? ming.stars : ming.borrowed;
-      const highlight = idx => {
-        const p = chart.palaces[idx], s = p.stars.length ? p.stars : p.borrowed;
-        return `<div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="text-sm font-semibold text-jade">${p.theme}</div><div class="font-serif text-base font-bold text-ink mt-1">${starNames(s)}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">Di sini kamu membawa ${s.map(x => STAR_TEXT[x].gaya).join(', juga ')}.${p.stars.length ? '' : ' Istana ini kosong, jadi pengaruhnya dipinjam dari istana seberang.'}</p></div>`;
-      };
       panel.innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-7 space-y-6">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bintang pusatmu: ${starNames(stars)}</h3>
-            <p class="text-xs sm:text-sm text-muted mt-1">Kalender lunar: hari ke-${data.meta.lunar.day}, bulan ke-${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}, tahun ${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
-          </div>
+          <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bintang pusatmu: ${stars.map(x => STAR_TEXT[x].arti).join(' & ')}</h3>
+          <p class="text-sm text-muted mt-1">${starNames(stars)}</p></div>
+          <p class="text-base text-ink leading-relaxed max-w-3xl">${stars.map((x, i) => i ? STAR_TEXT[x].ming : `Yang paling terasa dari dirimu: ${STAR_TEXT[x].gaya}.`).join(' ')}</p>
+          ${data.ziwei.decade ? `<div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="font-serif text-base font-bold text-ink">Fase hidupmu sekarang: usia ${data.ziwei.decade.from}–${data.ziwei.decade.to}</div><p class="text-sm text-ink mt-2 leading-relaxed">${DECADE_TEXT[data.ziwei.decade.palace.idx]}</p><p class="text-xs text-muted mt-2">Memakai usia Tionghoa: tahun lahir dihitung sebagai usia 1.</p></div>` : '<p class="text-sm text-muted leading-relaxed">Isi jenis kelamin di formulir untuk melihat fase 10 tahun yang sedang kamu jalani.</p>'}
+          <dl>${[2, 8, 4, 10].map(k => { const p = chart.palaces[k], q = p.stars.length ? p.stars : p.borrowed; return `<div class="sm:grid sm:grid-cols-5 sm:gap-6 py-4 border-t border-gold/30"><dt class="font-serif text-base font-bold text-jade sm:col-span-2">${p.theme}</dt><dd class="text-sm sm:text-base text-ink leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Kamu membawa ${STAR_TEXT[q[0]].gaya}.</dd></div>`; }).join('')}</dl>
+          <details class="rinci"><summary class="px-5 py-3.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold text-center cursor-pointer"><span class="buka">Lihat rincian bagan</span><span class="tutup">Tutup rincian</span></summary><div class="space-y-6 pt-6">
+            <p class="text-xs sm:text-sm text-muted">Kalender lunar: hari ke-${data.meta.lunar.day}, bulan ke-${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}, tahun ${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
           <div class="space-y-3 text-sm sm:text-base text-ink leading-relaxed">
             ${ming.stars.length ? '' : '<p>Istana dirimu tidak berisi bintang utama. Dalam tradisi, bintang dari istana seberang dipinjam, sering dibaca sebagai pribadi yang luwes dan mudah dibentuk pengalaman.</p>'}
-            ${stars.map((s, i) => `<p><strong>${STAR_TEXT[s].arti}.</strong> ${i ? `${STAR_TEXT[s].ming} Yang jarang terlihat: ${STAR_TEXT[s].diam}.` : `Bintang ini memberi warna utama pada dirimu: ${STAR_TEXT[s].gaya}.`} ${lightText(s, ming.stars.length ? ming.branch.id : mod(ming.branch.id + 6, 12))}</p>`).join('')}
+            ${stars.map((x, i) => `<p><strong>${STAR_TEXT[x].arti}.</strong> Yang jarang terlihat: ${STAR_TEXT[x].diam}. ${lightText(x, ming.stars.length ? ming.branch.id : mod(ming.branch.id + 6, 12))}</p>`).join('')}
             <p>Istana tubuhmu (身宫) berada di <strong>${body.theme}</strong>. ${body.idx === 0 ? 'Karena menyatu dengan istana diri, siapa kamu di dalam dan apa yang kamu lakukan cenderung sejalan.' : 'Seiring usia, wilayah ini biasanya makin penting bagimu.'}</p>
           </div>
-          ${data.ziwei.decade ? `<div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="font-serif text-base font-bold text-ink">Fase hidupmu sekarang: usia ${data.ziwei.decade.from}–${data.ziwei.decade.to} di istana ${data.ziwei.decade.palace.theme}</div><p class="text-sm text-ink mt-2 leading-relaxed">${DECADE_TEXT[data.ziwei.decade.palace.idx]}</p><p class="text-xs text-muted mt-2">Memakai usia Tionghoa: tahun lahir dihitung sebagai usia 1.</p></div>` : '<p class="text-sm text-muted leading-relaxed">Isi jenis kelamin di formulir untuk melihat fase 10 tahun yang sedang kamu jalani.</p>'}
-          <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Hubungan, karya, uang, dan batinmu</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${[2, 8, 4, 10].map(highlight).join('')}</div></div>
           <div class="space-y-3"><h4 class="font-serif text-base font-bold text-ink">Empat transformasi dan letaknya</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${huaCards}</div></div>
           <div class="space-y-3">
             <h4 class="font-serif text-base font-bold text-ink">12 istana dalam baganmu</h4>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">${chart.palaces.map(p => `<div class="p-3 rounded-xl ${p.idx === 0 ? 'bg-jade-soft border-jade/40' : 'bg-ivory border-gold/30'} border"><div class="flex items-center justify-between"><span class="font-hanzi text-sm font-bold text-jade">${p.hanzi}${p.isBody ? ' · 身' : ''}</span><span class="font-hanzi text-xs text-muted">${p.stem.char}${p.branch.char}</span></div><div class="text-xs text-muted mt-0.5 leading-snug">${p.theme}</div><div class="text-sm font-semibold text-ink mt-1.5 leading-snug">${p.stars.length ? p.stars.map(s => `${STAR_TEXT[s].id} <span class="font-hanzi font-normal">${s}</span>`).join('<br>') : '<span class="font-normal text-muted">Kosong</span>'}</div>${p.minor.length ? `<div class="text-xs text-muted mt-1" title="${p.minor.map(s => MINOR_TEXT[s]).join('; ')}">${p.minor.map(s => MINOR_TEXT[s].split(' —')[0]).join(', ')}</div>` : ''}${p.hua.length ? `<div class="text-xs mt-1">${p.hua.map(h => `<span class="${HUA_META[h.kind][1]}">${HUA_META[h.kind][0]}</span>`).join(' ')}</div>` : ''}</div>`).join('')}</div>
             <p class="text-xs text-muted leading-relaxed">Memuat 14 bintang utama dan 4 bintang pendamping. Bintang-bintang kecil lainnya belum dihitung.</p>
           </div>
+          </div></details>
         </div>`;
     }
 
@@ -2222,7 +2197,6 @@
     async function renderTaiSuiPanel(data) {
       const yr = activeTaiSuiYear, f = yearForecast(data, yr), run = ++yearRun, share = canShareImage();
       yearBlob = null; yearPdf = null;
-      const badge = f.t.tone === 'cinnabar' ? 'bg-cinnabar-soft text-cinnabar border-cinnabar/30' : f.t.tone === 'jade' ? 'bg-jade-soft text-jade border-jade/30' : 'bg-gold-soft text-ink border-gold/40';
       const btn = y => `<button onclick="switchTaiSuiYear(${y})" class="px-4 py-2.5 text-sm font-medium transition ${yr === y ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">${y}</button>`;
       const list = (arr, m, c) => arr.map(t => `<li class="flex gap-3"><span class="${c} font-bold shrink-0" aria-hidden="true">${m}</span><span>${t}</span></li>`).join('');
       const box = (cls, t, area, isi) => `<div class="p-5 rounded-2xl border ${cls}"><div class="text-sm text-ink">${t}</div><div class="font-serif text-base font-bold text-ink mt-1">${area}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">${isi}</p></div>`;
@@ -2247,8 +2221,6 @@
             <div><h4 class="font-serif text-lg font-bold text-jade">Bulan yang mendukung</h4><p class="text-ink mt-1">${f.baik.join('<br>')}</p></div>
             <div><h4 class="font-serif text-lg font-bold text-cinnabar">Bulan untuk lebih pelan</h4><p class="text-ink mt-1">${f.jaga.join('<br>')}</p></div>
           </div>
-          <div class="p-5 rounded-2xl bg-ivory border border-gold/30"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-serif text-lg font-bold text-ink">Tai Sui: ${f.t.type}</h4><span class="text-xs px-3 py-1 rounded-full border font-medium ${badge}">${f.t.badge}</span></div>
-            <p class="text-sm sm:text-base text-ink leading-relaxed mt-2">${f.t.desc}</p><p class="text-xs text-muted mt-2">${f.t.rule}${f.t.also.length ? `. Juga: ${f.t.also.join(', ')}` : ''}</p></div>
           </div></details>
           <p class="text-xs text-muted leading-relaxed">Anggap bacaan ini teman seperjalanan sepanjang tahun. Langkahnya tetap kamu yang menentukan. Untuk urusan kesehatan, hukum, dan keuangan, tetap tanyakan kepada ahlinya.</p>
         </div>
@@ -2336,7 +2308,7 @@
     function renderWuGePanel(data) {
       const panel = document.getElementById('panel-wuge');
       if (!data.wuGe) {
-        panel.innerHTML = `<div class="zen-card rounded-3xl p-8 text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-2xl bg-gold-soft text-gold flex items-center justify-center font-hanzi text-2xl font-bold">名</div><h3 class="font-serif text-xl font-bold text-ink">Modul Wu Ge (Opsional)</h3><p class="text-sm text-muted max-w-md mx-auto leading-relaxed">Isi <strong>Nama Hanzi</strong> lengkap (marga dan nama) untuk membukanya. Keempat metode lainnya tetap berjalan penuh.</p><div class="flex flex-wrap items-center justify-center gap-2 pt-1"><button onclick="tryExampleHanzi('陳明華')" class="px-4 py-2 rounded-xl bg-jade text-ivory text-xs font-medium hover:bg-jade/90 transition shadow-sm">Coba Contoh: <span class="font-hanzi">陳明華</span></button><button onclick="resetToForm()" class="px-4 py-2 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">Isi Hanzi Sendiri</button></div></div>`;
+        panel.innerHTML = `<div class="zen-card rounded-3xl p-8 text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-2xl bg-gold-soft text-gold flex items-center justify-center font-hanzi text-2xl font-bold">名</div><h3 class="font-serif text-xl font-bold text-ink">Wu Ge membaca nama Hanzi</h3><p class="text-sm text-muted max-w-md mx-auto leading-relaxed">Isi <strong>Nama Hanzi</strong> lengkap (marga dan nama) untuk membukanya. Keempat metode lainnya tetap berjalan penuh.</p><div class="flex flex-wrap items-center justify-center gap-2 pt-1"><button onclick="tryExampleHanzi('陳明華')" class="px-4 py-2 rounded-xl bg-jade text-ivory text-xs font-medium hover:bg-jade/90 transition shadow-sm">Coba Contoh: <span class="font-hanzi">陳明華</span></button><button onclick="resetToForm()" class="px-4 py-2 rounded-xl border border-gold/40 bg-ivory text-ink text-xs font-medium hover:bg-gold-soft transition">Isi Hanzi Sendiri</button></div></div>`;
         return;
       }
       const { details, hasUnknown, isCompound, grids, sanCai, sanCaiHarmony } = data.wuGe;
@@ -2379,7 +2351,7 @@
       showToast(`Contoh Hanzi ${sample} diterapkan.`);
     }
 
-    function resetToForm() { showView('formView'); }
+    function resetToForm() { ringkasTanggal(false); showView('formView'); }
 
     const PENGANTAR = document.getElementById('formPengantar').textContent;
     function goToFormStep() { showView('formView'); }
@@ -2423,9 +2395,16 @@
           <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3"><button onclick="lanjutLengkap()" class="${btn} bg-jade text-ivory hover:bg-jade/90 shrink-0">Lengkapi peta diriku</button><p class="text-sm text-muted leading-relaxed">Tinggal nama dan kota lahir. Jam lahir dan nama Hanzi boleh kosong.</p></div>
         </div>`;
     }
+    // Tanggal yang sudah diisi cukup ditampilkan, tidak perlu diisi ulang
+    function ringkasTanggal(ya) {
+      const v = document.getElementById('inputTanggal').value; ya = ya && !!v;
+      document.getElementById('tglRingkas').classList.toggle('hidden', !ya); document.getElementById('tglLengkap').classList.toggle('hidden', ya);
+      if (ya) document.getElementById('tglRingkasTeks').textContent = tanggalPanjang(v);
+    }
     function lanjutLengkap() {
       isiTanggal('inputTanggal', tglCepat);
-      document.getElementById('formPengantar').textContent = 'Tanggal lahirmu sudah terisi. Tinggal nama dan kota lahirmu.';
+      document.getElementById('formPengantar').textContent = 'Tinggal nama dan kota lahirmu.';
+      ringkasTanggal(true);
       goToFormStep();
     }
 
@@ -2506,8 +2485,8 @@
       toast._t = setTimeout(() => toast.classList.add('opacity-0'), 2400);
     }
 
-    const TAB_SEMUA = ['surat', 'taisui', 'ringkasan', 'shio', 'bazi', 'ziwei', 'wuge'];
-    let TAB_ORDER = TAB_SEMUA;
+    const TAB_SEMUA = ['shio', 'bazi', 'ziwei', 'wuge', 'tahunan', 'taisui', 'ringkasan'];
+    const TAB_ORDER = TAB_SEMUA;
     let currentTabIndex = 0;
 
     function activateTab(tabKey) {
@@ -2525,6 +2504,7 @@
       document.querySelectorAll('.tab-panel').forEach(p => {
         p.classList.toggle('hidden', p.id !== `panel-${tabKey}`);
       });
+      document.getElementById('bagikanAtas').classList.toggle('hidden', tabKey === 'ringkasan');
       const label = document.getElementById('tabStepLabel');
       const prevBtn = document.getElementById('prevTabBtn');
       const nextBtn = document.getElementById('nextTabBtn');
@@ -2665,7 +2645,7 @@
       if (!nama || !tanggal || !tempat) return;
       const result = computeAstroQi(nama, hanzi, tanggal, tempat, document.getElementById('inputJam').value, document.getElementById('inputTopik').value, document.getElementById('inputGender').value);
       renderDashboard(result);
-      activateTab(wantForecast ? 'taisui' : 'surat');
+      activateTab(wantForecast ? 'taisui' : 'shio');
       wantForecast = false;
       const setuju = document.getElementById('inputSetuju');
       if (setuju.checked) saveWithConsent(result);
@@ -2695,7 +2675,7 @@
         const n = sesi.input;
         layar = 'dashboardView';
         renderDashboard(computeAstroQi(n.nama, n.hanzi, n.dateStr, n.tempat, n.jam, n.topik, n.gender), sesi.contoh);
-        activateTab(TAB_ORDER.includes(tab) ? tab : 'surat');
+        activateTab(TAB_ORDER.includes(tab) ? tab : 'shio');
         document.getElementById('storageNote').textContent = catatan; ingat('catatan', catatan);
         if (!sesi.contoh) {
           [['inputNama', n.nama], ['inputHanzi', n.hanzi], ['inputTempat', n.tempat], ['inputTopik', n.topik], ['inputGender', n.gender]].forEach(([k, v]) => { document.getElementById(k).value = v || ''; });

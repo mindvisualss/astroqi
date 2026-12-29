@@ -91,6 +91,21 @@
     body.night-zen .hover\:bg-gold-soft:hover { background-color: #2C332E; }
     .rinci > summary { list-style: none; } .rinci > summary::-webkit-details-marker { display: none; }
     .rinci[open] .buka, .rinci:not([open]) .tutup { display: none; }
+    @media (min-width: 1024px) {
+      .depan .daftar-metode { margin-top: 1rem; }
+      .depan .daftar-metode > li { padding-top: .7rem; padding-bottom: .7rem; }
+      .depan .daftar-metode h3 { display: flex; align-items: baseline; gap: .75rem; }
+      .depan .daftar-metode h3 span { margin-top: 0; }
+      .depan .daftar-metode p { margin-top: .1rem; line-height: 1.5; }
+      .depan .lanjut { margin-top: 1.25rem; padding-top: .8rem; padding-bottom: .8rem; }
+      .depan .lanjut-ket { display: inline-block; margin: 1.25rem 0 0 1.25rem; }
+    }
+    @media (min-width: 1024px) and (max-height: 700px) {
+      .depan { margin-top: -1.25rem; }
+      .depan .daftar-metode > li { padding-top: .5rem; padding-bottom: .5rem; }
+      .depan .lekat h2 { font-size: 2.6rem; }
+      .depan .lekat { top: 5.75rem; }
+    }
     .petak { display: block; position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 1rem; background: #F6F1E8; box-shadow: 0 0 0 1px rgba(182,145,84,.35); transition: box-shadow .18s ease-out; }
     .petak img { position: absolute; width: 400%; max-width: none; height: 300%; }
     a:hover > .petak, a:focus-visible > .petak { box-shadow: 0 0 0 2px #2E5E4E; }
@@ -239,7 +254,7 @@
 
     <!-- STEP 1: INTRO VIEW -->
     <section id="introView" class="fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 lg:py-6">
+      <div class="depan grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
         <div class="lg:col-span-5"><div class="lekat">
           <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink" style="line-height:1.16;letter-spacing:-0.02em;text-wrap:balance">Pahami dirimu, sebelum memahami semua orang.</h2>
           <p class="text-lg text-ink mt-6 max-w-lg" style="line-height:1.7;text-wrap:pretty">AstroQi adalah peta diri berdasarkan tradisi Tionghoa. Dari hari lahirmu, lima metode dibaca bersama untuk mengenali siapa dirimu, apa kekuatanmu, dan hal yang diam-diam kamu pikul.</p>
@@ -247,7 +262,7 @@
         </div></div>
         <div class="lg:col-span-7">
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink" style="text-wrap:balance">5 Metode Peta Diri Tionghoa</h2>
-          <ul class="mt-6 border-b border-gold/30">
+          <ul class="daftar-metode mt-6 border-b border-gold/30">
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
               <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -326,8 +341,8 @@
             </div>
           </li>
         </ul>
-          <button type="button" onclick="showView('metodeView')" class="mt-7 w-full sm:w-auto px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Lanjut isi data diriku</button>
-          <p class="text-sm text-muted mt-4 leading-relaxed">Gratis dan tanpa daftar. <button type="button" onclick="runQuickSampleUser()" class="underline underline-offset-4 text-jade font-medium">Lihat contoh hasilnya</button></p>
+          <button type="button" onclick="showView('metodeView')" class="lanjut mt-7 w-full sm:w-auto px-7 py-4 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Lanjut isi data diriku</button>
+          <p class="lanjut-ket text-sm text-muted mt-4 leading-relaxed">Gratis dan tanpa daftar. <button type="button" onclick="runQuickSampleUser()" class="underline underline-offset-4 text-jade font-medium">Lihat contoh hasilnya</button></p>
         </div>
       </div>
       <div class="mt-14 sm:mt-16 pt-8 border-t border-gold/30">

@@ -106,6 +106,8 @@
       .depan .lekat h2 { font-size: 2.6rem; }
       .depan .lekat { top: 5.75rem; }
     }
+    [aria-invalid="true"] { border-color: #A63A32 !important; }
+    body.night-zen [aria-invalid="true"] { border-color: #EDA199 !important; }
     .petak { display: block; position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 1rem; background: #F6F1E8; box-shadow: 0 0 0 1px rgba(182,145,84,.35); transition: box-shadow .18s ease-out; }
     .petak img { position: absolute; width: 400%; max-width: none; height: 300%; }
     a:hover > .petak, a:focus-visible > .petak { box-shadow: 0 0 0 2px #2E5E4E; }
@@ -224,7 +226,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <a href="/" onclick="event.preventDefault(); wantForecast = false; showView('introView')" title="Ke halaman depan" class="flex items-center gap-3 rounded-xl">
         <div class="w-10 h-10 rounded-xl gold-emblem flex items-center justify-center">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9.5" opacity="0.65" />
             <circle cx="12" cy="12" r="5.5" opacity="0.35" />
             <path d="M12 2.5L13.6 9.4L20.5 12L13.6 14.6L12 21.5L10.4 14.6L3.5 12L10.4 9.4Z" />
@@ -238,7 +240,7 @@
 
       <div class="flex items-center gap-2 no-print">
         <button id="themeToggleBtn" onclick="toggleNightZen()" title="Ganti mode terang atau gelap" aria-label="Ganti mode terang atau gelap" class="w-11 h-11 shrink-0 rounded-lg border border-gold/40 bg-ivory text-ink hover:bg-gold-soft/60 transition flex items-center justify-center text-sm">
-          <span id="themeIcon">🌙</span>
+          <span id="themeIcon" aria-hidden="true">🌙</span>
         </button>
 
         <div id="headerActions" class="hidden flex items-center gap-2">
@@ -265,7 +267,7 @@
           <ul class="daftar-metode mt-6 border-b border-gold/30">
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-7 h-7" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.55" />
               <circle cx="16" cy="16" r="9.5" stroke-dasharray="1.5 3.4" opacity="0.8" />
               <text x="16" y="20.5" text-anchor="middle" font-size="11.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text>
@@ -278,7 +280,7 @@
           </li>
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-7 h-7" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <line x1="9" y1="8.5" x2="9" y2="23.5" opacity="0.7" />
               <line x1="12.5" y1="7" x2="12.5" y2="25" opacity="0.7" />
@@ -295,7 +297,7 @@
           </li>
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-7 h-7" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <circle cx="16" cy="16" r="9.2" opacity="0.35" />
               <line x1="16" y1="3" x2="16" y2="6.8" />
@@ -312,7 +314,7 @@
           </li>
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-7 h-7" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.5" />
               <line x1="6.5" y1="11.5" x2="25.5" y2="11.5" opacity="0.35" />
               <line x1="6.5" y1="20.5" x2="25.5" y2="20.5" opacity="0.35" />
@@ -328,7 +330,7 @@
           </li>
           <li class="flex gap-4 sm:gap-5 py-4 items-center border-t border-gold/30">
             <div class="w-12 h-12 shrink-0 rounded-xl gold-emblem flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-7 h-7" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="16" cy="16" r="13" opacity="0.45" />
               <circle cx="16" cy="16" r="5" />
               <ellipse cx="16" cy="16" rx="10.5" ry="4.2" transform="rotate(-24 16 16)" />
@@ -365,10 +367,10 @@
           <p class="text-base sm:text-lg text-muted mt-5 max-w-lg" style="line-height:1.7;text-wrap:pretty">
             Tanggal lahir saja sudah membuka tiga dari lima metode: Shio, Bazi, dan Tai Sui. Dua lainnya bisa kamu lengkapi setelahnya.
           </p>
-          <form id="heroForm" class="mt-8 max-w-xl">
+          <form id="heroForm" novalidate class="mt-8 max-w-xl">
             <label for="heroDate" class="block text-sm font-medium text-ink mb-2">Tanggal lahirmu</label>
             <div class="flex flex-col sm:flex-row gap-3">
-              <input id="heroDate" type="date" min="1901-01-01" class="w-full sm:flex-1 px-4 py-4 rounded-xl bg-ivory border border-gold/50 text-ink text-base focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade" />
+              <input id="heroDate" type="date" required min="1901-01-01" class="w-full sm:flex-1 px-4 py-4 rounded-xl bg-ivory border border-gold/50 text-ink text-base focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade" />
               <button type="submit" class="shrink-0 px-6 py-3.5 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Buka peta diriku</button>
             </div>
           </form>
@@ -402,10 +404,10 @@
           <div class="lg:col-span-7">
             <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink" style="line-height:1.16;letter-spacing:-0.02em;text-wrap:balance">Ramalan Shio Tahun 2027</h2>
             <p class="text-base sm:text-lg text-muted mt-5 max-w-lg" style="line-height:1.7;text-wrap:pretty">Tahun Kambing Api, 6 Februari 2027 sampai 25 Januari 2028. Isi tanggal lahirmu. Shio, elemen, dan ramalannya langsung terbuka.</p>
-            <form id="shioForm" class="mt-8 max-w-xl">
+            <form id="shioForm" novalidate class="mt-8 max-w-xl">
               <label for="shioDate" class="block text-sm font-medium text-ink mb-2">Tanggal lahirmu</label>
               <div class="flex flex-col sm:flex-row gap-3">
-                <input id="shioDate" type="date" min="1901-01-01" class="w-full sm:flex-1 px-4 py-4 rounded-xl bg-ivory border border-gold/50 text-ink text-base focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade" />
+                <input id="shioDate" type="date" required min="1901-01-01" class="w-full sm:flex-1 px-4 py-4 rounded-xl bg-ivory border border-gold/50 text-ink text-base focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade" />
                 <button type="submit" class="shrink-0 px-6 py-3.5 rounded-xl bg-jade text-ivory font-semibold text-base hover:bg-jade/90 active:scale-[0.99] transition">Lihat ramalanku</button>
               </div>
             </form>
@@ -417,20 +419,21 @@
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Atau pilih shiomu</h2>
           <p class="text-base text-muted mt-3 max-w-lg leading-relaxed">Lahir di Januari atau Februari? Isi tanggal lahir saja, karena tahun shio berganti saat Imlek.</p>
           <ul class="mt-7 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6">
-          <li><a href="/ramalan-2027-shio-tikus.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-0%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Tikus</span></a></li>
-          <li><a href="/ramalan-2027-shio-kerbau.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-100%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kerbau</span></a></li>
-          <li><a href="/ramalan-2027-shio-macan.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-200%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Macan</span></a></li>
-          <li><a href="/ramalan-2027-shio-kelinci.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-300%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kelinci</span></a></li>
-          <li><a href="/ramalan-2027-shio-naga.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-0%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Naga</span></a></li>
-          <li><a href="/ramalan-2027-shio-ular.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-100%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ular</span></a></li>
-          <li><a href="/ramalan-2027-shio-kuda.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-200%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kuda</span></a></li>
-          <li><a href="/ramalan-2027-shio-kambing.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-300%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kambing</span></a></li>
-          <li><a href="/ramalan-2027-shio-monyet.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-0%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Monyet</span></a></li>
-          <li><a href="/ramalan-2027-shio-ayam.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-100%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ayam</span></a></li>
-          <li><a href="/ramalan-2027-shio-anjing.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-200%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Anjing</span></a></li>
-          <li><a href="/ramalan-2027-shio-babi.html" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="" loading="lazy" decoding="async" style="left:-300%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Babi</span></a></li>
+          <li><a href="/ramalan-2027-shio-tikus.html" aria-label="Ramalan 2027 shio Tikus" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Tikus" loading="lazy" decoding="async" style="left:-0%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Tikus</span></a></li>
+          <li><a href="/ramalan-2027-shio-kerbau.html" aria-label="Ramalan 2027 shio Kerbau" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kerbau" loading="lazy" decoding="async" style="left:-100%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kerbau</span></a></li>
+          <li><a href="/ramalan-2027-shio-macan.html" aria-label="Ramalan 2027 shio Macan" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Macan" loading="lazy" decoding="async" style="left:-200%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Macan</span></a></li>
+          <li><a href="/ramalan-2027-shio-kelinci.html" aria-label="Ramalan 2027 shio Kelinci" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kelinci" loading="lazy" decoding="async" style="left:-300%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kelinci</span></a></li>
+          <li><a href="/ramalan-2027-shio-naga.html" aria-label="Ramalan 2027 shio Naga" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Naga" loading="lazy" decoding="async" style="left:-0%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Naga</span></a></li>
+          <li><a href="/ramalan-2027-shio-ular.html" aria-label="Ramalan 2027 shio Ular" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ular" loading="lazy" decoding="async" style="left:-100%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ular</span></a></li>
+          <li><a href="/ramalan-2027-shio-kuda.html" aria-label="Ramalan 2027 shio Kuda" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kuda" loading="lazy" decoding="async" style="left:-200%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kuda</span></a></li>
+          <li><a href="/ramalan-2027-shio-kambing.html" aria-label="Ramalan 2027 shio Kambing" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kambing" loading="lazy" decoding="async" style="left:-300%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kambing</span></a></li>
+          <li><a href="/ramalan-2027-shio-monyet.html" aria-label="Ramalan 2027 shio Monyet" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Monyet" loading="lazy" decoding="async" style="left:-0%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Monyet</span></a></li>
+          <li><a href="/ramalan-2027-shio-ayam.html" aria-label="Ramalan 2027 shio Ayam" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ayam" loading="lazy" decoding="async" style="left:-100%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ayam</span></a></li>
+          <li><a href="/ramalan-2027-shio-anjing.html" aria-label="Ramalan 2027 shio Anjing" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Anjing" loading="lazy" decoding="async" style="left:-200%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Anjing</span></a></li>
+          <li><a href="/ramalan-2027-shio-babi.html" aria-label="Ramalan 2027 shio Babi" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Babi" loading="lazy" decoding="async" style="left:-300%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Babi</span></a></li>
           </ul>
           <a href="/ramalan-shio-2027.html" class="inline-block mt-7 py-1 text-base font-semibold text-jade underline underline-offset-4">Shio yang ciong dan harmonis di 2027</a>
+          <p class="text-sm text-muted mt-1 leading-relaxed">Ciong artinya shiomu bergesekan dengan shio tahun berjalan. Harmonis artinya searah dan saling mendukung.</p>
         </div>
         <div class="mt-14 sm:mt-16 rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6" style="background:#2E5E4E">
           <p class="font-serif text-xl sm:text-2xl font-bold max-w-xl" style="color:#FBF9F5;line-height:1.45">Shio adalah cerita satu angkatan. Tanggal lahirmu adalah ceritamu sendiri.</p>
@@ -462,7 +465,7 @@
       </div>
 
       <div class="zen-card rounded-3xl p-6 sm:p-8">
-        <form id="astroForm" class="space-y-5">
+        <form id="astroForm" novalidate class="space-y-5">
           <div>
             <label for="inputNama" class="block text-sm font-medium text-ink mb-1.5">
               Nama <span class="text-cinnabar">*</span>
@@ -523,7 +526,7 @@
           </div>
 
           <details class="rounded-xl border border-gold/40 bg-ivory">
-            <summary class="px-4 py-3.5 text-sm font-semibold text-jade cursor-pointer">Punya nama Hanzi? Tambah detail <span class="font-normal text-muted">(opsional)</span></summary>
+            <summary class="px-4 py-3.5 text-sm font-semibold text-jade cursor-pointer">Tambah nama Hanzi dan jenis kelamin <span class="font-normal text-muted">(opsional)</span></summary>
             <div class="px-4 pb-5 pt-2 space-y-5">
           <div>
             <label for="inputHanzi" class="block text-sm font-medium text-ink mb-1.5">
@@ -540,13 +543,14 @@
 
           <div>
             <label for="inputGender" class="block text-sm font-medium text-ink mb-1.5">
-              Jenis Kelamin <span class="text-xs font-normal text-muted">(untuk membaca fase 10 tahunmu)</span>
+              Jenis kelamin <span class="text-xs font-normal text-muted">(opsional)</span>
             </label>
-            <select id="inputGender" name="gender" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
-              <option value="" hidden>Pilih jenis kelamin</option>
+            <select id="inputGender" name="gender" aria-describedby="genderKet" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 text-ink focus:outline-none focus:ring-2 focus:ring-jade/40 focus:border-jade transition">
+              <option value="">Tidak diisi</option>
               <option value="wanita">Perempuan</option>
               <option value="pria">Laki-laki</option>
             </select>
+            <p id="genderKet" class="text-xs text-muted mt-1.5 leading-relaxed">Dipakai bersama jam lahir untuk menghitung fase 10 tahunmu di Zi Wei, karena arah hitungannya berbeda untuk laki-laki dan perempuan. Tanpa ini, bagian fase dilewati. Tidak disimpan.</p>
           </div>
 
           <div>
@@ -570,11 +574,11 @@
           <div class="p-4 rounded-xl bg-jade-soft border border-jade/25 text-sm text-ink leading-relaxed">
             <label class="flex items-start gap-3 cursor-pointer">
               <input type="checkbox" id="inputSetuju" class="mt-0.5 w-5 h-5 shrink-0 accent-jade" />
-              <span><strong>Boleh kami simpan ringkasanmu?</strong> Hanya nama, tahun lahir, kota, dan ringkasan hasilmu, untuk statistik. Boleh dilewati.</span>
+              <span><strong>Boleh kami simpan ringkasanmu?</strong> Hanya nama, tahun lahir, kota, dan ringkasan hasilmu, untuk statistik dan memperbaiki AstroQi. Boleh dilewati.</span>
             </label>
             <details class="mt-1" style="padding-left:2rem">
               <summary class="py-2 cursor-pointer font-medium text-jade">Lihat rinciannya</summary>
-              <p class="pb-1">Yang disimpan: nama, tahun lahir, kota dan provinsi, shio, elemen, lambang diri, sisi terkuatmu, dan apakah jam lahir diisi (ya/tidak). Tanggal lengkap, jam lahirmu, dan perasaanmu tidak ikut. Tanpa centang pun hasilmu tetap lengkap. <a href="/privasi.html" target="_blank" class="underline text-jade">Baca kebijakan privasi</a>.</p>
+              <p class="pb-1">Yang disimpan: nama, tahun lahir, kota dan provinsi, shio, lambang diri, elemen diri, elemen penyeimbang, sisi terkuatmu, apakah jam lahir diisi (ya/tidak), serta waktu pengisian dan sebuah kode acak. Yang tidak dikirim: tanggal lahir lengkap, jam lahir, jenis kelamin, nama Hanzi, dan jawaban soal perasaanmu. Tanpa centang pun hasilmu tetap lengkap. <a href="/privasi.html" target="_blank" class="underline text-jade">Baca kebijakan privasi</a>.</p>
             </details>
           </div>
 
@@ -583,12 +587,12 @@
             class="w-full py-3.5 rounded-xl bg-jade text-ivory font-semibold text-sm sm:text-base hover:bg-jade/90 active:scale-[0.99] transition shadow-md flex items-center justify-center gap-2"
           >
             <span>Buka Peta AstroQi</span>
-            <span class="font-hanzi">→</span>
+            <span class="font-hanzi" aria-hidden="true">→</span>
           </button>
         </form>
 
         <p class="text-sm text-muted text-center mt-5 leading-relaxed">
-          Dihitung di perangkatmu. Data hanya dikirim kalau kamu mencentang persetujuan di atas.</p>
+          Dihitung di perangkatmu. Isian formulir ini hanya dikirim kalau kamu mencentang persetujuan di atas.</p>
       </div>
 
     </section>
@@ -599,7 +603,7 @@
         <button type="button" onclick="kembali()" class="inline-flex items-center min-h-[44px] pr-4 text-sm font-medium text-muted hover:text-ink transition">← Kembali</button>
         <h2 id="bondJudul" class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-5" style="letter-spacing:-0.02em;text-wrap:balance">Kamu dan dia</h2>
         <p id="bondTeks" class="text-base text-muted mt-3 leading-relaxed"></p>
-        <form id="bondForm" class="zen-card rounded-3xl p-6 sm:p-8 mt-7 space-y-6">
+        <form id="bondForm" novalidate class="zen-card rounded-3xl p-6 sm:p-8 mt-7 space-y-6">
           <div id="bondPilih" role="radiogroup" aria-label="Cara mengisi" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="flex gap-3 p-4 rounded-2xl border border-gold/40 bg-ivory cursor-pointer has-[:checked]:border-jade has-[:checked]:bg-jade-soft"><input type="radio" name="caraBond" value="link" onchange="aturBond(this.value)" class="mt-1 w-4 h-4 shrink-0 accent-jade" /><span><span class="block text-base font-semibold text-ink">Dia isi sendiri</span><span class="block text-sm text-muted mt-0.5 leading-relaxed">Kamu kirim link, dia isi bagiannya.</span></span></label><label class="flex gap-3 p-4 rounded-2xl border border-gold/40 bg-ivory cursor-pointer has-[:checked]:border-jade has-[:checked]:bg-jade-soft"><input type="radio" name="caraBond" value="berdua" onchange="aturBond(this.value)" class="mt-1 w-4 h-4 shrink-0 accent-jade" /><span><span class="block text-base font-semibold text-ink">Aku isi berdua</span><span class="block text-sm text-muted mt-0.5 leading-relaxed">Kamu tahu tanggal lahirnya.</span></span></label></div>
           <div id="bondOrang" class="grid grid-cols-1 gap-8">
             <fieldset class="space-y-4">
@@ -631,8 +635,9 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span id="bannerCityBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium"></span>
-              <span id="bannerBoundaryBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium">Transisi Imlek / Li Chun</span>
+              <span id="bannerBoundaryBadge" class="hidden text-xs px-2.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/40 font-medium"></span>
             </div>
+            <p id="bannerBoundaryKet" class="hidden text-xs text-muted mt-2 leading-relaxed" style="max-width:36rem"></p>
             <div class="flex items-center gap-4 sm:gap-5 mt-2">
             <div id="bannerLambang" class="font-hanzi font-bold shrink-0 flex items-center justify-center rounded-2xl" style="width:5rem;height:5rem;font-size:3.1rem;line-height:1;color:#FBF9F5" lang="zh" aria-hidden="true"></div>
             <div class="min-w-0">
@@ -666,27 +671,27 @@
       <nav class="no-print sticky-tabs mb-4 overflow-x-auto no-scrollbar">
         <div class="inline-flex sm:flex flex-nowrap gap-2 min-w-full sm:min-w-0">
           <button data-tab="shio" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
             Shio
           </button>
           <button data-tab="bazi" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><line x1="8" y1="6.5" x2="8" y2="17.5"/><line x1="16" y1="6.5" x2="16" y2="17.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><line x1="8" y1="6.5" x2="8" y2="17.5"/><line x1="16" y1="6.5" x2="16" y2="17.5"/><circle cx="12" cy="12" r="2.5"/></svg>
             Bazi
           </button>
           <button data-tab="ziwei" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="M12 6.5l1.2 4.3 4.3 1.2-4.3 1.2-1.2 4.3-1.2-4.3-4.3-1.2 4.3-1.2z"/></svg>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="M12 6.5l1.2 4.3 4.3 1.2-4.3 1.2-1.2 4.3-1.2-4.3-4.3-1.2 4.3-1.2z"/></svg>
             Zi Wei
           </button>
           <button data-tab="wuge" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             Wu Ge
           </button>
           <button data-tab="tahunan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-24 12 12)"/></svg>
             Tai Sui
           </button>
           <button data-tab="taisui" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">年</span>
+            <span class="font-hanzi" lang="zh" aria-hidden="true">年</span>
             <span id="tabTahun">Ramalan</span>
           </button>
           <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
@@ -1429,6 +1434,9 @@
       const bBadge = document.getElementById('bannerBoundaryBadge');
       bBadge.textContent = data.meta.boundaryLabel;
       bBadge.classList.toggle('hidden', !data.meta.transboundary_notice);
+      const bKet = document.getElementById('bannerBoundaryKet');
+      bKet.textContent = data.meta.seasonEdge ? 'Musim dalam kalender matahari Tionghoa berganti pada hari lahirmu. Isi jam lahir supaya pilar bulanmu bisa dipastikan.' : 'Jam lahirmu hanya beberapa menit dari pergantian jam Tionghoa, yang berganti tiap 2 jam. Kalau jamnya perkiraan, sebagian hasil bisa bergeser.';
+      bKet.classList.toggle('hidden', !data.meta.transboundary_notice);
 
       document.getElementById('bannerShio').textContent = `${data.shio.yearPillar.branch.animal} ${data.shio.yearPillar.stem.element}`;
       document.getElementById('bannerYongShen').textContent = data.bazi.yongShen;
@@ -1883,7 +1891,7 @@
       document.getElementById('isiRingkasan').innerHTML = `
         <div class="zen-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center lg:items-start justify-center">
-            <img id="sheetImg" alt="" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
+            <img id="sheetImg" alt="Lembar ringkasan peta dirimu" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
             <div class="no-print w-full lg:w-72 space-y-4">
               <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ringkasanmu dalam 1 lembar</h3>
               <p class="text-sm text-muted mt-2 leading-relaxed">Tanggal lahirmu tidak dicantumkan.</p></div>
@@ -2064,7 +2072,7 @@
             <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Pengingat Diri</div><p class="font-serif italic text-sm text-ink mt-2 leading-relaxed">"${profile.reparenting}"</p></div>
           </div>
           <p class="text-sm text-muted leading-relaxed">${YEAR_ELEMENT_TEXT[yearPillar.stem.element]} Shio menggambarkan warna angkatanmu, karena dimiliki semua orang yang lahir di tahun yang sama. Bagian yang lebih pribadi ada di Bazi dan Zi Wei.</p>
-          ${beda ? `<p class="text-sm text-ink leading-relaxed p-4 rounded-2xl bg-parchment border border-gold/35">Shio di sini mengikuti Imlek, sedangkan pilar tahun Bazi mengikuti Li Chun (sekitar 4 Februari). Karena kamu lahir di antara keduanya, Bazi-mu memakai tahun <strong>${data.bazi.yearPillar.branch.animal}</strong>. Sebagian aliran akan menyebut shiomu demikian juga.</p>` : ''}
+          ${beda ? `<p class="text-sm text-ink leading-relaxed p-4 rounded-2xl bg-parchment border border-gold/35">Shio di sini mengikuti Imlek, sedangkan pilar tahun Bazi mengikuti Li Chun, yaitu awal musim semi dalam kalender matahari Tionghoa (sekitar 4 Februari). Karena kamu lahir di antara keduanya, Bazi-mu memakai tahun <strong>${data.bazi.yearPillar.branch.animal}</strong>. Sebagian aliran akan menyebut shiomu demikian juga.</p>` : ''}
         </div>`;
     }
 
@@ -2134,7 +2142,7 @@
           <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Bintang pusatmu: ${stars.map(x => STAR_TEXT[x].arti).join(' & ')}</h3>
           <p class="text-sm text-muted mt-1">${starNames(stars)}</p></div>
           <p class="text-base text-ink leading-relaxed max-w-3xl">${stars.map((x, i) => i ? STAR_TEXT[x].ming : `Yang paling terasa dari dirimu: ${STAR_TEXT[x].gaya}.`).join(' ')}</p>
-          ${data.ziwei.decade ? `<div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="font-serif text-base font-bold text-ink">Fase hidupmu sekarang: usia ${data.ziwei.decade.from}–${data.ziwei.decade.to}</div><p class="text-sm text-ink mt-2 leading-relaxed">${DECADE_TEXT[data.ziwei.decade.palace.idx]}</p><p class="text-xs text-muted mt-2">Memakai usia Tionghoa: tahun lahir dihitung sebagai usia 1.</p></div>` : '<p class="text-sm text-muted leading-relaxed">Isi jenis kelamin di formulir untuk melihat fase 10 tahun yang sedang kamu jalani.</p>'}
+          ${data.ziwei.decade ? `<div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="font-serif text-base font-bold text-ink">Fase hidupmu sekarang: usia ${data.ziwei.decade.from}–${data.ziwei.decade.to}</div><p class="text-xs text-muted mt-1">Zi Wei membaca hidup dalam fase 10 tahunan. Ini fase yang sedang kamu jalani.</p><p class="text-sm text-ink mt-2 leading-relaxed">${DECADE_TEXT[data.ziwei.decade.palace.idx]}</p><p class="text-xs text-muted mt-2">Memakai usia Tionghoa: tahun lahir dihitung sebagai usia 1.</p></div>` : '<p class="text-sm text-muted leading-relaxed">Zi Wei membaca hidup dalam fase 10 tahunan. Isi jenis kelamin di formulir untuk melihat fase yang sedang kamu jalani.</p>'}
           <dl>${[2, 8, 4, 10].map(k => { const p = chart.palaces[k], q = p.stars.length ? p.stars : p.borrowed; return `<div class="sm:grid sm:grid-cols-5 sm:gap-6 py-4 border-t border-gold/30"><dt class="font-serif text-base font-bold text-jade sm:col-span-2">${p.theme}</dt><dd class="text-sm sm:text-base text-ink leading-relaxed mt-1 sm:mt-0 sm:col-span-3">Kamu membawa ${STAR_TEXT[q[0]].gaya}.</dd></div>`; }).join('')}</dl>
           <details class="rinci"><summary class="px-5 py-3.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold text-center cursor-pointer"><span class="buka">Lihat rincian bagan</span><span class="tutup">Tutup rincian</span></summary><div class="space-y-6 pt-6">
             <p class="text-xs sm:text-sm text-muted">Kalender lunar: hari ke-${data.meta.lunar.day}, bulan ke-${data.meta.lunar.month}${data.meta.lunar.isLeap ? ' (kabisat)' : ''}, tahun ${data.meta.lunar.year} • jam ${data.bazi.hourPillar.branch.char} • ${chart.juName}</p>
@@ -2373,7 +2381,7 @@
     // Form tanggal di halaman depan: beri tahu bagian yang masih kosong
     function tanggalLengkap(id) {
       const el = document.getElementById(id), kosong = ['Hari', 'Bulan', 'Tahun'].map(k => document.getElementById(id + k)).find(x => !x.value);
-      if (kosong) { kosong.setCustomValidity('Lengkapi tanggal, bulan, dan tahun lahir.'); kosong.reportValidity(); kosong.addEventListener('input', () => kosong.setCustomValidity(''), { once: true }); return ''; }
+      if (kosong) { tampilGalat(kosong, 'Lengkapi tanggal, bulan, dan tahun lahir.'); kosong.focus(); return ''; }
       return /^\d{4}-\d\d-\d\d$/.test(el.value) && el.value >= el.min && el.value <= HARI_INI ? el.value : '';
     }
 
@@ -2582,7 +2590,8 @@
         let ok = false;
         if (isian && isian < 3) semua.find(el => !el.value).setCustomValidity('Lengkapi tanggal, bulan, dan tahun lahir.');
         else if (isian === 3) {
-          if (t.value.length < 4 || y < 1901 || iso > HARI_INI) t.setCustomValidity('Periksa lagi tahunnya. Contoh: 1994');
+          if (t.value.length < 4 || y < 1901) t.setCustomValidity('Periksa lagi tahunnya: 4 angka, paling awal 1901. Contoh: 1994');
+          else if (iso > HARI_INI) t.setCustomValidity('Tanggal ini belum lewat. Periksa lagi tanggal lahirnya.');
           else if (d > new Date(Date.UTC(y, m, 0)).getUTCDate()) h.setCustomValidity(`${BULAN[m - 1]} ${y} tidak punya tanggal ${d}.`);
           else ok = true;
         }
@@ -2610,6 +2619,56 @@
     });
     const isiJam = (id, v) => document.getElementById(id).isiJam(v);
     const isiTanggal = (id, v) => document.getElementById(id).isiTanggal(v);
+
+    // ===== Pesan galat di bawah kolom, dalam bahasa Indonesia =====
+    const PESAN_KOSONG = { inputNama: 'Isi namamu dulu. Nama panggilan juga boleh.', inputTempat: 'Isi kota lahirmu, misalnya Surabaya. Dipakai untuk menyesuaikan zona waktu.', bNamaA: 'Isi namamu dulu.', bNamaB: 'Isi namanya dulu.' };
+    function tempatGalat(el) {
+      let host = el.closest('[role="group"]') || el;
+      if (host.parentElement && host.parentElement.classList.contains('flex')) host = host.parentElement;
+      return host;
+    }
+    function tampilGalat(el, pesan) {
+      const host = tempatGalat(el);
+      if (!pesan && !host.galat) return;
+      if (!host.galat) {
+        const p = document.createElement('p');
+        p.id = 'galat' + Math.random().toString(36).slice(2, 8);
+        p.className = 'galat text-sm text-cinnabar mt-1.5 leading-relaxed';
+        p.setAttribute('role', 'alert');
+        host.after(p); host.galat = p;
+      }
+      host.galat.textContent = pesan;
+      host.galat.hidden = !pesan;
+      const anggota = host === el ? [el] : [...host.querySelectorAll('input, select')];
+      anggota.forEach(x => {
+        if (pesan) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', host.galat.id); }
+        else { x.removeAttribute('aria-invalid'); if (x.getAttribute('aria-describedby') === host.galat.id) x.removeAttribute('aria-describedby'); }
+      });
+    }
+    function pesanUntuk(el) {
+      if (el.validity.customError) return el.validationMessage;
+      if (el.validity.valueMissing) return PESAN_KOSONG[el.id] || (el.closest('[role="group"]') ? 'Isi tanggal lahirmu: tanggal, bulan, dan tahun.' : 'Bagian ini perlu diisi.');
+      return el.validationMessage || 'Periksa lagi isian ini.';
+    }
+    function periksaForm(form) {
+      const tuan = new Map();
+      [...form.elements].forEach(el => { if (el.willValidate && /^(INPUT|SELECT)$/.test(el.tagName)) { const h = tempatGalat(el); if (!tuan.has(h)) tuan.set(h, []); tuan.get(h).push(el); } });
+      let pertama = null;
+      tuan.forEach((els, host) => {
+        const salah = els.find(el => !el.checkValidity());
+        tampilGalat(els[0], salah ? pesanUntuk(salah) : '');
+        if (salah && !pertama) pertama = salah;
+      });
+      if (pertama) pertama.focus();
+      return !pertama;
+    }
+    ['heroForm', 'shioForm', 'astroForm', 'bondForm'].forEach(id => {
+      const form = document.getElementById(id);
+      form.addEventListener('submit', e => { if (!periksaForm(form)) { e.preventDefault(); e.stopImmediatePropagation(); } });
+      // Pesan hilang begitu kolomnya diperbaiki
+      const segarkan = e => { const el = e.target, host = tempatGalat(el); if (!host.galat || host.galat.hidden) return; const els = host === el ? [el] : [...host.querySelectorAll('input, select')]; const salah = els.find(x => x.willValidate && !x.checkValidity() && (x.value || e.type === 'change')); tampilGalat(el, salah && salah.validity.customError ? salah.validationMessage : ''); };
+      form.addEventListener('input', segarkan); form.addEventListener('change', segarkan);
+    });
 
     renderHeroSheet();
     document.getElementById('cityList').innerHTML = CITY_NAMES.map(n => `<option value="${esc(n)}"></option>`).join('');

@@ -893,7 +893,8 @@
       else jaga.push(`Saat tertekan, ${esc(na)} cenderung ${TERTEKAN[sa.id]}.`, `Saat tertekan, ${esc(nb)} cenderung ${TERTEKAN[sb.id]}.`);
       const nada = nilai >= 2 ? ['Mudah seirama', 'Banyak hal di antara kalian mengalir tanpa harus dipaksa. Jaga supaya yang mudah tidak dianggap biasa.'] : nilai >= 0 ? ['Saling melengkapi', 'Ada yang mudah di antara kalian, dan ada yang perlu dipelajari. Dari situlah kalian saling melengkapi.'] : ['Butuh banyak bicara', 'Kalian berbeda cara, bukan berbeda niat. Hubungan seperti ini bisa sangat dalam, asal perasaan diucapkan sebelum menumpuk.'];
       return { na, nb, ca: A.bazi.dayMaster.nama, cb: B.bazi.dayMaster.nama, ha: sa.char, hb: sb.char, ea: sa.element, eb: sb.element, nada, jenis: JENIS[jenis][0],
-        aKeB: BOND[GOD_GROUP(tenGod(sa, sb))](esc(nb)), bKeA: BOND[GOD_GROUP(tenGod(sb, sa))](esc(na)), dekat, jaga: jaga.slice(0, 4), kebiasaan: JENIS[jenis][1] };
+        aKeB: BOND[GOD_GROUP(tenGod(sa, sb))](esc(nb)), bKeA: BOND[GOD_GROUP(tenGod(sb, sa))](esc(na)), dekat, jaga: jaga.slice(0, 4), kebiasaan: JENIS[jenis][1],
+        shioA: za, shioB: zb };
     }
     const lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
     let bondBlob = null, bondUrl = '', bondData = null, bondRun = 0;
@@ -986,6 +987,7 @@
               <div><h4 class="font-serif text-base font-bold text-jade">Yang mendekatkan</h4><ul class="text-sm text-ink leading-relaxed mt-1">${li(c.dekat)}</ul></div>
               <div><h4 class="font-serif text-base font-bold text-cinnabar">Yang perlu dijaga</h4><ul class="text-sm text-ink leading-relaxed mt-1">${li(c.jaga)}</ul></div>
               <div class="p-5 rounded-2xl bg-gold-soft border border-gold/40"><div class="text-sm font-semibold text-ink">Kebiasaan kecil untuk kalian</div><p class="text-sm text-ink mt-2 leading-relaxed">${c.kebiasaan}</p></div>
+              ${c.shioA && c.shioB ? `<p class="text-sm text-muted leading-relaxed">Shio kalian ${c.shioA.animal} dan ${c.shioB.animal}. <a href="/kecocokan-shio-${[c.shioA, c.shioB].sort((x, y) => x.id - y.id).map(z => z.animal.toLowerCase()).join('-')}.html" class="underline underline-offset-4 text-jade font-medium">Baca kecocokan Shio ${c.shioA.animal} dan ${c.shioB.animal}</a></p>` : ''}
               <p class="text-xs text-muted leading-relaxed">Bagan hanya menunjukkan kecenderungan. Cara kalian saling memperlakukan jauh lebih menentukan.</p>
             </div>
             <div class="w-full lg:w-72 shrink-0 space-y-3 mx-auto" style="max-width:360px">
@@ -1576,14 +1578,14 @@
       i.onload = () => ok(i); i.onerror = () => ok(null);
       i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">${isi}</svg>`);
     });
-    // Lukisan shio ada di gambar pratinjau: kotak 590 x 590 di titik (600, 20)
-    const muatLukisan = nama => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `/og-shio-${nama.toLowerCase()}.jpg`; });
+    // Lukisan shio persegi 590 x 590 (potongan dari gambar pratinjau)
+    const muatLukisan = nama => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `/lukis-${nama.toLowerCase()}.jpg`; });
     function drawYear(ctx, f, nama, yr, shio, iShio, iEl) {
       const W = 1080, H = 1920, M = 72, ink = '#1F2421', warna = ELEMENT_SHEET[f.p.stem.element].warna, serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
       const lines = (t, w) => { const o = []; let l = ''; t.split(' ').forEach(k => { const n = l ? l + ' ' + k : k; if (ctx.measureText(n).width > w && l) { o.push(l); l = k; } else l = n; }); o.push(l); return o; };
       const text = (t, x, y, w, font, c, lh) => { ctx.font = font; ctx.fillStyle = c; lines(t, w).forEach(l => { ctx.fillText(l, x, y); y += lh; }); return y; };
       ctx.textAlign = 'left'; ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H); const el = ELEMENT_SHEET[shio.split(' ')[1]].warna;
-      if (iShio) ctx.drawImage(iShio, 600, 20, 590, 590, 548, 30, 500, 500);
+      if (iShio) ctx.drawImage(iShio, 0, 0, 590, 590, 548, 30, 500, 500);
       if (iEl) { [['#E3C588', 46], [el, 41]].forEach(([w, r]) => { ctx.fillStyle = w; ctx.beginPath(); ctx.arc(118, 262, r, 0, 7); ctx.fill(); }); ctx.drawImage(iEl, 89, 233, 58, 58); }
       ctx.textAlign = 'left'; ctx.fillStyle = ink; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88); const lw = ctx.measureText('AstroQi').width; ctx.font = `500 26px ${sans}`; ctx.fillText(`Tahun ${f.sebutan}`, M + lw + 22, 87);
       let s = 44; do { ctx.font = `500 ${s}px ${sans}`; s -= 2; } while (ctx.measureText(nama).width > 470 && s > 24); ctx.fillText(nama, M, 186); ctx.font = `600 36px ${sans}`; ctx.fillStyle = el; ctx.fillText(shio, M + 110, 275); ctx.fillStyle = '#1F2421';
@@ -1744,7 +1746,7 @@
       const tRasa = ukur(d.rasa, lebar, fRasa, 60), tKutip = ukur(`“${d.rasa2 || ''}”`, lebar - 40, fKutip, 54);
       const kotak = 190, kaki = 300, bawah = 70 + tRasa + 24 + kotak + 30 + tKutip + 40;
       const sisi = Math.max(360, Math.min(640, H - kaki - 516 - bawah));
-      if (iShio) ctx.drawImage(iShio, 600, 20, 590, 590, (W - sisi) / 2, 516, sisi, sisi);
+      if (iShio) ctx.drawImage(iShio, 0, 0, 590, 590, (W - sisi) / 2, 516, sisi, sisi);
       let y = 516 + sisi + 70;
       y = tulis(d.rasa, M, y, lebar, fRasa, ink, 60) + 24;
       // Inti diri (Bazi)
@@ -1808,7 +1810,7 @@
       el('bondTeks').textContent = terima ? `Bagian ${pengajak.data.input.nama} sudah terisi. Isi tanggal lahirmu, dan hasilnya langsung keluar. Tanggal lahirmu tidak dikirim ke mana pun, termasuk kepada ${pengajak.data.input.nama}.` : 'Lihat apa yang mendekatkan kalian dan apa yang perlu dijaga.';
       el('bondKirim').textContent = terima ? 'Lihat kecocokan kami' : berdua ? 'Lihat kecocokan' : 'Buat link untuk dia';
       el('bondAman').textContent = berdua ? 'Data kalian berdua tidak dikirim ke mana pun.' : 'Link memuat namamu, shio, dan lambang hari lahirmu. Tanggal dan jam lahir tidak ditulis di dalamnya.';
-      el('bondAman').classList.toggle('hidden', terima); el('bondOrang').style.marginTop = terima ? '0' : '';
+      el('bondAman').classList.toggle('hidden', terima); if (el('bondShioLink')) el('bondShioLink').classList.toggle('hidden', terima); el('bondOrang').style.marginTop = terima ? '0' : '';
     }
     function bukaAjakan() {
       const a = bacaAjak(location.hash);
@@ -2159,6 +2161,8 @@
     }
 
     if (location.hash === '#shio' && !layarAwal) showView('shioView', false);
+    // Datang dari halaman kecocokan shio: langsung ke formulir kecocokan berdua
+    if (location.hash === '#kecocokan' && !layarAwal) { openBond(); aturBond('berdua'); }
     // Datang dari link ajakan kecocokan
     if (!layarAwal || layarAwal === 'bondView') bukaAjakan();
     window.addEventListener('hashchange', bukaAjakan);

@@ -21,7 +21,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#FBF9F5" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="AstroQi" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "AstroQi", "alternateName": "AstroQi: Peta Diri Tionghoa", "url": "https://astroqi.vercel.app/", "inLanguage": "id"}, {"@type": "WebApplication", "name": "AstroQi", "url": "https://astroqi.vercel.app/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Semua", "inLanguage": "id", "description": "Hitung Shio, Bazi, Zi Wei Dou Shu, Wu Ge, dan Tai Sui dari tanggal lahir.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}}, {"@type": "Organization", "name": "AstroQi", "url": "https://astroqi.vercel.app/", "logo": "https://astroqi.vercel.app/favicon.png", "email": "doyanstudio@gmail.com"}]}</script>
   <!-- Google Fonts: Inter, Noto Serif, & Noto Serif SC (Hanzi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -85,6 +87,11 @@
     #heroSign.ganti > * { opacity: 0; transform: translateY(6px); }
     #heroHanzi { font-size: clamp(9rem, 23vw, 17rem); line-height: 1; }
     .lukis { display: block; aspect-ratio: 1; background: #F6F1E8 no-repeat 98.36% 50% / 203.39% auto; border-radius: 1.5rem; box-shadow: 0 0 0 1px rgba(182,145,84,.35); }
+    .lukis.kotak { background-size: cover; background-position: 50% 50%; }
+    .imlek { display: block; width: fit-content; max-width: 100%; margin-top: 1.25rem; padding: .45rem 1rem; border-radius: 1.1rem; background: #F1E8D7; color: #1F2421; font-size: .9375rem; line-height: 1.5; }
+    .imlek[hidden] { display: none; } .imlek b { font-weight: 600; }
+    .imlek a { color: #2E5E4E; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+    body.night-zen .imlek { background: rgba(212,175,106,.16); color: inherit; } body.night-zen .imlek a { color: #8FCDB4; }
     .pilihan { display: flex; gap: .95rem; align-items: center; width: 100%; text-align: left; padding: .9rem; border-radius: 1.2rem; transition: box-shadow .18s ease-out; }
     .pilihan:hover, .pilihan:focus-visible { box-shadow: 0 0 0 2px #2E5E4E; }
     body.night-zen .pilihan:hover, body.night-zen .pilihan:focus-visible { box-shadow: 0 0 0 2px #8CC7AE; }
@@ -224,7 +231,7 @@
   <script>
     (function () {
       var d = document.documentElement, st = history.state;
-      if ((st && st.layar && st.layar !== 'introView') || /^#(ramalan|shio|ajak=)/.test(location.hash)) { d.classList.add('memuat'); setTimeout(function () { d.classList.remove('memuat'); }, 6000); }
+      if ((st && st.layar && st.layar !== 'introView') || /^#(ramalan|shio|kecocokan|ajak=)/.test(location.hash)) { d.classList.add('memuat'); setTimeout(function () { d.classList.remove('memuat'); }, 6000); }
       function tahan(e) {
         if (window.__siap) return;
         var t = e.type === 'submit' ? e.target : e.target.closest && e.target.closest('[onclick], button');
@@ -281,6 +288,7 @@
           <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink" style="line-height:1.16;letter-spacing:-0.02em;text-wrap:balance">Pahami dirimu, sebelum memahami semua orang.</h2>
           <p class="text-lg text-ink mt-6 max-w-lg" style="line-height:1.7;text-wrap:pretty">AstroQi adalah peta diri berdasarkan tradisi Tionghoa. Dari hari lahirmu, lima metode dibaca bersama untuk mengenali siapa dirimu, apa kekuatanmu, dan hal yang diam-diam kamu pikul.</p>
           <p class="text-base text-muted mt-4 max-w-lg" style="line-height:1.7;text-wrap:pretty">Hasilnya satu gambaran yang utuh, supaya kamu lebih mengerti dirimu sendiri.</p>
+          <p class="imlek" data-link="/ramalan-shio-2027.html" data-teks="Lihat ramalan 2027" hidden></p>
         </div></div>
         <div class="lg:col-span-7">
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink" style="text-wrap:balance">5 Metode Peta Diri Tionghoa</h2>
@@ -373,6 +381,7 @@
             <button type="button" onclick="showView('shioView')" class="pilihan zen-card"><span class="muka" lang="zh" aria-hidden="true" style="background:#1B2421;box-shadow:inset 0 0 0 1px rgba(217,184,120,.55)"><svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32.00" cy="9.00" r="2" fill="#D9B878"/><circle cx="43.50" cy="12.08" r="2" fill="#D9B878"/><circle cx="51.92" cy="20.50" r="2" fill="#D9B878"/><circle cx="55.00" cy="32.00" r="2" fill="#D9B878"/><circle cx="51.92" cy="43.50" r="2" fill="#D9B878"/><circle cx="43.50" cy="51.92" r="2" fill="#D9B878"/><circle cx="32.00" cy="55.00" r="2" fill="#D9B878"/><circle cx="20.50" cy="51.92" r="3.6" fill="#D9563F"/><circle cx="12.08" cy="43.50" r="2" fill="#D9B878"/><circle cx="9.00" cy="32.00" r="2" fill="#D9B878"/><circle cx="12.08" cy="20.50" r="2" fill="#D9B878"/><circle cx="20.50" cy="12.08" r="2" fill="#D9B878"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#D9B878"/><text x="32" y="39.6" text-anchor="middle" font-size="21" font-weight="700" fill="#D9B878" class="font-hanzi">羊</text></svg></span><span class="block flex-1 min-w-0"><span class="block font-serif text-lg font-bold text-ink leading-snug">Ramalan Shio 2027</span><span class="block text-sm text-muted leading-relaxed mt-0.5">Cinta, karier, rezeki, dan bulan baikmu.</span></span></button>
             <button type="button" onclick="openBond()" class="pilihan zen-card"><span class="muka" lang="zh" aria-hidden="true" style="background:#1B2421;box-shadow:inset 0 0 0 1px rgba(217,184,120,.55)"><svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="21" fill="none" stroke="#D9B878"/><circle cx="11" cy="32" r="4.2" fill="#D9B878"/><circle cx="53" cy="32" r="4.2" fill="#D9563F"/><text x="32" y="42.2" text-anchor="middle" font-size="28" font-weight="700" fill="#D9B878" class="font-hanzi">合</text></svg></span><span class="block flex-1 min-w-0"><span class="block font-serif text-lg font-bold text-ink leading-snug">Kecocokan Kamu dan Dia</span><span class="block text-sm text-muted leading-relaxed mt-0.5">Pasangan, teman, keluarga, atau rekan kerja.</span></span></button>
         </div>
+        <p class="text-sm text-muted mt-4 leading-relaxed">Penasaran dengan shio lain? <a href="/kecocokan-shio.html" class="underline underline-offset-4 text-jade font-medium">Lihat tabel kecocokan 12 shio</a></p>
       </div>
     </section>
 
@@ -432,25 +441,26 @@
               </div>
             </form>
             <p class="text-sm text-muted mt-4 leading-relaxed">Cinta, karier, rezeki, dan bulan yang mendukungmu.</p>
+            <p class="imlek" hidden></p>
           </div>
-          <div class="lg:col-span-5"><div class="lukis mx-auto" style="width:min(100%,clamp(14rem,28vw,21rem));background-image:url(/og-shio-kambing.jpg)" role="img" aria-label="Lukisan tinta Kambing, shio tahun 2027"></div></div>
+          <div class="lg:col-span-5"><div class="lukis kotak mx-auto" style="width:min(100%,clamp(14rem,28vw,21rem));background-image:url(/lukis-kambing.jpg);background-image:image-set(url(/lukis-kambing.webp) type('image/webp'),url(/lukis-kambing.jpg) type('image/jpeg'))" role="img" aria-label="Lukisan tinta Kambing, shio tahun 2027"></div></div>
         </div>
         <div class="mt-14 sm:mt-16">
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Atau pilih shiomu</h2>
           <p class="text-base text-muted mt-3 max-w-lg leading-relaxed">Lahir di Januari atau Februari? Isi tanggal lahir saja, karena tahun shio berganti saat Imlek.</p>
           <ul class="mt-7 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6">
-          <li><a href="/ramalan-2027-shio-tikus.html" aria-label="Ramalan 2027 shio Tikus" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Tikus" loading="lazy" decoding="async" style="left:-0%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Tikus</span></a></li>
-          <li><a href="/ramalan-2027-shio-kerbau.html" aria-label="Ramalan 2027 shio Kerbau" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kerbau" loading="lazy" decoding="async" style="left:-100%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kerbau</span></a></li>
-          <li><a href="/ramalan-2027-shio-macan.html" aria-label="Ramalan 2027 shio Macan" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Macan" loading="lazy" decoding="async" style="left:-200%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Macan</span></a></li>
-          <li><a href="/ramalan-2027-shio-kelinci.html" aria-label="Ramalan 2027 shio Kelinci" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kelinci" loading="lazy" decoding="async" style="left:-300%;top:-0%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kelinci</span></a></li>
-          <li><a href="/ramalan-2027-shio-naga.html" aria-label="Ramalan 2027 shio Naga" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Naga" loading="lazy" decoding="async" style="left:-0%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Naga</span></a></li>
-          <li><a href="/ramalan-2027-shio-ular.html" aria-label="Ramalan 2027 shio Ular" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ular" loading="lazy" decoding="async" style="left:-100%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ular</span></a></li>
-          <li><a href="/ramalan-2027-shio-kuda.html" aria-label="Ramalan 2027 shio Kuda" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kuda" loading="lazy" decoding="async" style="left:-200%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kuda</span></a></li>
-          <li><a href="/ramalan-2027-shio-kambing.html" aria-label="Ramalan 2027 shio Kambing" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kambing" loading="lazy" decoding="async" style="left:-300%;top:-100%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kambing</span></a></li>
-          <li><a href="/ramalan-2027-shio-monyet.html" aria-label="Ramalan 2027 shio Monyet" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Monyet" loading="lazy" decoding="async" style="left:-0%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Monyet</span></a></li>
-          <li><a href="/ramalan-2027-shio-ayam.html" aria-label="Ramalan 2027 shio Ayam" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ayam" loading="lazy" decoding="async" style="left:-100%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ayam</span></a></li>
-          <li><a href="/ramalan-2027-shio-anjing.html" aria-label="Ramalan 2027 shio Anjing" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Anjing" loading="lazy" decoding="async" style="left:-200%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Anjing</span></a></li>
-          <li><a href="/ramalan-2027-shio-babi.html" aria-label="Ramalan 2027 shio Babi" class="block text-center rounded-2xl"><span class="petak"><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Babi" loading="lazy" decoding="async" style="left:-300%;top:-200%" /></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Babi</span></a></li>
+          <li><a href="/ramalan-2027-shio-tikus.html" aria-label="Ramalan 2027 shio Tikus" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Tikus" loading="lazy" decoding="async" style="left:-0%;top:-0%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Tikus</span></a></li>
+          <li><a href="/ramalan-2027-shio-kerbau.html" aria-label="Ramalan 2027 shio Kerbau" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kerbau" loading="lazy" decoding="async" style="left:-100%;top:-0%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kerbau</span></a></li>
+          <li><a href="/ramalan-2027-shio-macan.html" aria-label="Ramalan 2027 shio Macan" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Macan" loading="lazy" decoding="async" style="left:-200%;top:-0%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Macan</span></a></li>
+          <li><a href="/ramalan-2027-shio-kelinci.html" aria-label="Ramalan 2027 shio Kelinci" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kelinci" loading="lazy" decoding="async" style="left:-300%;top:-0%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kelinci</span></a></li>
+          <li><a href="/ramalan-2027-shio-naga.html" aria-label="Ramalan 2027 shio Naga" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Naga" loading="lazy" decoding="async" style="left:-0%;top:-100%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Naga</span></a></li>
+          <li><a href="/ramalan-2027-shio-ular.html" aria-label="Ramalan 2027 shio Ular" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ular" loading="lazy" decoding="async" style="left:-100%;top:-100%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ular</span></a></li>
+          <li><a href="/ramalan-2027-shio-kuda.html" aria-label="Ramalan 2027 shio Kuda" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kuda" loading="lazy" decoding="async" style="left:-200%;top:-100%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kuda</span></a></li>
+          <li><a href="/ramalan-2027-shio-kambing.html" aria-label="Ramalan 2027 shio Kambing" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Kambing" loading="lazy" decoding="async" style="left:-300%;top:-100%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Kambing</span></a></li>
+          <li><a href="/ramalan-2027-shio-monyet.html" aria-label="Ramalan 2027 shio Monyet" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Monyet" loading="lazy" decoding="async" style="left:-0%;top:-200%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Monyet</span></a></li>
+          <li><a href="/ramalan-2027-shio-ayam.html" aria-label="Ramalan 2027 shio Ayam" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Ayam" loading="lazy" decoding="async" style="left:-100%;top:-200%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Ayam</span></a></li>
+          <li><a href="/ramalan-2027-shio-anjing.html" aria-label="Ramalan 2027 shio Anjing" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Anjing" loading="lazy" decoding="async" style="left:-200%;top:-200%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Anjing</span></a></li>
+          <li><a href="/ramalan-2027-shio-babi.html" aria-label="Ramalan 2027 shio Babi" class="block text-center rounded-2xl"><span class="petak"><picture><source srcset="/lukisan-12.webp" type="image/webp" /><img src="/lukisan-12.jpg" alt="Lukisan tinta shio Babi" loading="lazy" decoding="async" style="left:-300%;top:-200%" /></picture></span><span class="block font-serif text-base font-bold text-ink mt-2.5">Babi</span></a></li>
           </ul>
           <a href="/ramalan-shio-2027.html" class="inline-block mt-7 py-1 text-base font-semibold text-jade underline underline-offset-4">Shio yang ciong dan harmonis di 2027</a>
           <p class="text-sm text-muted mt-1 leading-relaxed">Ciong artinya shiomu bergesekan dengan shio tahun berjalan. Harmonis artinya searah dan saling mendukung.</p>
@@ -623,6 +633,7 @@
         <button type="button" onclick="kembali()" class="inline-flex items-center min-h-[44px] pr-4 text-sm font-medium text-muted hover:text-ink transition">← Kembali</button>
         <h2 id="bondJudul" class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-5" style="letter-spacing:-0.02em;text-wrap:balance">Kamu dan dia</h2>
         <p id="bondTeks" class="text-base text-muted mt-3 leading-relaxed"></p>
+        <p id="bondShioLink" class="text-sm text-muted mt-2 leading-relaxed">Mau lihat dari shio saja dulu? <a href="/kecocokan-shio.html" class="underline underline-offset-4 text-jade font-medium">Tabel kecocokan 12 shio</a></p>
         <form id="bondForm" novalidate class="zen-card rounded-3xl p-6 sm:p-8 mt-7 space-y-6">
           <div id="bondPilih" role="radiogroup" aria-label="Cara mengisi" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="flex gap-3 p-4 rounded-2xl border border-gold/40 bg-ivory cursor-pointer has-[:checked]:border-jade has-[:checked]:bg-jade-soft"><input type="radio" name="caraBond" value="link" onchange="aturBond(this.value)" class="mt-1 w-4 h-4 shrink-0 accent-jade" /><span><span class="block text-base font-semibold text-ink">Dia isi sendiri</span><span class="block text-sm text-muted mt-0.5 leading-relaxed">Kamu kirim link, dia isi bagiannya.</span></span></label><label class="flex gap-3 p-4 rounded-2xl border border-gold/40 bg-ivory cursor-pointer has-[:checked]:border-jade has-[:checked]:bg-jade-soft"><input type="radio" name="caraBond" value="berdua" onchange="aturBond(this.value)" class="mt-1 w-4 h-4 shrink-0 accent-jade" /><span><span class="block text-base font-semibold text-ink">Aku isi berdua</span><span class="block text-sm text-muted mt-0.5 leading-relaxed">Kamu tahu tanggal lahirnya.</span></span></label></div>
           <div id="bondOrang" class="grid grid-cols-1 gap-8">
@@ -746,7 +757,7 @@
   </main>
   <footer class="no-print max-w-5xl mx-auto px-4 sm:px-6 pb-10">
     <div class="border-t border-gold/30 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-muted"><p>AstroQi, Peta Diri Tionghoa</p>
-    <p><a href="/privasi.html" class="inline-block py-2.5 underline hover:text-ink">Kebijakan privasi</a> &nbsp; <a href="mailto:doyanstudio@gmail.com" class="inline-block py-2.5 underline hover:text-ink">doyanstudio@gmail.com</a></p></div>
+    <p><a href="/kecocokan-shio.html" class="inline-block py-2.5 underline hover:text-ink">Kecocokan 12 shio</a> &nbsp; <a href="/privasi.html" class="inline-block py-2.5 underline hover:text-ink">Kebijakan privasi</a> &nbsp; <a href="mailto:doyanstudio@gmail.com" class="inline-block py-2.5 underline hover:text-ink">doyanstudio@gmail.com</a></p></div>
   </footer>
   </div>
 
@@ -754,5 +765,7 @@
   <div id="astroqiToast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-ink text-ivory text-xs font-medium shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none no-print"></div>
 
 
+  <script>(function(){var n=new Date(Date.now()+252e5),h=Math.round((Date.UTC(2027,1,6)-Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))/864e5),t='';if(h>1)t='Imlek 6 Februari 2027 tinggal <b>'+h+' hari lagi</b>';else if(h===1)t='Imlek tinggal <b>besok</b>, 6 Februari 2027';else if(h===0)t='<b>Selamat Tahun Baru Imlek 2578.</b> Tahun Kambing Api dimulai hari ini';else if(h>=-14)t='<b>Selamat Tahun Baru Imlek 2578.</b> Tahun Kambing Api sudah dimulai';if(!t)return;[].forEach.call(document.querySelectorAll('.imlek'),function(e){var l=e.getAttribute('data-link');e.innerHTML=t+(l?'. <a href="'+l+'">'+e.getAttribute('data-teks')+'</a>':'');e.hidden=false})})()</script>
+  <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 </body>
 </html>

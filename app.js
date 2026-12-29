@@ -858,6 +858,55 @@
       return r;
     }
 
+    // ===== Kalender bulan: 12 bulan matahari Tionghoa (mulai Li Chun), dibaca dari peta diri sendiri =====
+    const FOKUS_BULAN = { '比肩': 'urusan pribadi dan kemandirian', '劫财': 'kerja sama dan persaingan', '食神': 'karya dan hal yang kamu nikmati', '伤官': 'ide dan cara bicara', '偏财': 'peluang dan pergaulan', '正财': 'uang dan tanggung jawab', '七杀': 'tantangan dan keberanian', '正官': 'pekerjaan dan nama baik', '偏印': 'belajar dan merenung', '正印': 'istirahat dan dukungan' };
+    const BULAN_PENDEK = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const TANDA_BULAN = { dukung: 'Mendukung', biasa: 'Biasa', hati: 'Hati-hati' };
+    function kalenderBulan(data, year) {
+      const sb = data.shio.yearPillar.branch, db = data.bazi.dayPillar.branch, dm = data.bazi.dayPillar.stem, yong = data.bazi.yongShen, lembut = data.bazi.strength === 'lembut';
+      const start = ((getYearPillar(year).stem.id % 5) * 2 + 2) % 10;
+      const tgl = ms => { const d = new Date(ms + 7 * 3600000); return { d: d.getUTCDate(), m: d.getUTCMonth() }; };
+      return Array.from({ length: 12 }, (_, k) => {
+        const ms = STEMS[(start + k) % 10], mb = BRANCHES[(k + 2) % 12];
+        const awal = jieUtc(k === 11 ? year + 1 : year, (k + 1) % 12), akhir = jieUtc(k >= 10 ? year + 1 : year, (k + 2) % 12) - 86400000;
+        const a = tgl(awal), z = tgl(akhir), sebab = [];
+        let nilai = 0;
+        const tambah = (n, t) => { nilai += n; sebab.push([n, t]); };
+        const rY = taiSuiRelations(sb.id, mb.id), rD = taiSuiRelations(db.id, mb.id);
+        if (rY.includes('chong')) tambah(-3, `Bulan ${mb.animal} berlawanan (ciong) dengan shio ${sb.animal}-mu. Tunda keputusan besar dan jaga emosi.`);
+        else if (rY.includes('liuhe')) tambah(2, `Bulan ${mb.animal} pasangan harmonis (liu he) shio ${sb.animal}-mu. Bantuan lebih mudah datang.`);
+        else if (rY.includes('sanhe')) tambah(1.5, `Bulan ${mb.animal} satu kelompok (san he) dengan shio ${sb.animal}-mu. Rencana bersama lebih mudah jalan.`);
+        else if (rY.includes('xing')) tambah(-1.5, `Bulan ${mb.animal} bergesekan (xing) dengan shio ${sb.animal}-mu. Periksa ulang janji dan dokumen.`);
+        else if (rY.includes('hai')) tambah(-1, `Bulan ${mb.animal} kurang serasi (hai) dengan shio ${sb.animal}-mu. Waspadai salah paham dan omongan orang.`);
+        else if (rY.includes('po')) tambah(-0.75, `Bulan ${mb.animal} mudah mengubah rencana (po) shio ${sb.animal}-mu. Siapkan rencana cadangan.`);
+        else if (rY.includes('zhi')) tambah(-0.5, `Bulan ${mb.animal}, sama dengan shiomu. Kamu lebih peka dan mudah lelah, jadi jangan memaksakan diri.`);
+        if (rD.includes('chong')) tambah(-1.5, `Bulan ini menabrak cabang hari lahirmu, tempat diri dan pasangan. Beri ruang dalam hubungan dekat.`);
+        else if (rD.includes('liuhe')) tambah(1, `Cabang bulan ini berpadu dengan cabang hari lahirmu. Hubungan dekat terasa lebih hangat.`);
+        else if (rD.includes('sanhe')) tambah(0.75, `Cabang bulan ini sejalan dengan cabang hari lahirmu. Kamu lebih mudah merasa nyaman.`);
+        else if (rD.includes('xing') || rD.includes('hai')) tambah(-0.5, `Cabang bulan ini bergesekan dengan cabang hari lahirmu. Jangan menunda pembicaraan penting.`);
+        const bawa = (ms.element === yong) + (mb.element === yong);
+        if (bawa) tambah(bawa === 2 ? 1.5 : 1, `Bulan ini membawa ${yong}, elemen penyeimbangmu. Tenagamu lebih mudah pulih.`);
+        else if (KE_MAP[ms.element] === yong || KE_MAP[mb.element] === yong) tambah(-0.5, `Unsur bulan ini menekan ${yong}, elemen penyeimbangmu. Tambahkan lewat kebiasaan kecil.`);
+        if ((dm.id + 5) % 10 === ms.id || (ms.id + 5) % 10 === dm.id) tambah(0.5, `Batang bulan ${ms.char} berpadu dengan batang harimu ${dm.char}. Kamu lebih mudah menemukan orang yang sepaham.`);
+        const dewa = tenGod(dm, ms);
+        if (dewa === '七杀' && lembut) tambah(-0.75, `Tekanan dari luar terasa lebih berat bulan ini. Pilih tantangan yang memang perlu.`);
+        const ciong = rY.includes('chong'), tingkat = ciong || nilai <= -1.25 ? 'hati' : nilai >= 1.5 ? 'dukung' : 'biasa';
+        const urut = [...sebab].sort((p, q) => tingkat === 'hati' ? p[0] - q[0] : tingkat === 'dukung' ? q[0] - p[0] : Math.abs(q[0]) - Math.abs(p[0]));
+        const alasan = urut.length ? urut[0][1] : `Bulan ${mb.animal} berjalan tenang untukmu. Cocok untuk merawat rutinitas dan menyelesaikan yang tertunda.`;
+        return { k, ms, mb, tingkat, nilai, alasan, lagi: urut[1] && Math.sign(urut[1][0]) !== Math.sign(urut[0][0]) ? urut[1][1] : '', fokus: FOKUS_BULAN[dewa],
+          awal, mulai: BULAN_PENDEK[a.m], label: `${a.d} ${BULAN_PENDEK[a.m]} – ${z.d} ${BULAN_PENDEK[z.m]}` };
+      });
+    }
+    function kalenderHtml(kal, year) {
+      const n = t => kal.filter(b => b.tingkat === t).length;
+      return `<div class="kal-wrap"><h4 class="font-serif text-lg sm:text-xl font-bold text-ink">Kalender bulan ${year} milikmu</h4>
+        <p class="text-sm text-muted mt-1 leading-relaxed">Dibaca dari shio, cabang hari lahir, dan elemen penyeimbangmu. Bulannya mengikuti kalender matahari Tionghoa, dimulai Li Chun ${kal[0].label.split(' – ')[0]} ${year}.</p>
+        <p class="kal-kunci mt-3"><span><i class="kal-titik dukung"></i>${n('dukung')} mendukung</span><span><i class="kal-titik biasa"></i>${n('biasa')} biasa</span><span><i class="kal-titik hati"></i>${n('hati')} perlu hati-hati</span></p>
+        <ol class="kal">${kal.map(b => `<li class="kal-b ${b.tingkat}"><div class="kal-atas"><span class="kal-tgl">${b.label}</span><span class="kal-cap">${TANDA_BULAN[b.tingkat]}</span></div>
+          <div class="kal-nama">Bulan ${b.mb.animal} <span class="font-hanzi" lang="zh">${b.ms.char}${b.mb.char}</span></div>
+          <p class="kal-isi">${b.alasan}${b.lagi ? ` <span class="kal-lagi">${b.lagi}</span>` : ''}</p><p class="kal-fokus">Fokus: ${b.fokus}</p></li>`).join('')}</ol></div>`;
+    }
+
     // ===== Kecocokan dua orang =====
     const BOND = [
       b => `${b} terasa setara. Kalian bisa saling mengerti tanpa banyak penjelasan, tetapi juga bisa sama-sama keras kepala.`,
@@ -994,6 +1043,7 @@
               <img id="bondImg" alt="Kartu kecocokan ${esc(c.na)} dan ${esc(c.nb)}: ${c.nada[0]}" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:1080/1350;background:#F6F1E8" />
               ${share ? `<button onclick="shareBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold bg-jade text-ivory hover:bg-jade/90 transition">${bondMode === 'terima' ? 'Kirim hasilnya ke ' + esc(c.nb) : 'Bagikan'}</button>` : ''}
               <button onclick="downloadBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold transition ${share ? 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft' : 'bg-jade text-ivory hover:bg-jade/90'}">Unduh gambar</button>
+              ${tombolWA(bondMode === 'terima' ? `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi sudah keluar: ${lowerFirst(c.nada[0])}. Mau cek kecocokan dengan orang lain? ${SITE_URL}#kecocokan` : `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi: ${lowerFirst(c.nada[0])}. Cek kecocokanmu dengan dia: ${SITE_URL}#kecocokan`, bondMode === 'terima' ? 'Kirim hasilnya lewat WhatsApp' : 'Kirim ke WhatsApp', 'w-full')}
               ${bondMode === 'terima' ? `<p class="text-sm text-muted leading-relaxed">${esc(c.nb)} belum melihat hasil ini. Kirimkan gambarnya supaya kalian bisa membahasnya bersama.</p>` : ''}
             </div>
           </div>
@@ -1061,6 +1111,10 @@
       'Tahun Merawat': ['Jaga satu kebiasaan baik sepanjang tahun.', 'Merasa tertinggal saat hidup tenang.']
     };
     const SITE_URL = 'https://astroqi.vercel.app/';
+    // Tombol WhatsApp: pesan siap kirim lewat wa.me (HP membuka aplikasi, laptop membuka WhatsApp Web). Tanggal lahir tidak pernah ditulis
+    const IKON_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+    const linkWA = t => `https://wa.me/?text=${encodeURIComponent(t)}`;
+    const tombolWA = (t, label = 'Kirim ke WhatsApp', kelas = '') => `<a href="${esc(linkWA(t))}" target="_blank" rel="noopener" class="tbl-wa ${kelas}">${IKON_WA}<span>${label}</span></a>`;
     let sheetBlob = null, sheetUrl = '', sheetRun = 0;
 
     function sheetContent(data) {
@@ -1164,6 +1218,7 @@
               <p class="text-sm text-muted mt-2 leading-relaxed">Tanggal lahirmu tidak dicantumkan.</p></div>
               ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Bagikan</button>
               <p class="text-center"><button onclick="downloadSheet()" class="text-sm font-medium text-jade underline underline-offset-4 px-3 min-h-[44px]">Simpan gambar</button></p>` : `<button onclick="downloadSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Unduh gambar</button>`}
+              ${tombolWA(`Aku ${data.bazi.dayMaster.nama} menurut AstroQi. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`, 'Kirim ke WhatsApp', 'w-full')}
             </div>
           </div>
         </div>
@@ -1484,9 +1539,13 @@
       const g = tenGod(data.bazi.dayPillar.stem, p.stem), yong = data.bazi.yongShen, sejalan = [p.stem.element, p.branch.element].includes(yong);
       const mulai = LUNAR_YEARS[year - 1899].start, akhir = LUNAR_YEARS[year - 1898].start - 1;
       const tgl = n => new Date(Date.UTC(1899, 0, 1) + n * 86400000).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-      return { ...r, p, t, area: YEAR_AREA[g], sejalan, yong, rentang: `${tgl(mulai)} sampai ${tgl(akhir)}`, sebutan: `${p.branch.animal} ${p.stem.element}`, suasana: YEAR_STEM_TEXT[p.stem.char],
-        lakukan: [r.langkah, t.doTip, ELEMENT_YEAR_TIP[yong][0], r.buka ? `Beri lebih banyak ruang untuk ${r.buka.theme.toLowerCase()}. ${OPEN_AREA[r.buka.idx]}` : 'Pilih satu tujuan utama untuk setahun, lalu tinjau setiap tiga bulan.', `Jadwalkan hal penting pada ${r.baik[0].replace(/ – /, ' sampai ')}.`],
-        hindari: [YEAR_AVOID[g], t.avoidTip, ELEMENT_YEAR_TIP[yong][1], r.pelan ? `Mengabaikan urusan ${r.pelan.theme.toLowerCase()}. ${SLOW_AREA[r.pelan.idx]}` : 'Membandingkan langkahmu dengan orang lain.', `Keputusan besar yang terburu-buru pada ${r.jaga[0].replace(/ – /, ' sampai ')}.`] };
+      const kal = kalenderBulan(data, year), dukung = kal.filter(b => b.tingkat === 'dukung'), hati = kal.filter(b => b.tingkat === 'hati');
+      if (dukung.length) r.baik = dukung.map(b => b.label);
+      if (hati.length) r.jaga = hati.map(b => b.label);
+      const terbaik = dukung.length ? [...dukung].sort((x, y) => y.nilai - x.nilai)[0].label : r.baik[0], terberat = hati.length ? [...hati].sort((x, y) => x.nilai - y.nilai)[0].label : r.jaga[0];
+      return { ...r, kal, p, t, area: YEAR_AREA[g], sejalan, yong, rentang: `${tgl(mulai)} sampai ${tgl(akhir)}`, sebutan: `${p.branch.animal} ${p.stem.element}`, suasana: YEAR_STEM_TEXT[p.stem.char],
+        lakukan: [r.langkah, t.doTip, ELEMENT_YEAR_TIP[yong][0], r.buka ? `Beri lebih banyak ruang untuk ${r.buka.theme.toLowerCase()}. ${OPEN_AREA[r.buka.idx]}` : 'Pilih satu tujuan utama untuk setahun, lalu tinjau setiap tiga bulan.', `Jadwalkan hal penting pada ${terbaik.replace(/ – /, ' sampai ')}.`],
+        terbaik, hindari: [YEAR_AVOID[g], t.avoidTip, ELEMENT_YEAR_TIP[yong][1], r.pelan ? `Mengabaikan urusan ${r.pelan.theme.toLowerCase()}. ${SLOW_AREA[r.pelan.idx]}` : 'Membandingkan langkahmu dengan orang lain.', `Keputusan besar yang terburu-buru pada ${terberat.replace(/ – /, ' sampai ')}.`] };
     }
 
     let yearBlob = null, yearUrl = '', yearRun = 0;
@@ -1496,7 +1555,7 @@
     lebar.addEventListener('change', () => { const d = document.getElementById('yearMore'); if (d) d.open = lebar.matches || ramalanTerbuka; });
     async function renderTaiSuiPanel(data) {
       const yr = activeTaiSuiYear, f = yearForecast(data, yr), run = ++yearRun, share = canShareImage();
-      yearBlob = null; yearPdf = null;
+      yearBlob = null;
       const btn = y => `<button onclick="switchTaiSuiYear(${y})" class="px-4 py-2.5 text-sm font-medium transition ${yr === y ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">${y}</button>`;
       const list = (arr, m, c) => arr.map(t => `<li class="flex gap-3"><span class="${c} font-bold shrink-0" aria-hidden="true">${m}</span><span>${t}</span></li>`).join('');
       const box = (cls, t, area, isi) => `<div class="p-5 rounded-2xl border ${cls}"><div class="text-sm text-ink">${t}</div><div class="font-serif text-base font-bold text-ink mt-1">${area}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">${isi}</p></div>`;
@@ -1513,21 +1572,18 @@
             <div class="p-5 sm:p-6 rounded-2xl bg-jade-soft border border-jade/30"><h4 class="font-serif text-lg font-bold text-jade">Yang perlu dilakukan</h4><ul class="mt-3 space-y-3 text-sm sm:text-base text-ink leading-relaxed">${list(f.lakukan, '✓', 'text-jade')}</ul></div>
             <div class="p-5 sm:p-6 rounded-2xl bg-cinnabar-soft border border-cinnabar/30"><h4 class="font-serif text-lg font-bold text-cinnabar">Yang perlu dihindari</h4><ul class="mt-3 space-y-3 text-sm sm:text-base text-ink leading-relaxed">${list(f.hindari, '✕', 'text-cinnabar')}</ul></div>
           </div>
+          ${kalenderHtml(f.kal, yr)}
           <details id="yearMore" class="lengkap" ${lebar.matches || ramalanTerbuka ? 'open' : ''}><summary class="px-5 py-3.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-semibold text-center cursor-pointer"><span class="buka">Baca selengkapnya</span><span class="tutup">Tutup sebagian</span></summary><div class="space-y-7 pt-7 sm:pt-0">
           <div><h4 class="font-serif text-lg font-bold text-ink">Empat bidang hidupmu di ${yr}</h4>
             <dl class="mt-2">${['Hubungan', 'Pekerjaan', 'Keuangan', 'Dirimu'].map((k, i) => `<div class="sm:grid sm:grid-cols-5 sm:gap-6 py-4 border-t border-gold/30"><dt class="font-serif text-base font-bold text-jade">${k}</dt><dd class="text-sm sm:text-base text-ink leading-relaxed mt-1 sm:mt-0 sm:col-span-4">${f.area[i]}</dd></div>`).join('')}</dl></div>
           ${f.sorot ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${box('bg-gold-soft border-gold/40', 'Paling disorot', f.sorot.theme, 'Wilayah ini akan paling sering meminta perhatianmu.')}${f.buka ? box('bg-jade-soft border-jade/30', 'Lebih terbuka', f.buka.theme, OPEN_AREA[f.buka.idx]) : ''}${f.pelan ? box('bg-cinnabar-soft border-cinnabar/30', 'Perlu lebih sabar', f.pelan.theme, SLOW_AREA[f.pelan.idx]) : ''}</div>` : `<p class="text-sm text-muted leading-relaxed">Isi jam lahir untuk melihat bidang hidup yang paling disorot di ${yr}.</p>`}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 text-sm sm:text-base leading-relaxed">
-            <div><h4 class="font-serif text-lg font-bold text-jade">Bulan yang mendukung</h4><p class="text-ink mt-1">${f.baik.join('<br>')}</p></div>
-            <div><h4 class="font-serif text-lg font-bold text-cinnabar">Bulan untuk lebih pelan</h4><p class="text-ink mt-1">${f.jaga.join('<br>')}</p></div>
-          </div>
           </div></details>
           <p class="text-xs text-muted leading-relaxed">Anggap bacaan ini teman seperjalanan sepanjang tahun. Langkahnya tetap kamu yang menentukan. Untuk urusan kesehatan, hukum, dan keuangan, tetap tanyakan kepada ahlinya.</p>
         </div>
         <div class="no-print zen-card rounded-3xl p-6 sm:p-7 mt-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           <img id="yearImg" alt="Kartu ramalan ${yr} untuk ${esc(data.input.nama)}" class="rounded-2xl border border-gold/35 shrink-0" style="width:200px;aspect-ratio:1080/1920;background:#F6F1E8" />
-          <div class="w-full"><h4 class="font-serif text-xl font-bold text-ink">Simpan ramalan ${yr} milikmu</h4><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar berisi tema tahunmu, yang perlu dilakukan, dan yang perlu dihindari.</p>
-          <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${share ? `<button onclick="shareYear()" class="px-5 py-3 rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Bagikan JPG</button><button onclick="yearPdfKeluar(true)" class="px-5 py-3 rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Bagikan PDF</button>` : `<button onclick="downloadYear()" class="px-5 py-3 rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Unduh JPG</button><button onclick="yearPdfKeluar(false)" class="px-5 py-3 rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Unduh PDF</button>`}</div>${share ? `<p class="text-sm text-muted mt-3">Simpan ke perangkat: <button onclick="downloadYear()" class="underline text-jade px-2 min-h-[44px]">JPG</button> <button onclick="yearPdfKeluar(false)" class="underline text-jade px-2 min-h-[44px]">PDF</button></p>` : ''}</div>
+          <div class="w-full"><h4 class="font-serif text-xl font-bold text-ink">Simpan ramalan ${yr} milikmu</h4><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar berisi tema tahunmu, yang perlu dilakukan, yang perlu dihindari, dan kalender 12 bulanmu.</p>
+          <div class="flex flex-wrap gap-2.5 mt-4"><button onclick="downloadYear()" class="px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>${share ? `<button onclick="shareYear()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Bagikan</button>` : ''}${tombolWA(`Ramalan ${yr}-ku di AstroQi: ${lowerFirst(f.judul)}. Bulan paling mendukung buatku ${f.terbaik.replace(' – ', ' sampai ')}. Lihat punyamu, cukup isi tanggal lahir: ${SITE_URL}`)}</div></div>
         </div>`;
       document.getElementById('yearMore').addEventListener('toggle', e => { if (!lebar.matches) ramalanTerbuka = e.target.open; });
       await loadFonts(JSON.stringify([f.judul, f.teks, f.lakukan, f.hindari, data.input.nama, '0123456789']), f.p.branch.char);
@@ -1536,36 +1592,9 @@
       const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
       const ctx = cv.getContext('2d');
       if (!ctx || run !== yearRun) return;
-      drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl);
-      cv.toBlob(b => { if (!b || run !== yearRun) return; yearBlob = b; if (yearUrl) URL.revokeObjectURL(yearUrl); yearUrl = URL.createObjectURL(b); document.getElementById('yearImg').src = yearUrl; b.arrayBuffer().then(x => { if (run === yearRun) yearPdf = jadiPdf(new Uint8Array(x), cv.width, cv.height); }); }, 'image/jpeg', 0.92);
-    }
-    let yearPdf = null;
-    // PDF satu halaman A4 yang memuat gambar JPG di tengah
-    function jadiPdf(jpg, w, t) {
-      const enc = new TextEncoder(), bagian = [], letak = [];
-      let pos = 0;
-      const tambah = x => { const b = typeof x === 'string' ? enc.encode(x) : x; bagian.push(b); pos += b.length; };
-      const objek = (n, x) => { letak[n] = pos; tambah(`${n} 0 obj\n${x}\nendobj\n`); };
-      const L = 841.89 * w / t, isi = `0.965 0.945 0.91 rg 0 0 595.28 841.89 re f q ${L.toFixed(2)} 0 0 841.89 ${((595.28 - L) / 2).toFixed(2)} 0 cm /G Do Q`;
-      tambah('%PDF-1.4\n');
-      objek(1, '<< /Type /Catalog /Pages 2 0 R >>');
-      objek(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-      objek(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /G 4 0 R >> >> /Contents 5 0 R >>');
-      letak[4] = pos;
-      tambah(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${t} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); tambah(jpg); tambah('\nendstream\nendobj\n');
-      objek(5, `<< /Length ${isi.length} >>\nstream\n${isi}\nendstream`);
-      const x = pos;
-      tambah(`xref\n0 6\n0000000000 65535 f \n${letak.slice(1).map(n => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
-      return new Blob(bagian, { type: 'application/pdf' });
-    }
-    async function yearPdfKeluar(bagi) {
-      if (!yearPdf) { showToast('PDF masih disiapkan. Coba sebentar lagi.'); return; }
-      const f = new File([yearPdf], yearName().replace('.jpg', '.pdf'), { type: 'application/pdf' });
-      if (bagi && navigator.canShare && navigator.canShare({ files: [f] })) {
-        try { await navigator.share({ files: [f], text: `Ramalan ${activeTaiSuiYear}-ku dari AstroQi. ${SITE_URL}` }); return; } catch (e) { if (e.name === 'AbortError') return; }
-      }
-      const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click();
-      setTimeout(() => URL.revokeObjectURL(u), 60000); showToast('PDF diunduh.');
+      // Kalau isinya terlalu panjang, saran cukup dua butir supaya kalender tetap terbaca
+      if (drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl) > 1920 - 110) drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl, 2);
+      cv.toBlob(b => { if (!b || run !== yearRun) return; yearBlob = b; if (yearUrl) URL.revokeObjectURL(yearUrl); yearUrl = URL.createObjectURL(b); document.getElementById('yearImg').src = yearUrl; }, 'image/jpeg', 0.92);
     }
     const yearName = () => `ramalan-${activeTaiSuiYear}-${slug(currentData.input.nama)}.jpg`;
     const shareYear = () => shareImage(yearBlob, yearName(), `Ramalan ${activeTaiSuiYear}-ku: ${lowerFirst(yearForecast(currentData, activeTaiSuiYear).judul)}. Lihat punyamu di`, downloadYear);
@@ -1580,7 +1609,7 @@
     });
     // Lukisan shio persegi 590 x 590 (potongan dari gambar pratinjau)
     const muatLukisan = nama => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `/lukis-${nama.toLowerCase()}.jpg`; });
-    function drawYear(ctx, f, nama, yr, shio, iShio, iEl) {
+    function drawYear(ctx, f, nama, yr, shio, iShio, iEl, n = 3) {
       const W = 1080, H = 1920, M = 72, ink = '#1F2421', warna = ELEMENT_SHEET[f.p.stem.element].warna, serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
       const lines = (t, w) => { const o = []; let l = ''; t.split(' ').forEach(k => { const n = l ? l + ' ' + k : k; if (ctx.measureText(n).width > w && l) { o.push(l); l = k; } else l = n; }); o.push(l); return o; };
       const text = (t, x, y, w, font, c, lh) => { ctx.font = font; ctx.fillStyle = c; lines(t, w).forEach(l => { ctx.fillText(l, x, y); y += lh; }); return y; };
@@ -1599,8 +1628,17 @@
         arr.forEach(t => { ctx.font = `700 28px ${sans}`; ctx.fillStyle = fg; ctx.fillText(tanda, M + 34, q); q = text(t, M + 78, q, w, `400 30px ${sans}`, ink, 42) + 12; });
         y += h + 24;
       };
-      blok('Lakukan', f.lakukan.slice(0, 3), '✓', '#DDE9E3', '#22503F'); blok('Hindari', f.hindari.slice(0, 3), '✕', '#F4DEDA', '#96322B');
-      ctx.font = `700 30px ${serif}`; ctx.fillStyle = '#22503F'; ctx.fillText('Bulan yang mendukung', M, y + 34); y = text(f.baik.join('   '), M, y + 80, W - 2 * M, `500 30px ${sans}`, ink, 42);
+      blok('Lakukan', f.lakukan.slice(0, n), '✓', '#DDE9E3', '#22503F'); blok('Hindari', f.hindari.slice(0, n), '✕', '#F4DEDA', '#96322B');
+      // Kalender 12 bulan: satu kotak untuk setiap bulan matahari Tionghoa
+      ctx.font = `700 32px ${serif}`; ctx.fillStyle = ink; ctx.fillText(`Kalender ${yr}`, M, y + 36);
+      ctx.font = `400 24px ${sans}`; ctx.fillStyle = '#5B645F'; ctx.textAlign = 'right'; ctx.fillText('Tiap bulan mulai sekitar tanggal 4 sampai 8', W - M, y + 35); ctx.textAlign = 'center';
+      const kol = 6, sela = 12, lk = (W - 2 * M - (kol - 1) * sela) / kol, tk = 100, atas = y + 62, WK = { dukung: ['#22503F', '#FBF9F5'], biasa: ['#EBE2CF', ink], hati: ['#96322B', '#FBF9F5'] };
+      f.kal.forEach((b, i) => {
+        const x = M + (i % kol) * (lk + sela), q = atas + Math.floor(i / kol) * (tk + sela), [bg, fg] = WK[b.tingkat];
+        ctx.fillStyle = bg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, q, lk, tk, 18); else ctx.rect(x, q, lk, tk); ctx.fill();
+        ctx.fillStyle = fg; ctx.font = `700 34px ${serif}`; ctx.fillText(b.mulai, x + lk / 2, q + 46); ctx.font = `600 20px ${sans}`; ctx.fillText(TANDA_BULAN[b.tingkat], x + lk / 2, q + 80);
+      });
+      ctx.textAlign = 'left'; y = atas + 2 * tk + sela;
       ctx.textAlign = 'center'; ctx.fillStyle = ink; ctx.font = `600 30px ${sans}`; ctx.fillText(`Lihat ramalan ${yr} milikmu di astroqi.vercel.app`, W / 2, H - 60); ctx.textAlign = 'left';
       return y;
     }
@@ -1669,6 +1707,8 @@
       tglCepat = iso; ingat('cepat', iso);
       const [y, m, d] = iso.split('-').map(Number); ingat('tgl', JSON.stringify({ y, m, d }));
       const p = getYearPillar(solarToLunar(y, m, d).year), h = p.branch.animal, el = p.stem.element, stem = getDayPillar(y, m, d).stem, hari = DAY_MASTER[stem.char], tai = getTaiSuiForYear(p.branch.id, 2027);
+      let kalCepat = [];
+      try { kalCepat = kalenderBulan(computeAstroQi('', '', iso, 'Jakarta'), 2027); } catch (_) {}
       const btn = 'inline-flex items-center justify-center text-center px-6 min-h-[52px] py-3 rounded-xl text-base font-semibold transition';
       const baris = (n, metode, judul, isi, tutup) => `
           <li class="grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-1 py-6 border-t border-gold/30">
@@ -1694,10 +1734,11 @@
           <ul class="mt-7 border-b border-gold/30">${baris(1, 'Shio', `${h} ${el}`, RASA[h][el][0])}${baris(2, 'Bazi', hari.nama, `Kekuatanmu ada pada ${hari.kekuatan}. Kamu paling bisa menjadi diri sendiri ketika mendapat ${hari.butuh}.`)}${baris(3, 'Tai Sui 2027', tai.relation.badge, tai.relation.desc)}${baris(4, 'Zi Wei Dou Shu', 'Menunggu jam lahirmu', 'Peta dua belas wilayah hidup: cinta, karya, rumah, sampai ketenangan batinmu.', true)}${baris(5, 'Wu Ge', 'Menunggu nama Hanzi', 'Makna di balik guratan namamu. Lewati saja kalau tidak punya.', true)}</ul>
           <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3"><button onclick="lanjutLengkap()" class="${btn} bg-jade text-ivory hover:bg-jade/90 shrink-0">Lengkapi peta diriku</button><p class="text-sm text-muted leading-relaxed">Tinggal nama dan kota lahir. Jam lahir dan nama Hanzi boleh kosong.</p></div>
         </div>
-        <div class="zen-card rounded-3xl p-6 sm:p-7 mt-14 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+        ${kalCepat.length ? `<div class="zen-card rounded-3xl p-6 sm:p-8 mt-14">${kalenderHtml(kalCepat, 2027)}<p class="text-sm text-muted mt-4 leading-relaxed">Dihitung dari tanggal lahir saja. Kota dan jam lahir di peta lengkap bisa menggeser bulan di sekitar pergantian musim. <a href="/ramalan-harian.html#${h.toLowerCase()}" class="underline underline-offset-4 text-jade font-medium">Lihat ramalan harian shio ${h}</a></p></div>` : ''}
+        <div class="zen-card rounded-3xl p-6 sm:p-7 ${kalCepat.length ? 'mt-6' : 'mt-14'} flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           <img id="cepatStoryImg" alt="Kartu Story: shio ${h} ${el} dan inti diri ${hari.nama}" class="rounded-2xl border border-gold/35 shrink-0" style="width:180px;aspect-ratio:9/16;background:#F6F1E8" />
           <div class="w-full"><h3 class="font-serif text-xl font-bold text-ink">Simpan untuk Story</h3><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar 9:16 berisi shio, inti dirimu, dan satu kalimat untukmu. Gambarnya dibuat di perangkatmu sendiri dan tidak dikirim ke mana pun. Tanggal lahirmu tidak ditulis di dalamnya.</p>
-          <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${canShareImage() ? `<button onclick="shareCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Bagikan ke Story</button><button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Simpan gambar</button>` : `<button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>`}</div></div>
+          <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${canShareImage() ? `<button onclick="shareCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Bagikan ke Story</button><button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Simpan gambar</button>` : `<button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>`}${tombolWA(`Aku shio ${h} ${el}, intiku ${hari.nama}. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`)}</div></div>
         </div>`;
       siapkanCepatStory({ h, el, stem, hari, tai });
     }

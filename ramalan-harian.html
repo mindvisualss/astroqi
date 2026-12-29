@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#FBF9F5" /><meta name="apple-mobile-web-app-title" content="AstroQi" />
 <meta property="og:type" content="website" /><meta property="og:site_name" content="AstroQi" /><meta property="og:locale" content="id_ID" />
 <meta property="og:url" content="https://astroqi.vercel.app/ramalan-harian.html" /><meta property="og:title" content="Ramalan Harian 12 Shio Hari Ini dan Besok | AstroQi" /><meta property="og:description" content="Ramalan harian shio Tikus sampai Babi untuk hari ini dan besok: kerja, asmara, uang, jam baik, dan warna pendukung. Diperbarui setiap hari, gratis." />
-<meta property="og:image" content="https://astroqi.vercel.app/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://astroqi.vercel.app/og-harian.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,500;0,700;1,500&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8&display=swap" />
 <style>*{box-sizing:border-box;margin:0}:root{--bg:#F4EFE6;--kartu:#FBF9F5;--ink:#1F2421;--redup:#5B645F;--garis:rgba(182,145,84,.35);--jade:#2E5E4E;--merah:#9C3A2E;--hj:#E2EBE6;--mr:#F5E1DE;--em:#F1E7D5;--han:#22394A}
@@ -47,6 +47,8 @@ noscript p{margin-top:1rem;padding:1rem;border-radius:1rem;background:var(--em)}
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.va('beforeSend', function (e) { return Object.assign({}, e, { url: e.url.split('#')[0] }); });
+    // Hitungan tombol berbagi tanpa data pribadi (halaman semu /bagikan/...)
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.tbl-wa'); if (a && window.va) window.va('pageview', { path: '/bagikan/wa-harian' }); }, true);
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>

@@ -943,7 +943,7 @@
       const nada = nilai >= 2 ? ['Mudah seirama', 'Banyak hal di antara kalian mengalir tanpa harus dipaksa. Jaga supaya yang mudah tidak dianggap biasa.'] : nilai >= 0 ? ['Saling melengkapi', 'Ada yang mudah di antara kalian, dan ada yang perlu dipelajari. Dari situlah kalian saling melengkapi.'] : ['Butuh banyak bicara', 'Kalian berbeda cara, bukan berbeda niat. Hubungan seperti ini bisa sangat dalam, asal perasaan diucapkan sebelum menumpuk.'];
       return { na, nb, ca: A.bazi.dayMaster.nama, cb: B.bazi.dayMaster.nama, ha: sa.char, hb: sb.char, ea: sa.element, eb: sb.element, nada, jenis: JENIS[jenis][0],
         aKeB: BOND[GOD_GROUP(tenGod(sa, sb))](esc(nb)), bKeA: BOND[GOD_GROUP(tenGod(sb, sa))](esc(na)), dekat, jaga: jaga.slice(0, 4), kebiasaan: JENIS[jenis][1],
-        shioA: za, shioB: zb };
+        shioA: za, shioB: zb, shioElA: A.shio.yearPillar.stem.element, shioElB: B.shio.yearPillar.stem.element };
     }
     const lowerFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
     let bondBlob = null, bondUrl = '', bondData = null, bondRun = 0;
@@ -997,27 +997,44 @@
       const B = computeAstroQi(v('bNamaB'), '', v('bTglB'), 'Jakarta Pusat', v('bJamB'));
       renderBond(readBond(A, B, v('bJenis')));
     }
-    function drawBond(ctx, c) {
-      const W = 1080, H = 1350, M = 72, serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
-      const wrap = (t, x, y, w, font, color, lh) => { ctx.font = font; ctx.fillStyle = color; let l = ''; t.split(' ').forEach(k => { const n = l ? l + ' ' + k : k; if (ctx.measureText(n).width > w && l) { ctx.fillText(l, x, y); y += lh; l = k; } else l = n; }); ctx.fillText(l, x, y); return y + lh; };
-      const fit = (t, w, s, min, wt, f) => { do { ctx.font = `${wt} ${s}px ${f}`; s -= 2; } while (ctx.measureText(t).width > w && s > min); };
-      ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H);
-      const top = 700;
-      [[c.ha, c.na, c.ca, c.ea, 0], [c.hb, c.nb, c.cb, c.eb, W / 2]].forEach(([h, n, d, el, x]) => {
-        ctx.fillStyle = ELEMENT_SHEET[el].warna; ctx.fillRect(x, 0, W / 2, top);
-        ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.font = `700 280px ${han}`; ctx.fillText(h, x + W / 4, 420);
-        ctx.fillStyle = '#FFFFFF'; fit(n, 440, 42, 24, 500, sans); ctx.fillText(n, x + W / 4, 540);
-        fit(d, 440, 50, 30, 700, serif); ctx.fillText(d, x + W / 4, 612);
+    // Kartu kecocokan 9:16, gaya sama dengan kartu Ramalan 2027: logo, dua lukisan shio, lalu isi utama
+    const tanpaHtml = t => String(t).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    function drawBond(ctx, c, iA, iB, n = 2, kebiasaan = true) {
+      const W = 1080, H = 1920, M = 72, ink = '#1F2421', serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif';
+      const lines = (t, w) => { const o = []; let l = ''; t.split(' ').forEach(k => { const m = l ? l + ' ' + k : k; if (ctx.measureText(m).width > w && l) { o.push(l); l = k; } else l = m; }); o.push(l); return o; };
+      const text = (t, x, y, w, font, col, lh) => { ctx.font = font; ctx.fillStyle = col; lines(t, w).forEach(l => { ctx.fillText(l, x, y); y += lh; }); return y; };
+      const kotak = (x, y, w, h, r, col) => { ctx.fillStyle = col; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
+      ctx.textAlign = 'left'; ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H);
+      gambarLogo(ctx, M, 36, 76); ctx.fillStyle = ink; ctx.font = `700 40px ${serif}`; ctx.fillText('AstroQi', M + 94, 88);
+      ctx.textAlign = 'right'; ctx.font = `500 28px ${sans}`; ctx.fillStyle = '#5B645F'; ctx.fillText(`Kecocokan ${c.jenis.toLowerCase()}`, W - M, 86);
+      // Dua lukisan shio berdampingan, nama di bawahnya
+      [[iA, c.na, c.shioA, c.shioElA, c.ca, W / 4], [iB, c.nb, c.shioB, c.shioElB, c.cb, 3 * W / 4]].forEach(([img, nama, z, el, inti, cx]) => {
+        if (img) ctx.drawImage(img, 0, 0, 590, 590, cx - 230, 130, 460, 460);
+        ctx.textAlign = 'center'; let u = 42; do { ctx.font = `600 ${u}px ${sans}`; u -= 2; } while (ctx.measureText(nama).width > 440 && u > 24);
+        ctx.fillStyle = ink; ctx.fillText(nama, cx, 644);
+        ctx.font = `600 30px ${sans}`; ctx.fillStyle = el ? ELEMENT_SHEET[el].warna : ink; ctx.fillText(z ? `${z.animal}${el ? ' ' + el : ''}` : '', cx, 690);
+        ctx.font = `400 26px ${sans}`; ctx.fillStyle = '#5B645F'; ctx.fillText(`Inti dirimu: ${inti}`, cx, 730);
       });
-      if (c.ea === c.eb) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(W / 2 - 1, 130, 2, 510); }
-      ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88);
-      ctx.textAlign = 'right'; ctx.font = `500 28px ${sans}`; ctx.fillText(c.jenis, W - M, 86);
-      ctx.textAlign = 'center'; ctx.fillStyle = '#1F2421'; ctx.font = `700 84px ${serif}`; ctx.fillText(c.nada[0], W / 2, 838);
-      let y = wrap(c.nada[1], W / 2, 920, 860, `500 38px ${serif}`, '#1F2421', 56);
-      ctx.fillStyle = '#C9B48A'; ctx.fillRect(W / 2 - 40, y + 4, 80, 3);
-      y = wrap(c.kebiasaan, W / 2, y + 74, 820, `400 32px ${sans}`, '#3F4743', 46);
-      ctx.fillStyle = '#1F2421'; ctx.font = `600 30px ${sans}`; ctx.fillText('Cek kecocokan kalian di astroqi.vercel.app', W / 2, H - 60);
+      ctx.fillStyle = '#A63A32'; ctx.beginPath(); ctx.arc(W / 2, 360, 30, 0, 7); ctx.fill();
+      ctx.fillStyle = '#FBF9F5'; ctx.font = `700 34px ${serif}`; ctx.fillText('&', W / 2, 372);
+      ctx.fillStyle = '#D9CDB6'; ctx.fillRect(M, 772, W - 2 * M, 2);
+      let s = 76; do { ctx.font = `700 ${s}px ${serif}`; s -= 2; } while (ctx.measureText(c.nada[0]).width > W - 2 * M && s > 40);
+      ctx.fillStyle = '#22503F'; ctx.fillText(c.nada[0], W / 2, 868);
+      let y = text(c.nada[1], W / 2, 932, W - 2 * M - 40, `400 32px ${sans}`, ink, 47) + 18;
       ctx.textAlign = 'left';
+      const blok = (judul, arr, tanda, bg, fg) => {
+        ctx.font = `400 30px ${sans}`; const w = W - 2 * M - 112, h = arr.reduce((a, t) => a + lines(t, w).length * 42 + 12, 0) + 96;
+        kotak(M, y, W - 2 * M, h, 24, bg);
+        ctx.font = `700 38px ${serif}`; ctx.fillStyle = fg; ctx.fillText(judul, M + 34, y + 58); let q = y + 108;
+        arr.forEach(t => { if (tanda) { ctx.font = `700 28px ${sans}`; ctx.fillStyle = fg; ctx.fillText(tanda, M + 34, q); } q = text(t, M + (tanda ? 78 : 34), q, tanda ? w : w + 44, `400 30px ${sans}`, ink, 42) + 12; });
+        y += h + 24;
+      };
+      blok('Yang mendekatkan', c.dekat.slice(0, n).map(tanpaHtml), '✓', '#DDE9E3', '#22503F');
+      blok('Yang perlu dijaga', c.jaga.slice(0, n).map(tanpaHtml), '✕', '#F4DEDA', '#96322B');
+      if (kebiasaan) blok('Kebiasaan kecil untuk kalian', [c.kebiasaan], '', '#EBE2CF', ink);
+      ctx.textAlign = 'center'; ctx.fillStyle = ink; ctx.font = `600 30px ${sans}`; ctx.fillText('Cek kecocokan kalian di astroqi.vercel.app', W / 2, H - 60);
+      ctx.textAlign = 'left';
+      return y;
     }
     async function renderBond(c) {
       bondData = c; bondBlob = null;
@@ -1040,7 +1057,7 @@
               <p class="text-xs text-muted leading-relaxed">Bagan hanya menunjukkan kecenderungan. Cara kalian saling memperlakukan jauh lebih menentukan.</p>
             </div>
             <div class="w-full lg:w-72 shrink-0 space-y-3 mx-auto" style="max-width:360px">
-              <img id="bondImg" alt="Kartu kecocokan ${esc(c.na)} dan ${esc(c.nb)}: ${c.nada[0]}" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:1080/1350;background:#F6F1E8" />
+              <img id="bondImg" alt="Kartu kecocokan ${esc(c.na)} dan ${esc(c.nb)}: ${c.nada[0]}" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:1080/1920;background:#F6F1E8" />
               ${share ? `<button onclick="shareBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold bg-jade text-ivory hover:bg-jade/90 transition">${bondMode === 'terima' ? 'Kirim hasilnya ke ' + esc(c.nb) : 'Bagikan'}</button>` : ''}
               <button onclick="downloadBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold transition ${share ? 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft' : 'bg-jade text-ivory hover:bg-jade/90'}">Unduh gambar</button>
               ${tombolWA(bondMode === 'terima' ? `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi sudah keluar: ${lowerFirst(c.nada[0])}. Mau cek kecocokan dengan orang lain? ${SITE_URL}#kecocokan` : `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi: ${lowerFirst(c.nada[0])}. Cek kecocokanmu dengan dia: ${SITE_URL}#kecocokan`, bondMode === 'terima' ? 'Kirim hasilnya lewat WhatsApp' : 'Kirim ke WhatsApp', 'w-full', 'bond')}
@@ -1051,15 +1068,18 @@
         ${bondMode === 'terima' ? `<div class="rounded-3xl p-6 sm:p-8 mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5" style="background:#2E5E4E"><p class="font-serif text-xl font-bold max-w-xl" style="color:#FBF9F5;line-height:1.45">Kamu baru melihat kalian berdua. Bagaimana dengan dirimu sendiri?</p><div class="flex flex-col sm:flex-row gap-3 shrink-0"><button onclick="giliranku()" class="px-6 min-h-[48px] rounded-xl font-semibold text-base transition hover:opacity-90" style="background:#FBF9F5;color:#1F4538">Lihat hasilku</button><button onclick="ajakLagi()" class="px-6 min-h-[48px] rounded-xl font-semibold text-base transition hover:opacity-90" style="border:1px solid rgba(251,249,245,.55);color:#FBF9F5">Ajak orang lain</button></div></div>` : ''}`;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       await loadFonts(JSON.stringify(c), c.ha + c.hb);
-      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+      const [iA, iB] = await Promise.all([muatLukisan(c.shioA.animal), muatLukisan(c.shioB.animal)]);
+      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
       const ctx = cv.getContext('2d');
       if (!ctx || run !== bondRun) return;
-      drawBond(ctx, c);
-      cv.toBlob(b => { if (!b || run !== bondRun) return; bondBlob = b; if (bondUrl) URL.revokeObjectURL(bondUrl); bondUrl = URL.createObjectURL(b); document.getElementById('bondImg').src = bondUrl; }, 'image/png');
+      // Kalau isinya panjang, cukup satu butir per kotak supaya tetap muat 9:16
+      if (drawBond(ctx, c, iA, iB) > 1920 - 105 && drawBond(ctx, c, iA, iB, 1) > 1920 - 105) drawBond(ctx, c, iA, iB, 1, false);
+      cv.toBlob(b => { if (!b || run !== bondRun) return; bondBlob = b; if (bondUrl) URL.revokeObjectURL(bondUrl); bondUrl = URL.createObjectURL(b); document.getElementById('bondImg').src = bondUrl; }, 'image/jpeg', 0.92);
     }
     const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'astroqi';
-    const shareBond = () => shareImage(bondBlob, `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png`, `Kecocokan kami: ${bondData.nada[0]}. Coba punya kalian di`, downloadBond);
-    function downloadBond() { saveImage(bondBlob, bondUrl, `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png`); }
+    const bondName = () => `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.jpg`;
+    const shareBond = () => shareImage(bondBlob, bondName(), `Kecocokan kami: ${bondData.nada[0]}. Coba punya kalian di`, downloadBond);
+    function downloadBond() { saveImage(bondBlob, bondUrl, bondName()); }
 
     // ===== Alat bersama untuk gambar =====
     const canShareImage = () => !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }));
@@ -1070,11 +1090,13 @@
     }
     async function shareImage(blob, name, text, fallback) {
       if (!blob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      hitung('bagikan-' + jenisGambar(name));
       try { await navigator.share({ files: [new File([blob], name, { type: blob.type || 'image/png' })], text: `${text} ${SITE_URL}` }); }
       catch (e) { if (e.name !== 'AbortError') fallback(); }
     }
     function saveImage(blob, url, name) {
       if (!blob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      hitung('simpan-' + jenisGambar(name));
       const a = document.createElement('a'); a.href = url; a.download = name; a.click();
       showToast('Gambar diunduh.');
     }
@@ -1117,11 +1139,18 @@
     // gambar: kunci WA_GAMBAR. Di HP yang bisa membagikan file, tombol mengirim gambar ringkasan beserta teks dan link.
     // Peta lengkap memakai kartu Ramalan 2027 (ada Lakukan, Hindari, dan kalender); hasil singkat memakai kartu shio karena belum ada nama dan kota.
     const tombolWA = (t, label = 'Kirim ke WhatsApp', kelas = '', gambar = '') => `<a href="${esc(linkWA(t))}" target="_blank" rel="noopener" class="tbl-wa ${kelas}"${gambar ? ` data-gambar="${gambar}" data-teks="${esc(t)}" onclick="kirimWA(event)"` : ''}>${IKON_WA}<span>${label}</span></a>`;
+    // Hitungan berbagi tanpa data pribadi: dicatat sebagai halaman semu /bagikan/... di Vercel Web Analytics
+    const hitung = k => { try { if (window.va) window.va('pageview', { path: '/bagikan/' + k }); } catch (_) {} };
+    const jenisGambar = n => /^ramalan-\d/.test(n) ? 'ramalan' : /^kecocokan/.test(n) ? 'kecocokan' : /^astroqi-shio/.test(n) ? 'shio' : 'ringkasan';
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a.tbl-wa, [data-hitung]');
+      if (a) hitung(a.dataset.hitung || 'wa-' + (a.dataset.gambar || 'teks'));
+    }, true);
     const WA_GAMBAR = {
       cepat: () => [cepatBlob, cepatNama()],
       tahun: () => [yearBlob, yearName()],
       lembar: () => [yearBlob, yearName()],
-      bond: () => [bondBlob, bondData ? `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png` : 'kecocokan.png']
+      bond: () => [bondBlob, bondData ? bondName() : 'kecocokan.jpg']
     };
     // Hanya di layar sentuh: di laptop tombol tetap membuka WhatsApp Web dengan teks dan link
     const bisaKirimGambar = () => canShareImage() && matchMedia('(pointer: coarse)').matches;
@@ -1248,7 +1277,7 @@
         </div>
         <div class="no-print zen-card rounded-3xl p-6 sm:p-7 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div><h3 class="font-serif text-xl font-bold text-ink">Bagaimana denganmu dan dia?</h3><p class="text-sm text-muted mt-1.5 leading-relaxed">Bagianmu sudah terisi. Kirim linknya, dia tinggal mengisi tanggal lahirnya.</p></div>
-          <button onclick="openBond()" class="shrink-0 px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Ajak dia</button>
+          <button onclick="openBond()" data-hitung="ajak-dia" class="shrink-0 px-5 py-3 rounded-xl bg-jade text-ivory text-sm font-semibold hover:bg-jade/90 transition">Ajak dia</button>
         </div>
         <details class="zen-card rounded-2xl p-5 mt-6 text-sm">
           <summary class="font-semibold text-ink cursor-pointer">Dari mana hasil ini berasal?</summary>
@@ -1775,7 +1804,7 @@
             <p class="font-serif text-lg sm:text-xl text-ink mt-5" style="line-height:1.75;text-wrap:pretty">${hari.inti} ${hari.sembunyi}</p>
             <div class="flex flex-col sm:flex-row gap-3 mt-7">
               <button onclick="lanjutLengkap()" class="${btn} bg-jade text-ivory hover:bg-jade/90">Buka peta lengkapku</button>
-              <button onclick="openBond()" class="${btn} border border-gold/50 bg-ivory text-ink hover:bg-gold-soft">Ajak dia cek kecocokan</button>
+              <button onclick="openBond()" data-hitung="ajak-dia" class="${btn} border border-gold/50 bg-ivory text-ink hover:bg-gold-soft">Ajak dia cek kecocokan</button>
             </div>
           </div>
         </div>
@@ -1920,9 +1949,9 @@
           <p class="text-base text-muted mt-2 leading-relaxed">Kirim ke dia. Begitu dia mengisi tanggal lahirnya, kecocokan kalian langsung terbuka di layarnya. Minta dia membagikan hasilnya kepadamu.</p>
           <div class="p-5 rounded-2xl bg-jade-soft mt-5"><p class="text-base text-ink leading-relaxed">${pesanAjak()}</p><p class="text-sm text-jade mt-2 break-all">${esc(linkAjak)}</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-${navigator.share ? 3 : 2} gap-3 mt-5">
-            <a href="https://wa.me/?text=${encodeURIComponent(`${pesanAjak()} ${linkAjak}`)}" target="_blank" rel="noopener" class="${btn} bg-jade text-ivory hover:bg-jade/90">Kirim lewat WhatsApp</a>
-            ${navigator.share ? `<button type="button" onclick="bagikanAjak()" class="${btn} ${dua}">Aplikasi lain</button>` : ''}
-            <button type="button" onclick="salinAjak()" class="${btn} ${dua}">Salin link</button>
+            <a href="https://wa.me/?text=${encodeURIComponent(`${pesanAjak()} ${linkAjak}`)}" target="_blank" rel="noopener" data-hitung="link-ajakan-wa" class="${btn} bg-jade text-ivory hover:bg-jade/90">Kirim lewat WhatsApp</a>
+            ${navigator.share ? `<button type="button" onclick="bagikanAjak()" data-hitung="link-ajakan-lain" class="${btn} ${dua}">Aplikasi lain</button>` : ''}
+            <button type="button" onclick="salinAjak()" data-hitung="link-ajakan-salin" class="${btn} ${dua}">Salin link</button>
           </div>
         </div>`;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -47,6 +47,8 @@ form.cari{margin-top:1.6rem;max-width:34rem}.cari label,.lb{display:block;font-w
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.va('beforeSend', function (e) { return Object.assign({}, e, { url: e.url.split('#')[0] }); });
+    // Hitungan tombol berbagi tanpa data pribadi (halaman semu /bagikan/...)
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.tbl-wa'); if (a && window.va) window.va('pageview', { path: '/bagikan/wa-ramalan-shio' }); }, true);
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -190,6 +192,7 @@ form.cari{margin-top:1.6rem;max-width:34rem}.cari label,.lb{display:block;font-w
   function simpan() {
     if (!berkas) { kabar('Gambarnya masih disiapkan. Coba sebentar lagi.'); return; }
     var a = document.createElement('a'), u = URL.createObjectURL(berkas);
+    if (window.va) window.va('pageview', { path: '/bagikan/simpan-ramalan-shio' });
     a.href = u; a.download = berkas.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
     kabar('Gambar tersimpan di folder unduhan.');

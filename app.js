@@ -722,7 +722,7 @@
     function runQuickSampleUser() {
       const sample = { nama: 'Budi Santoso', hanzi: '陳明華', tanggal: '1994-05-18', jam: '08:30', gender: 'pria', tempat: 'Jakarta Utara' };
       renderDashboard(computeAstroQi(sample.nama, sample.hanzi, sample.tanggal, sample.tempat, sample.jam, '', sample.gender), true);
-      activateTab('shio');
+      activateTab('ringkasan');
       showToast('Ini contoh hasil untuk Budi Santoso.');
     }
 
@@ -1043,7 +1043,7 @@
               <img id="bondImg" alt="Kartu kecocokan ${esc(c.na)} dan ${esc(c.nb)}: ${c.nada[0]}" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:1080/1350;background:#F6F1E8" />
               ${share ? `<button onclick="shareBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold bg-jade text-ivory hover:bg-jade/90 transition">${bondMode === 'terima' ? 'Kirim hasilnya ke ' + esc(c.nb) : 'Bagikan'}</button>` : ''}
               <button onclick="downloadBond()" class="w-full px-5 py-3 rounded-xl text-sm font-semibold transition ${share ? 'border border-gold/40 bg-ivory text-ink hover:bg-gold-soft' : 'bg-jade text-ivory hover:bg-jade/90'}">Unduh gambar</button>
-              ${tombolWA(bondMode === 'terima' ? `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi sudah keluar: ${lowerFirst(c.nada[0])}. Mau cek kecocokan dengan orang lain? ${SITE_URL}#kecocokan` : `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi: ${lowerFirst(c.nada[0])}. Cek kecocokanmu dengan dia: ${SITE_URL}#kecocokan`, bondMode === 'terima' ? 'Kirim hasilnya lewat WhatsApp' : 'Kirim ke WhatsApp', 'w-full')}
+              ${tombolWA(bondMode === 'terima' ? `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi sudah keluar: ${lowerFirst(c.nada[0])}. Mau cek kecocokan dengan orang lain? ${SITE_URL}#kecocokan` : `Hasil kecocokan ${c.na} dan ${c.nb} di AstroQi: ${lowerFirst(c.nada[0])}. Cek kecocokanmu dengan dia: ${SITE_URL}#kecocokan`, bondMode === 'terima' ? 'Kirim hasilnya lewat WhatsApp' : 'Kirim ke WhatsApp', 'w-full', 'bond')}
               ${bondMode === 'terima' ? `<p class="text-sm text-muted leading-relaxed">${esc(c.nb)} belum melihat hasil ini. Kirimkan gambarnya supaya kalian bisa membahasnya bersama.</p>` : ''}
             </div>
           </div>
@@ -1114,7 +1114,31 @@
     // Tombol WhatsApp: pesan siap kirim lewat wa.me (HP membuka aplikasi, laptop membuka WhatsApp Web). Tanggal lahir tidak pernah ditulis
     const IKON_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
     const linkWA = t => `https://wa.me/?text=${encodeURIComponent(t)}`;
-    const tombolWA = (t, label = 'Kirim ke WhatsApp', kelas = '') => `<a href="${esc(linkWA(t))}" target="_blank" rel="noopener" class="tbl-wa ${kelas}">${IKON_WA}<span>${label}</span></a>`;
+    // gambar: kunci WA_GAMBAR. Di HP yang bisa membagikan file, tombol mengirim gambar ringkasan beserta teks dan link.
+    // Peta lengkap memakai kartu Ramalan 2027 (ada Lakukan, Hindari, dan kalender); hasil singkat memakai kartu shio karena belum ada nama dan kota.
+    const tombolWA = (t, label = 'Kirim ke WhatsApp', kelas = '', gambar = '') => `<a href="${esc(linkWA(t))}" target="_blank" rel="noopener" class="tbl-wa ${kelas}"${gambar ? ` data-gambar="${gambar}" data-teks="${esc(t)}" onclick="kirimWA(event)"` : ''}>${IKON_WA}<span>${label}</span></a>`;
+    const WA_GAMBAR = {
+      cepat: () => [cepatBlob, cepatNama()],
+      tahun: () => [yearBlob, yearName()],
+      lembar: () => [yearBlob, yearName()],
+      bond: () => [bondBlob, bondData ? `kecocokan-${slug(bondData.na)}-${slug(bondData.nb)}.png` : 'kecocokan.png']
+    };
+    // Hanya di layar sentuh: di laptop tombol tetap membuka WhatsApp Web dengan teks dan link
+    const bisaKirimGambar = () => canShareImage() && matchMedia('(pointer: coarse)').matches;
+    function kirimWA(ev) {
+      const a = ev.currentTarget, ambil = WA_GAMBAR[a.dataset.gambar];
+      if (!ambil || !bisaKirimGambar()) return;
+      const [blob, nama] = ambil();
+      ev.preventDefault();
+      if (!blob) { showToast('Gambar masih disiapkan. Coba sebentar lagi.'); return; }
+      const teks = a.dataset.teks, file = new File([blob], nama, { type: blob.type || 'image/jpeg' });
+      // Cadangan: sebagian aplikasi hanya mengambil gambarnya, jadi teks dan link ikut disalin
+      try { if (navigator.clipboard) navigator.clipboard.writeText(teks).catch(() => {}); } catch (_) {}
+      navigator.share({ files: [file], text: teks }).then(() => showToast('Kalau teksnya tidak ikut, tempel saja. Teks dan link sudah disalin.'), e => {
+        if (e && e.name === 'AbortError') return;
+        if (!window.open(a.href, '_blank', 'noopener')) location.href = a.href;
+      });
+    }
     let sheetBlob = null, sheetUrl = '', sheetRun = 0;
 
     function sheetContent(data) {
@@ -1212,13 +1236,13 @@
       document.getElementById('isiRingkasan').innerHTML = `
         <div class="zen-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center lg:items-start justify-center">
-            <img id="sheetImg" alt="Lembar ringkasan peta dirimu" class="w-full rounded-2xl border border-gold/35" style="max-width:420px;aspect-ratio:9/16;background:#F6F1E8;object-fit:contain" />
+            <div class="w-full" style="max-width:420px"><img id="sheetImg" onclick="bukaKartu()" alt="Lembar ringkasan peta dirimu" class="w-full rounded-2xl border border-gold/35" style="aspect-ratio:9/16;background:#F6F1E8;object-fit:contain;cursor:zoom-in" /><p class="no-print text-xs text-muted text-center mt-2"><button type="button" onclick="bukaKartu()" class="underline underline-offset-4 px-2 min-h-[44px]">Ketuk kartu untuk memperbesar</button></p></div>
             <div class="no-print w-full lg:w-72 space-y-4">
               <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ringkasanmu dalam 1 lembar</h3>
               <p class="text-sm text-muted mt-2 leading-relaxed">Tanggal lahirmu tidak dicantumkan.</p></div>
-              ${canShare ? `<button onclick="shareSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Bagikan</button>
-              <p class="text-center"><button onclick="downloadSheet()" class="text-sm font-medium text-jade underline underline-offset-4 px-3 min-h-[44px]">Simpan gambar</button></p>` : `<button onclick="downloadSheet()" class="${btn} ${primary} w-full" style="min-height:52px">Unduh gambar</button>`}
-              ${tombolWA(`Aku ${data.bazi.dayMaster.nama} menurut AstroQi. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`, 'Kirim ke WhatsApp', 'w-full')}
+              ${canShare ? `<button onclick="shareYear()" class="${btn} ${primary} w-full" style="min-height:52px">Bagikan</button>
+              <p class="text-center"><button onclick="downloadYear()" class="text-sm font-medium text-jade underline underline-offset-4 px-3 min-h-[44px]">Simpan gambar</button></p>` : `<button onclick="downloadYear()" class="${btn} ${primary} w-full" style="min-height:52px">Unduh gambar</button>`}
+              ${tombolWA(`Aku ${data.bazi.dayMaster.nama} menurut AstroQi. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`, 'Kirim ke WhatsApp', 'w-full', 'lembar')}
             </div>
           </div>
         </div>
@@ -1238,19 +1262,31 @@
         </details>`;
       const img = document.getElementById('sheetImg');
       img.alt = `Ringkasan ${c.nama}: ${c.citra}. ${c.fakta.map(f => f.join(' ')).join(', ')}. Lakukan: ${c.lakukan.join(' ')} Hindari: ${c.hindari.join(' ')}`;
-      await loadFonts(JSON.stringify(c), c.hanzi);
-      const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
-      if (!ctx || run !== sheetRun) return;
-      cv.width = 1080; cv.height = 1920;
-      const H = Math.max(1920, Math.ceil(drawSheet(ctx, c, 1920)));
-      if (H !== 1920) { cv.height = H; drawSheet(ctx, c, H); }
-      cv.toBlob(blob => {
-        if (!blob || run !== sheetRun) return;
-        sheetBlob = blob;
-        if (sheetUrl) URL.revokeObjectURL(sheetUrl);
-        sheetUrl = URL.createObjectURL(blob);
-        img.style.aspectRatio = `1080/${H}`; img.src = sheetUrl;
-      }, 'image/png');
+      // Gambarnya kartu ramalan tahun yang sama dengan tab Ramalan, WhatsApp, dan Story; dipasang saat kartu itu selesai digambar
+      if (yearBlob && yearUrl) img.src = yearUrl;
+    }
+
+    // Kartu ringkasan bisa diketuk untuk dibaca penuh layar di HP
+    function bukaKartu() {
+      const src = document.getElementById('sheetImg')?.src;
+      if (!src) return;
+      const w = document.createElement('div');
+      w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Kartu ringkasan');
+      w.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(16,21,19,.92);overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 24px';
+      w.innerHTML = `<button type="button" aria-label="Tutup" style="position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:9999px;background:#FBF9F5;color:#1F2421;font-size:26px;line-height:44px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)">&times;</button><p style="color:#E9E2D3;font-size:13px;text-align:center;margin:0 0 10px">Ketuk gambar untuk memperbesar, ketuk lagi untuk kembali</p><img src="${src}" alt="${esc(document.getElementById('sheetImg').alt)}" style="display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:16px">`;
+      const tutup = () => { w.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc_); };
+      const esc_ = e => { if (e.key === 'Escape') tutup(); };
+      // Ketuk gambar untuk zoom dua kali lipat di titik yang diketuk, ketuk lagi untuk kembali
+      const gb = w.querySelector('img');
+      gb.style.cursor = 'zoom-in';
+      gb.addEventListener('click', e => {
+        const r = gb.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, besar = gb.dataset.besar !== '1';
+        gb.dataset.besar = besar ? '1' : ''; gb.style.width = besar ? '200%' : '100%'; gb.style.maxWidth = besar ? 'none' : '720px'; gb.style.cursor = besar ? 'zoom-out' : 'zoom-in';
+        if (besar) { w.scrollLeft = gb.offsetLeft + fx * gb.offsetWidth - w.clientWidth / 2; w.scrollTop = gb.offsetTop + fy * gb.offsetHeight - w.clientHeight / 2; }
+      });
+      w.addEventListener('click', e => { if (e.target === w || e.target.tagName === 'BUTTON') tutup(); });
+      document.addEventListener('keydown', esc_);
+      document.body.style.overflow = 'hidden'; document.body.appendChild(w); w.querySelector('button').focus();
     }
 
     // Contoh lembar di halaman depan, digambar dengan mesin yang sama.
@@ -1559,7 +1595,7 @@
       const btn = y => `<button onclick="switchTaiSuiYear(${y})" class="px-4 py-2.5 text-sm font-medium transition ${yr === y ? 'bg-jade text-ivory' : 'bg-ivory text-ink hover:bg-parchment'}">${y}</button>`;
       const list = (arr, m, c) => arr.map(t => `<li class="flex gap-3"><span class="${c} font-bold shrink-0" aria-hidden="true">${m}</span><span>${t}</span></li>`).join('');
       const box = (cls, t, area, isi) => `<div class="p-5 rounded-2xl border ${cls}"><div class="text-sm text-ink">${t}</div><div class="font-serif text-base font-bold text-ink mt-1">${area}</div><p class="text-sm text-ink mt-1.5 leading-relaxed">${isi}</p></div>`;
-      document.getElementById('panel-taisui').innerHTML = `
+      document.getElementById('isiTaisui').innerHTML = `
         <div class="zen-card rounded-3xl p-6 sm:p-8 space-y-7">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="max-w-2xl"><h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink" style="text-wrap:balance">Ramalan ${yr}: ${lowerFirst(f.judul)}</h3>
@@ -1582,19 +1618,21 @@
         </div>
         <div class="no-print zen-card rounded-3xl p-6 sm:p-7 mt-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           <img id="yearImg" alt="Kartu ramalan ${yr} untuk ${esc(data.input.nama)}" class="rounded-2xl border border-gold/35 shrink-0" style="width:200px;aspect-ratio:1080/1920;background:#F6F1E8" />
-          <div class="w-full"><h4 class="font-serif text-xl font-bold text-ink">Simpan ramalan ${yr} milikmu</h4><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar berisi tema tahunmu, yang perlu dilakukan, yang perlu dihindari, dan kalender 12 bulanmu.</p>
-          <div class="flex flex-wrap gap-2.5 mt-4"><button onclick="downloadYear()" class="px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>${share ? `<button onclick="shareYear()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Bagikan</button>` : ''}${tombolWA(`Ramalan ${yr}-ku di AstroQi: ${lowerFirst(f.judul)}. Bulan paling mendukung buatku ${f.terbaik.replace(' – ', ' sampai ')}. Lihat punyamu, cukup isi tanggal lahir: ${SITE_URL}`)}</div></div>
+          <div class="w-full"><h4 class="font-serif text-xl font-bold text-ink">Simpan ramalan ${yr} milikmu</h4><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar berisi tema tahunmu, yang perlu dilakukan, yang perlu dihindari, dan ringkasan dirimu.</p>
+          <div class="flex flex-wrap gap-2.5 mt-4"><button onclick="downloadYear()" class="px-6 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>${share ? `<button onclick="shareYear()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Bagikan</button>` : ''}${tombolWA(`Ramalan ${yr}-ku di AstroQi: ${lowerFirst(f.judul)}. Bulan paling mendukung buatku ${f.terbaik.replace(' – ', ' sampai ')}. Lihat punyamu, cukup isi tanggal lahir: ${SITE_URL}`, 'Kirim ke WhatsApp', '', 'tahun')}</div></div>
         </div>`;
       document.getElementById('yearMore').addEventListener('toggle', e => { if (!lebar.matches) ramalanTerbuka = e.target.open; });
-      await loadFonts(JSON.stringify([f.judul, f.teks, f.lakukan, f.hindari, data.input.nama, '0123456789']), f.p.branch.char);
+      const ring = sheetContent(data), dukung = f.kal.filter(b => b.tingkat === 'dukung').map(b => b.mulai);
+      const fakta = [['Inti dirimu', ring.citra], ring.fakta[1], ring.fakta[2], dukung.length ? ['Bulan mendukung', dukung.slice(0, 4).join(', ')] : [`Tahun ${yr}`, ring.fakta[3][1]]];
+      await loadFonts(JSON.stringify([f.judul, f.teks, f.lakukan, f.hindari, data.input.nama, fakta, '0123456789']), f.p.branch.char);
       const sp = data.shio.yearPillar, latar = ELEMENT_SHEET[sp.stem.element].warna;
       const [iShio, iEl] = await Promise.all([muatLukisan(sp.branch.animal), muatLambang(sp.stem.element, latar)]);
       const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
       const ctx = cv.getContext('2d');
       if (!ctx || run !== yearRun) return;
-      // Kalau isinya terlalu panjang, saran cukup dua butir supaya kalender tetap terbaca
-      if (drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl) > 1920 - 110) drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl, 2);
-      cv.toBlob(b => { if (!b || run !== yearRun) return; yearBlob = b; if (yearUrl) URL.revokeObjectURL(yearUrl); yearUrl = URL.createObjectURL(b); document.getElementById('yearImg').src = yearUrl; }, 'image/jpeg', 0.92);
+      // Kalau isinya terlalu panjang, saran cukup dua butir supaya ringkasan tetap terbaca
+      if (drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl, fakta) > 1920 - 105) drawYear(ctx, f, data.input.nama, yr, `${sp.branch.animal} ${sp.stem.element}`, iShio, iEl, fakta, 2);
+      cv.toBlob(b => { if (!b || run !== yearRun) return; yearBlob = b; if (yearUrl) URL.revokeObjectURL(yearUrl); yearUrl = URL.createObjectURL(b); document.getElementById('yearImg').src = yearUrl; const lembar = document.getElementById('sheetImg'); if (lembar) lembar.src = yearUrl; }, 'image/jpeg', 0.92);
     }
     const yearName = () => `ramalan-${activeTaiSuiYear}-${slug(currentData.input.nama)}.jpg`;
     const shareYear = () => shareImage(yearBlob, yearName(), `Ramalan ${activeTaiSuiYear}-ku: ${lowerFirst(yearForecast(currentData, activeTaiSuiYear).judul)}. Lihat punyamu di`, downloadYear);
@@ -1609,14 +1647,25 @@
     });
     // Lukisan shio persegi 590 x 590 (potongan dari gambar pratinjau)
     const muatLukisan = nama => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `/lukis-${nama.toLowerCase()}.jpg`; });
-    function drawYear(ctx, f, nama, yr, shio, iShio, iEl, n = 3) {
+    // Logo AstroQi (kotak gelap dengan bintang emas), sama dengan logo di kepala situs
+    function gambarLogo(ctx, x, y, s) {
+      const g = ctx.createLinearGradient(x, y, x + s, y + s); g.addColorStop(0, '#1A221F'); g.addColorStop(1, '#101513');
+      ctx.save(); ctx.fillStyle = g; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, s, s, s * 0.25); else ctx.rect(x, y, s, s); ctx.fill();
+      ctx.strokeStyle = 'rgba(212,175,106,0.45)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.translate(x + s * 0.2, y + s * 0.2); ctx.scale(s * 0.6 / 24, s * 0.6 / 24); ctx.strokeStyle = '#D4AF6A'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
+      ctx.globalAlpha = 0.65; ctx.beginPath(); ctx.arc(12, 12, 9.5, 0, 7); ctx.stroke();
+      ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(12, 12, 5.5, 0, 7); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = '#D4AF6A'; ctx.beginPath(); ctx.moveTo(12, 2.5); [[13.6, 9.4], [20.5, 12], [13.6, 14.6], [12, 21.5], [10.4, 14.6], [3.5, 12], [10.4, 9.4]].forEach(([a, b]) => ctx.lineTo(a, b)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    function drawYear(ctx, f, nama, yr, shio, iShio, iEl, fakta, n = 3) {
       const W = 1080, H = 1920, M = 72, ink = '#1F2421', warna = ELEMENT_SHEET[f.p.stem.element].warna, serif = '"Noto Serif", Georgia, serif', sans = '"Inter", system-ui, sans-serif', han = '"Noto Serif SC", "Songti SC", serif';
       const lines = (t, w) => { const o = []; let l = ''; t.split(' ').forEach(k => { const n = l ? l + ' ' + k : k; if (ctx.measureText(n).width > w && l) { o.push(l); l = k; } else l = n; }); o.push(l); return o; };
       const text = (t, x, y, w, font, c, lh) => { ctx.font = font; ctx.fillStyle = c; lines(t, w).forEach(l => { ctx.fillText(l, x, y); y += lh; }); return y; };
       ctx.textAlign = 'left'; ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, W, H); const el = ELEMENT_SHEET[shio.split(' ')[1]].warna;
       if (iShio) ctx.drawImage(iShio, 0, 0, 590, 590, 548, 30, 500, 500);
       if (iEl) { [['#E3C588', 46], [el, 41]].forEach(([w, r]) => { ctx.fillStyle = w; ctx.beginPath(); ctx.arc(118, 262, r, 0, 7); ctx.fill(); }); ctx.drawImage(iEl, 89, 233, 58, 58); }
-      ctx.textAlign = 'left'; ctx.fillStyle = ink; ctx.font = `700 34px ${serif}`; ctx.fillText('AstroQi', M, 88); const lw = ctx.measureText('AstroQi').width; ctx.font = `500 26px ${sans}`; ctx.fillText(`Tahun ${f.sebutan}`, M + lw + 22, 87);
+      ctx.textAlign = 'left'; gambarLogo(ctx, M, 36, 76); ctx.fillStyle = ink; ctx.font = `700 40px ${serif}`; ctx.fillText('AstroQi', M + 94, 88); const lw = ctx.measureText('AstroQi').width; ctx.font = `500 26px ${sans}`; ctx.fillText(`Tahun ${f.sebutan}`, M + 94 + lw + 18, 87);
       let s = 44; do { ctx.font = `500 ${s}px ${sans}`; s -= 2; } while (ctx.measureText(nama).width > 470 && s > 24); ctx.fillText(nama, M, 186); ctx.font = `600 36px ${sans}`; ctx.fillStyle = el; ctx.fillText(shio, M + 110, 275); ctx.fillStyle = '#1F2421';
       ctx.font = `700 150px ${serif}`; ctx.fillText(String(yr), M - 6, 450);
       s = 62; do { ctx.font = `700 ${s}px ${serif}`; s -= 2; } while (ctx.measureText(f.judul).width > W - 2 * M && s > 38); ctx.fillStyle = warna; ctx.fillText(f.judul, M, 584); ctx.fillStyle = '#D9CDB6'; ctx.fillRect(M, 616, W - 2 * M, 2);
@@ -1629,16 +1678,17 @@
         y += h + 24;
       };
       blok('Lakukan', f.lakukan.slice(0, n), '✓', '#DDE9E3', '#22503F'); blok('Hindari', f.hindari.slice(0, n), '✕', '#F4DEDA', '#96322B');
-      // Kalender 12 bulan: satu kotak untuk setiap bulan matahari Tionghoa
-      ctx.font = `700 32px ${serif}`; ctx.fillStyle = ink; ctx.fillText(`Kalender ${yr}`, M, y + 36);
-      ctx.font = `400 24px ${sans}`; ctx.fillStyle = '#5B645F'; ctx.textAlign = 'right'; ctx.fillText('Tiap bulan mulai sekitar tanggal 4 sampai 8', W - M, y + 35); ctx.textAlign = 'center';
-      const kol = 6, sela = 12, lk = (W - 2 * M - (kol - 1) * sela) / kol, tk = 100, atas = y + 62, WK = { dukung: ['#22503F', '#FBF9F5'], biasa: ['#EBE2CF', ink], hati: ['#96322B', '#FBF9F5'] };
-      f.kal.forEach((b, i) => {
-        const x = M + (i % kol) * (lk + sela), q = atas + Math.floor(i / kol) * (tk + sela), [bg, fg] = WK[b.tingkat];
-        ctx.fillStyle = bg; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, q, lk, tk, 18); else ctx.rect(x, q, lk, tk); ctx.fill();
-        ctx.fillStyle = fg; ctx.font = `700 34px ${serif}`; ctx.fillText(b.mulai, x + lk / 2, q + 46); ctx.font = `600 20px ${sans}`; ctx.fillText(TANDA_BULAN[b.tingkat], x + lk / 2, q + 80);
+      // Ringkasan diri: isi yang sama dengan lembar Ringkasan di website, dalam empat kotak
+      ctx.font = `700 32px ${serif}`; ctx.fillStyle = ink; ctx.fillText('Ringkasan dirimu', M, y + 36);
+      const kol = 2, sela = 14, lk = (W - 2 * M - sela) / kol, tk = 112, atas = y + 62;
+      fakta.forEach(([lab, isi], i) => {
+        const x = M + (i % kol) * (lk + sela), q = atas + Math.floor(i / kol) * (tk + sela);
+        ctx.fillStyle = '#EBE2CF'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, q, lk, tk, 20); else ctx.rect(x, q, lk, tk); ctx.fill();
+        ctx.fillStyle = '#5B645F'; ctx.font = `500 24px ${sans}`; ctx.fillText(lab, x + 26, q + 42);
+        let u = 36; do { ctx.font = `700 ${u}px ${serif}`; u -= 2; } while (ctx.measureText(isi).width > lk - 52 && u > 22);
+        ctx.fillStyle = '#22503F'; ctx.fillText(isi, x + 26, q + 88);
       });
-      ctx.textAlign = 'left'; y = atas + 2 * tk + sela;
+      y = atas + 2 * tk + sela;
       ctx.textAlign = 'center'; ctx.fillStyle = ink; ctx.font = `600 30px ${sans}`; ctx.fillText(`Lihat ramalan ${yr} milikmu di astroqi.vercel.app`, W / 2, H - 60); ctx.textAlign = 'left';
       return y;
     }
@@ -1738,7 +1788,7 @@
         <div class="zen-card rounded-3xl p-6 sm:p-7 ${kalCepat.length ? 'mt-6' : 'mt-14'} flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           <img id="cepatStoryImg" alt="Kartu Story: shio ${h} ${el} dan inti diri ${hari.nama}" class="rounded-2xl border border-gold/35 shrink-0" style="width:180px;aspect-ratio:9/16;background:#F6F1E8" />
           <div class="w-full"><h3 class="font-serif text-xl font-bold text-ink">Simpan untuk Story</h3><p class="text-sm text-muted mt-1.5 leading-relaxed">Satu gambar 9:16 berisi shio, inti dirimu, dan satu kalimat untukmu. Gambarnya dibuat di perangkatmu sendiri dan tidak dikirim ke mana pun. Tanggal lahirmu tidak ditulis di dalamnya.</p>
-          <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${canShareImage() ? `<button onclick="shareCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Bagikan ke Story</button><button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Simpan gambar</button>` : `<button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>`}${tombolWA(`Aku shio ${h} ${el}, intiku ${hari.nama}. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`)}</div></div>
+          <div class="flex flex-col sm:flex-row gap-2.5 mt-4">${canShareImage() ? `<button onclick="shareCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Bagikan ke Story</button><button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition border border-gold/40 bg-ivory text-ink hover:bg-gold-soft">Simpan gambar</button>` : `<button onclick="downloadCepat()" class="px-5 py-3 min-h-[48px] rounded-xl text-sm font-semibold transition bg-jade text-ivory hover:bg-jade/90">Simpan gambar</button>`}${tombolWA(`Aku shio ${h} ${el}, intiku ${hari.nama}. Kamu apa? Cek peta dirimu gratis, cukup dari tanggal lahir: ${SITE_URL}`, 'Kirim ke WhatsApp', '', 'cepat')}</div></div>
         </div>`;
       siapkanCepatStory({ h, el, stem, hari, tai });
     }
@@ -1898,7 +1948,7 @@
       toast._t = setTimeout(() => toast.classList.add('opacity-0'), 2400);
     }
 
-    const TAB_SEMUA = ['shio', 'bazi', 'ziwei', 'wuge', 'tahunan', 'taisui', 'ringkasan'];
+    const TAB_SEMUA = ['ringkasan', 'shio', 'bazi', 'ziwei', 'wuge', 'tahunan', 'taisui'];
     const TAB_ORDER = TAB_SEMUA;
     let currentTabIndex = 0;
 
@@ -2154,7 +2204,7 @@
       if (!nama || !tanggal || !tempat) return;
       const result = computeAstroQi(nama, hanzi, tanggal, tempat, document.getElementById('inputJam').value, document.getElementById('inputTopik').value, document.getElementById('inputGender').value);
       renderDashboard(result);
-      activateTab(wantForecast ? 'taisui' : 'shio');
+      activateTab(wantForecast ? 'taisui' : 'ringkasan');
       wantForecast = false;
       const setuju = document.getElementById('inputSetuju');
       if (setuju.checked) saveWithConsent(result);
@@ -2184,7 +2234,7 @@
         const n = sesi.input;
         layar = 'dashboardView';
         renderDashboard(computeAstroQi(n.nama, n.hanzi, n.dateStr, n.tempat, n.jam, n.topik, n.gender), sesi.contoh);
-        activateTab(TAB_ORDER.includes(tab) ? tab : 'shio');
+        activateTab(TAB_ORDER.includes(tab) ? tab : 'ringkasan');
         document.getElementById('storageNote').textContent = catatan; ingat('catatan', catatan);
         if (!sesi.contoh) {
           [['inputNama', n.nama], ['inputHanzi', n.hanzi], ['inputTempat', n.tempat], ['inputTopik', n.topik], ['inputGender', n.gender]].forEach(([k, v]) => { document.getElementById(k).value = v || ''; });

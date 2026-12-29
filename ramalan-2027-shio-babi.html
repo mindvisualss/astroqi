@@ -220,6 +220,19 @@ form.cari{margin-top:1.6rem;max-width:34rem}.cari label,.lb{display:block;font-w
     t += '<p class="kecil" role="status"></p><p class="kecil dalam"><a href="/#ramalan">Ramalan lebih dalam dengan tanggal lahir</a><a href="/ramalan-shio-2027.html">Ganti tanggal lahir</a></p>';
     h.innerHTML = t; h.hidden = false;
     var tb = h.querySelector('[data-b]'); if (tb) tb.onclick = function () { bagikan(e); };
+    // Tombol WhatsApp: di HP yang bisa membagikan file, kirim gambar rangkuman beserta teks dan link
+    var wa = h.querySelector('.tbl-wa');
+    if (wa) wa.onclick = function (ev) {
+      if (!bisaBagi() || !window.matchMedia('(pointer: coarse)').matches) return;
+      ev.preventDefault();
+      if (!berkas) { kabar('Gambarnya masih disiapkan. Coba sebentar lagi.'); return; }
+      var t = decodeURIComponent(wa.href.split('text=')[1]);
+      try { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {}); } catch (_) {}
+      navigator.share({ files: [berkas], text: t }).then(function () { kabar('Kalau teksnya tidak ikut, tempel saja. Teks dan link sudah disalin.'); }, function (x) {
+        if (x && x.name === 'AbortError') return;
+        if (!window.open(wa.href, '_blank', 'noopener')) location.href = wa.href;
+      });
+    };
     h.querySelector('[data-s]').onclick = simpan;
     document.body.classList.add('terpilih'); document.querySelector('.masa').after(h);
     h.classList.remove('muncul'); void h.offsetWidth; h.classList.add('muncul');

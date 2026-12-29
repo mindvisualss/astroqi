@@ -708,18 +708,18 @@
             </div>
             <p id="bannerBoundaryKet" class="hidden text-xs text-muted mt-2 leading-relaxed" style="max-width:36rem"></p>
             <div class="flex items-center gap-4 sm:gap-5 mt-2">
-            <div id="bannerLambang" class="font-hanzi font-bold shrink-0 flex items-center justify-center rounded-2xl" style="width:5rem;height:5rem;font-size:3.1rem;line-height:1;color:#FBF9F5" lang="zh" aria-hidden="true"></div>
+            <div id="bannerLambang" class="hidden font-hanzi font-bold shrink-0 flex items-center justify-center rounded-2xl" style="width:5rem;height:5rem;font-size:3.1rem;line-height:1;color:#FBF9F5" lang="zh" aria-hidden="true"></div>
             <div class="min-w-0">
-            <h2 class="text-base font-medium text-muted break-words">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight break-words">
               <span id="bannerNama">-</span>
               <span id="bannerHanzi" class="font-hanzi text-jade ml-2 whitespace-nowrap"></span>
             </h2>
-            <p id="bannerDiri" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight"></p>
+            <p id="bannerDiri" class="hidden font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight"></p>
             <p id="bannerSub" class="text-sm text-muted mt-1"></p>
             </div></div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+          <div class="hidden grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
             <div class="px-1 sm:px-3 py-3 rounded-2xl bg-ivory border border-gold/30 min-w-0">
               <div class="text-muted" style="letter-spacing:-.01em;font-size:clamp(.58rem,2.9vw,.75rem);line-height:1.4">Shio</div>
               <div id="bannerShio" class="font-serif text-sm sm:text-base font-bold text-ink mt-0.5">-</div>
@@ -739,7 +739,10 @@
 
       <nav class="no-print sticky-tabs mb-4 overflow-x-auto no-scrollbar">
         <div class="inline-flex sm:flex flex-nowrap gap-2 min-w-full sm:min-w-0">
-          <button data-tab="shio" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+          <button data-tab="ringkasan" class="tab-btn active px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
+            <span class="font-hanzi">总</span> Ringkasan
+          </button>
+          <button data-tab="shio" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity="0.55"/><circle cx="12" cy="12" r="6.8" stroke-dasharray="1.4 2.8" opacity="0.8"/><text x="12" y="15.2" text-anchor="middle" font-size="8.5" fill="currentColor" stroke="none" class="font-hanzi font-bold">肖</text></svg>
             Shio
           </button>
@@ -763,20 +766,17 @@
             <span class="font-hanzi" lang="zh" aria-hidden="true">年</span>
             <span id="tabTahun">Ramalan</span>
           </button>
-          <button data-tab="ringkasan" class="tab-btn px-4 py-2.5 rounded-xl border border-gold/35 bg-ivory text-sm font-medium text-ink whitespace-nowrap flex items-center gap-1.5">
-            <span class="font-hanzi">总</span> Ringkasan
-          </button>
         </div>
       </nav>
 
       <div class="space-y-6">
-        <div id="panel-shio" class="tab-panel fade-in"></div>
+        <div id="panel-ringkasan" class="tab-panel fade-in"><div id="isiRingkasan"></div></div>
+        <div id="panel-shio" class="tab-panel hidden fade-in"></div>
         <div id="panel-bazi" class="tab-panel hidden fade-in"></div>
         <div id="panel-ziwei" class="tab-panel hidden fade-in"></div>
         <div id="panel-wuge" class="tab-panel hidden fade-in"></div>
         <div id="panel-tahunan" class="tab-panel hidden fade-in"></div>
-        <div id="panel-taisui" class="tab-panel hidden fade-in"></div>
-        <div id="panel-ringkasan" class="tab-panel hidden fade-in"><div id="isiRingkasan"></div><div id="penutup"></div></div>
+        <div id="panel-taisui" class="tab-panel hidden fade-in"><div id="isiTaisui"></div><div id="penutup"></div></div>
       </div>
 
       <p id="storageNote" class="no-print text-sm text-muted leading-relaxed mt-4"></p>

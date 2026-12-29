@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#FBF9F5" /><meta name="apple-mobile-web-app-title" content="AstroQi" />
 <meta property="og:type" content="website" /><meta property="og:site_name" content="AstroQi" /><meta property="og:locale" content="id_ID" />
 <meta property="og:url" content="https://astroqi.vercel.app/ramalan-harian.html" /><meta property="og:title" content="Ramalan Harian 12 Shio Hari Ini dan Besok | AstroQi" /><meta property="og:description" content="Ramalan harian shio Tikus sampai Babi untuk hari ini dan besok: kerja, asmara, uang, jam baik, dan warna pendukung. Diperbarui setiap hari, gratis." />
-<meta property="og:image" content="https://astroqi.vercel.app/og.png" /><meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://astroqi.vercel.app/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,500;0,700;1,500&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8&display=swap" />
 <style>*{box-sizing:border-box;margin:0}:root{--bg:#F4EFE6;--kartu:#FBF9F5;--ink:#1F2421;--redup:#5B645F;--garis:rgba(182,145,84,.35);--jade:#2E5E4E;--merah:#9C3A2E;--hj:#E2EBE6;--mr:#F5E1DE;--em:#F1E7D5;--han:#22394A}
@@ -201,7 +201,7 @@ noscript p{margin-top:1rem;padding:1rem;border-radius:1rem;background:var(--em)}
       '<dl class="bidang">' + x.bidang.map(function (b) { return '<div><dt>' + b[0] + '</dt><dd>' + b[1] + '</dd></div>'; }).join('') + '</dl>' +
       '<p class="info"><span>Jam baik: <b>' + (x.baik.length ? x.baik.join(', ') : 'jalani seperti biasa') + '</b></span><span>Jam pelan: <b>' + x.jaga + '</b></span><span>Warna pendukung: <b>' + x.warna + '</b></span></p>' +
       '<p class="tip">' + x.tip + '</p>' +
-      '<div class="aksi"><a class="tbl-wa" href="https://wa.me/?text=' + encodeURIComponent(wa) + '" target="_blank" rel="noopener">' + IKON + '<span>Kirim ke WhatsApp</span></a><a class="biasa" href="/ramalan-2027-shio-' + slug(x.s) + '.html">Ramalan 2027 shio ' + N + '</a></div>';
+      '<div class="aksi"><a class="tbl-wa" data-wa="' + x.s + '" href="https://wa.me/?text=' + encodeURIComponent(wa) + '" target="_blank" rel="noopener">' + IKON + '<span>Kirim ke WhatsApp</span></a><a class="biasa" href="/ramalan-2027-shio-' + slug(x.s) + '.html">Ramalan 2027 shio ' + N + '</a></div>';
   }
 
   function tampil() {
@@ -217,7 +217,72 @@ noscript p{margin-top:1rem;padding:1rem;border-radius:1rem;background:var(--em)}
     if (milik !== null) daftar.insertBefore(document.getElementById(slug(milik)), daftar.firstChild);
     else for (var i = 0; i < 12; i++) daftar.appendChild(document.getElementById(slug(i)));
     [].forEach.call(document.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.s === milik)); });
+    terakhir = t; siapkanGambar(semua, t);
   }
+  // ---- Gambar ringkasan per shio (1080 x 1350) untuk dikirim ke WhatsApp dari HP ----
+  var bisaKirim = (function () { try { return !!(navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })) && window.matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } })();
+  var GAMBAR = {}, putaran = 0, terakhir = {};
+  var WARNA_LV = ['', '#96322B', '#B4533F', '#7A6A45', '#2E5E4E', '#22503F'];
+  function muatLukisan(s) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = '/lukis-' + slug(s) + '.jpg'; }); }
+  function gambarKartu(x, t, lukisan) {
+    var W = 1080, H = 1350, M = 72, cv = document.createElement('canvas'), c = cv.getContext('2d');
+    cv.width = W; cv.height = H;
+    var serif = '"Noto Serif", Georgia, serif', sans = 'Inter, system-ui, sans-serif';
+    function baris(t, font, lebar) { c.font = font; var out = [], b = ''; t.split(/\s+/).forEach(function (k) { var n = b ? b + ' ' + k : k; if (b && c.measureText(n).width > lebar) { out.push(b); b = k; } else b = n; }); if (b) out.push(b); return out; }
+    function tulis(t, x0, y, font, lebar, lh, warna) { c.fillStyle = warna; baris(t, font, lebar).forEach(function (b) { c.fillText(b, x0, y); y += lh; }); return y; }
+    function kotak(x0, y, w, h, r, isi) { c.fillStyle = isi; c.beginPath(); c.moveTo(x0 + r, y); c.arcTo(x0 + w, y, x0 + w, y + h, r); c.arcTo(x0 + w, y + h, x0, y + h, r); c.arcTo(x0, y + h, x0, y, r); c.arcTo(x0, y, x0 + w, y, r); c.fill(); }
+    c.fillStyle = '#F6F1E8'; c.fillRect(0, 0, W, H);
+    if (lukisan) c.drawImage(lukisan, 0, 0, 590, 590, W - M - 380, 60, 380, 380);
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = '#1F2421'; c.font = '700 34px ' + serif; c.fillText('AstroQi', M, 100);
+    c.fillStyle = '#5B645F'; c.font = '500 28px ' + sans; c.fillText('Ramalan harian', M, 142);
+    c.fillStyle = '#1F2421'; c.font = '700 78px ' + serif; c.fillText('Shio ' + SHIO[x.s], M, 280);
+    c.fillStyle = '#5B645F'; c.font = '400 30px ' + sans; c.fillText(t.teks, M, 332);
+    var lab = LABEL[x.lv]; c.font = '600 30px ' + sans; var lw = c.measureText(lab).width + 56;
+    kotak(M, 372, lw, 58, 29, WARNA_LV[x.lv]); c.fillStyle = '#FBF9F5'; c.fillText(lab, M + 28, 411);
+    for (var i = 0; i < 5; i++) { c.fillStyle = i < x.lv ? '#B69154' : '#DCCFB4'; c.beginPath(); c.arc(M + lw + 34 + i * 30, 401, 10, 0, 7); c.fill(); }
+    c.fillStyle = '#D9CDB6'; c.fillRect(M, 472, W - 2 * M, 2);
+    var y = tulis(x.kalimat, M, 540, '500 36px ' + serif, W - 2 * M, 52, '#1F2421') + 18;
+    x.bidang.forEach(function (b) {
+      c.fillStyle = '#D9CDB6'; c.fillRect(M, y - 6, W - 2 * M, 1);
+      c.fillStyle = '#2E5E4E'; c.font = '600 30px ' + sans; c.fillText(b[0], M, y + 40);
+      y = tulis(b[1], M + 190, y + 40, '400 30px ' + sans, W - 2 * M - 190, 42, '#1F2421') + 22;
+    });
+    c.fillStyle = '#5B645F'; c.font = '400 27px ' + sans;
+    y = tulis('Jam baik ' + (x.baik.length ? x.baik.slice(0, 2).join(', ') : 'seperti biasa') + '. Warna pendukung ' + x.warna + '.', M, y + 30, '400 27px ' + sans, W - 2 * M, 38, '#5B645F');
+    kotak(0, H - 112, W, 112, 0, '#2E5E4E');
+    c.fillStyle = '#FBF9F5'; c.font = '600 30px ' + sans; c.textAlign = 'center';
+    c.fillText('Ramalan 12 shio tiap hari di astroqi.vercel.app', W / 2, H - 46); c.textAlign = 'left';
+    return y < H - 130 ? cv : null;
+  }
+  function siapkanGambar(semua, t) {
+    if (!bisaKirim) return;
+    var run = ++putaran, kunci = t.hari + '-';
+    var huruf = document.fonts ? Promise.all(['700 78px "Noto Serif"', '500 36px "Noto Serif"', '400 30px Inter', '600 30px Inter'].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
+    Promise.race([huruf.catch(function () {}), new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
+      var urut = semua.slice().sort(function (a, b) { return (b.s === milik) - (a.s === milik); });
+      (function satu(i) {
+        if (run !== putaran || i >= urut.length) return;
+        var x = urut[i];
+        if (GAMBAR[kunci + x.s]) { satu(i + 1); return; }
+        muatLukisan(x.s).then(function (l) {
+          var cv = gambarKartu(x, t, l);
+          if (!cv) { satu(i + 1); return; }
+          cv.toBlob(function (b) { if (b) GAMBAR[kunci + x.s] = new File([b], 'ramalan-harian-' + slug(x.s) + '.jpg', { type: 'image/jpeg' }); setTimeout(function () { satu(i + 1); }, 30); }, 'image/jpeg', 0.9);
+        });
+      })(0);
+    });
+  }
+  document.getElementById('daftar').addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-wa]');
+    if (!a || !bisaKirim) return;
+    var f = GAMBAR[terakhir.hari + '-' + a.dataset.wa];
+    if (!f) return; // gambar belum siap: kirim teks dan link saja
+    ev.preventDefault();
+    var t = decodeURIComponent(a.href.split('text=')[1]);
+    try { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {}); } catch (_) {}
+    navigator.share({ files: [f], text: t }).catch(function (x) { if (x && x.name === 'AbortError') return; if (!window.open(a.href, '_blank', 'noopener')) location.href = a.href; });
+  });
   function gabung(a) { return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1]; }
 
   function pilihShio(s, gulir) {
